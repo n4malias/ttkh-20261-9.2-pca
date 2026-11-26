@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>9.2.4. Application: Crime Data — HUST PCA</title>
-  <link rel="stylesheet" href="../templates/hust-slide-kit/hust-slide.css" />
+  <link rel="stylesheet" href="../slides/hust-slide.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -15,11 +15,11 @@
       startOnLoad: true,
       theme: 'base',
       themeVariables: {
-        primaryColor: '#fdf2f3',
+        primaryColor: '#ffffff',
         primaryBorderColor: '#ce1628',
-        primaryTextColor: '#1f2937',
-        lineColor: '#9e101e',
-        fontSize: '14px'
+        primaryTextColor: '#111827',
+        lineColor: '#ce1628',
+        fontSize: '19px'
       }
     });
   </script>
@@ -28,176 +28,164 @@
   <main class="deck">
     <!-- Slide 1: Title -->
     <section class="slide slide--title">
-      <div class="title-badge">Tính Toán Khoa Học — SOICT HUST</div>
-      <h1>9.2.4. Application: Crime Data</h1>
-      <p class="subtitle">Ứng dụng Phân tích Thành phần Chính (PCA) trên Dữ liệu Tội phạm 105 Thành phố Hoa Kỳ</p>
-      <div class="meta">Giáo trình Mark H. Holmes (tr. 410–414, 417) &nbsp;|&nbsp; Nhóm Mục 9.2 PCA</div>
+      <div class="title-block">
+        <h1>9.2.4. Application: Crime Data</h1>
+        <p class="subtitle">Ứng dụng Phân tích Thành phần Chính (PCA) trên Dữ liệu Tội phạm 105 Thành phố Hoa Kỳ</p>
+        <div class="members">
+          Giáo trình Mark H. Holmes (tr. 410–414, 417)<br/>
+          Thành viên thực hiện: &lt;Điền tên thành viên&gt;
+        </div>
+      </div>
     </section>
 
-    <!-- Slide 2: Experiment Setup -->
+    <!-- Slide 2: Experiment Setup + Table 9.4 -->
     <section class="slide slide--content">
       <div class="slide-header">
-        <h2>1. Thiết Lập Thí Nghiệm (Train / Test Split)</h2>
-        <span class="tag">Table 9.4 · tr. 411</span>
+        <h2>1. Thiết Lập Thí Nghiệm (Table 9.4)</h2>
       </div>
       <div class="slide-body">
-        <div class="cols-2-wide-left">
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="card">
-              <h3>Chia tập dữ liệu &amp; Chuẩn hóa</h3>
-              <ul class="clean">
-                <li><strong>105 thành phố × 8 biến</strong> (Table 9.4) chia làm 2 tập:</li>
-                <li><strong>Training (53 thành phố)</strong>: Tính trung bình $\bar{q}_j$, hệ số co giãn $S_j$, khai triển SVD tính thành phần chính $V$.</li>
-                <li><strong>Testing (52 thành phố)</strong>: Chuẩn hóa bằng <em>chính chỉ số $\bar{q}_j, S_j$ từ Training</em>, sau đó kiểm tra độ chính xác dự đoán.</li>
-                <li>Co giãn sử dụng <strong>2-norm scaling</strong>.</li>
-              </ul>
-            </div>
-            <div class="mermaid-box">
-              <div class="mermaid">
-                flowchart LR
-                  D["105 TP x 8 Biến"] --> TR["Train (53)"]
-                  D --> TE["Test (52)"]
-                  TR --> N1["Tính q̄_j, S_j<br/>(2-norm)"]
-                  N1 --> SVD["SVD → σ, V"]
-                  TE --> N2["Chuẩn hóa<br/>theo Train"]
-                  SVD --> P["BT1 (k=1)<br/>BT2 (k=7)"]
-                  N2 --> P
-              </div>
-            </div>
-          </div>
-          <div class="fig-wrap">
-            <img src="assets/table-9-4.png" alt="Table 9.4 Crime Data" style="max-height:455px;" />
-            <div class="fig-caption"><strong>Table 9.4</strong>: Dữ liệu tội phạm 105 thành phố lớn nhất Hoa Kỳ năm 2009.</div>
+        <div class="cols-2-fig-right">
+          <ul class="clean text-lg">
+            <li>Chia <span class="accent">105 thành phố</span> thành 2 tập:</li>
+            <li><strong>Training (53 thành phố)</strong>: Tính trung bình $\bar{q}_j$, hệ số co giãn $S_j$, khai triển SVD tính thành phần chính $V$.</li>
+            <li><strong>Testing (52 thành phố)</strong>: Chuẩn hóa bằng chính chỉ số từ Training, rồi kiểm tra độ chính xác dự đoán.</li>
+            <li>Co giãn sử dụng <span class="accent">2-norm scaling</span>.</li>
+          </ul>
+          <div class="fig-clean">
+            <img src="assets/table-9-4.png" alt="Table 9.4 Crime Data" style="max-height:500px;" />
+            <div class="fig-caption">Table 9.4: Dữ liệu tội phạm 105 thành phố lớn nhất Hoa Kỳ (2009).</div>
           </div>
         </div>
       </div>
-      <div class="slide-num">2 / 7</div>
+      <div class="slide-num">2</div>
     </section>
 
-    <!-- Slide 3: Singular Value Spectrum & Choosing k -->
+    <!-- Slide 3: Experiment Workflow (Mermaid) -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>1. Quy Trình Thực Hiện Thí Nghiệm</h2>
+      </div>
+      <div class="slide-body text-lg" style="align-items:center; gap:24px;">
+        <div class="mermaid-clean">
+          <div class="mermaid" style="width:100%;">
+            flowchart LR
+              D["105 TP × 8 Biến<br/>(Table 9.4)"] --> TR["Training (53)"]
+              D --> TE["Testing (52)"]
+              TR --> NORM["Tính q̄_j, S_j<br/>(2-norm)"]
+              NORM --> SVD["SVD: P_train = UΣVᵀ<br/>Lấy σ và V"]
+              TE --> NORM_TE["Chuẩn hóa P_test<br/>bằng q̄_j, S_j Train"]
+              SVD --> PRED["BT1 (k=1)<br/>BT2 (k=7)"]
+              NORM_TE --> PRED
+          </div>
+        </div>
+        <p style="margin:0; text-align:center; max-width:960px;">
+          Tập <strong>Testing</strong> tuyệt đối không tự tính $\bar{q}_j, S_j$ mà dùng lại chỉ số từ <strong>Training</strong> để đánh giá khách quan khả năng dự đoán.
+        </p>
+      </div>
+      <div class="slide-num">3</div>
+    </section>
+
+    <!-- Slide 4: Singular Value Spectrum & Choosing k -->
     <section class="slide slide--content">
       <div class="slide-header">
         <h2>2. Phổ Giá Trị Kỳ Dị &amp; Chọn Số Thành Phần $k$</h2>
-        <span class="tag">Figure 9.7 · tr. 410, 417</span>
       </div>
       <div class="slide-body">
-        <div class="cols-2-wide-right">
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="card">
-              <h3>Kết quả SVD trên tập Train (tr. 410)</h3>
-              <p style="margin:0;">$\sigma_1 = 18.80,\; \sigma_2 = 5.42,\; \sigma_3 = 4.28, \dots$ (trung bình $\bar{\sigma} \approx 4.42$).</p>
-            </div>
-            <div class="card card--accent">
-              <h3>Xét 3 tiêu chuẩn chọn $k$</h3>
-              <ul class="clean">
-                <li><strong>Guttman–Kaiser</strong> (cao hơn trung bình $\sigma_j &gt; \bar{\sigma}$): chọn <strong>$k = 2$</strong>.</li>
-                <li><strong>Kiểm định Scree</strong> (điểm khuỷu tay): chọn <strong>$k = 2$</strong>.</li>
-                <li><strong>Ngưỡng sai số $R(k) &lt; \text{tol}$</strong>:
-                  <br/>• $\text{tol} = 0.2 \implies$ chọn <strong>$k = 1$</strong>
-                  <br/>• $\text{tol} = 0.1 \implies$ chọn <strong>$k = 2$</strong>
-                </li>
-              </ul>
-            </div>
+        <div class="cols-2-fig-right">
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <p style="margin:0; font-size:23px;">Kết quả SVD trên tập Train (tr. 410) — xét <strong>3 tiêu chuẩn</strong>:</p>
+            <ul class="clean text-lg">
+              <li><strong>Guttman–Kaiser</strong> (cao hơn trung bình): chọn <span class="accent">$k = 2$</span>.</li>
+              <li><strong>Kiểm định Scree</strong> (điểm khuỷu tay): chọn <span class="accent">$k = 2$</span>.</li>
+              <li><strong>Ngưỡng sai số $R(k) &lt; \text{tol}$</strong>:
+                <br/>• $\text{tol} = 0.2 \implies$ chọn <span class="accent">$k = 1$</span>
+                <br/>• $\text{tol} = 0.1 \implies$ chọn <span class="accent">$k = 2$</span>
+              </li>
+            </ul>
           </div>
-          <div class="fig-wrap">
-            <img src="assets/fig-9-7.png" alt="Figure 9.7 Scree and Relative Error" style="max-height:465px;" />
-            <div class="fig-caption"><strong>Figure 9.7</strong>: Phổ giá trị kỳ dị $\sigma_k$ (trên) và sai số tương đối $R(k)$ (dưới).</div>
+          <div class="fig-clean">
+            <img src="assets/fig-9-7.png" alt="Figure 9.7 Scree and Relative Error" style="max-height:495px;" />
+            <div class="fig-caption">Figure 9.7: Giá trị kỳ dị $\sigma_k$ (trên) và sai số tương đối $R(k)$ (dưới).</div>
           </div>
         </div>
       </div>
-      <div class="slide-num">3 / 7</div>
+      <div class="slide-num">4</div>
     </section>
 
-    <!-- Slide 4: Problem 1 (k=1) -->
+    <!-- Slide 5: BT1 (k=1) -->
     <section class="slide slide--content">
       <div class="slide-header">
         <h2>3. BT1 ($k = 1$): Dùng Murder Dự Đoán 7 Biến Còn Lại</h2>
-        <span class="tag">Figure 9.4 · tr. 410, 412</span>
       </div>
       <div class="slide-body">
-        <div class="cols-2-wide-right">
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div class="math-box" style="font-size:15.5px;">
+        <div class="cols-2-fig-right">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="math-clean" style="font-size:18.5px;">
               $$v_1 = \big(-0.2116,\; -0.2961,\; -0.3616,\; -0.4760,\; -0.3101,\; -0.3915,\; -0.3878,\; -0.3323\big)^T$$
               $$p_i = \frac{v_{i1}}{v_{21}}\, p_2 \qquad (i = 1, 3, \dots, 8)$$
             </div>
-            <div class="card card--accent">
-              <h3>Đánh giá trên tập Test</h3>
-              <ul class="clean">
-                <li>Từ tỷ lệ <strong>Murder ($p_2$)</strong> suy ra 7 biến còn lại theo đường thẳng $p = \alpha v_1$.</li>
-                <li>Dự đoán <strong>khá chính xác <em>Assault</em></strong> và <strong>tương đối cho <em>Population</em></strong>.</li>
-                <li><strong>Kém hơn cho <em>Vehicle Theft</em> và <em>Robbery</em></strong> do độ phân tán của tập Test lớn hơn.</li>
-              </ul>
-            </div>
+            <ul class="clean" style="font-size:22px;">
+              <li>Từ tỷ lệ <strong>Murder ($p_2$)</strong> $\rightarrow$ tính ra 7 biến còn lại.</li>
+              <li>Dự đoán <span class="accent">khá chính xác <em>Assault</em></span> và tương đối cho <em>Population</em>.</li>
+              <li>Kém hơn cho <em>Vehicle Theft</em>, <em>Robbery</em> do độ phân tán của Test lớn hơn.</li>
+            </ul>
           </div>
-          <div class="fig-wrap">
-            <img src="assets/fig-9-4.png" alt="Figure 9.4 1D prediction from Murder" style="max-height:465px;" />
-            <div class="fig-caption"><strong>Figure 9.4</strong>: Đường đỏ từ Train; các điểm tròn là dữ liệu Test.</div>
+          <div class="fig-clean">
+            <img src="assets/fig-9-4.png" alt="Figure 9.4 1D prediction from Murder" style="max-height:495px;" />
+            <div class="fig-caption">Figure 9.4: Đường đỏ từ tập Train; các điểm tròn là dữ liệu Test.</div>
           </div>
         </div>
       </div>
-      <div class="slide-num">4 / 7</div>
+      <div class="slide-num">5</div>
     </section>
 
-    <!-- Slide 5: Problem 2 (k=7) Equations -->
+    <!-- Slide 6: BT2 (k=7) Equations -->
     <section class="slide slide--content">
       <div class="slide-header">
         <h2>4. BT2 ($k = 7$): Biết 7 Biến Dự Đoán Biến Còn Lại</h2>
-        <span class="tag">Công thức (9.22)–(9.23) · tr. 413</span>
       </div>
-      <div class="slide-body">
-        <div class="math-box">
+      <div class="slide-body slide-body--top" style="gap:20px; padding-top:10px;">
+        <div class="math-clean" style="font-size:21px;">
           $$\begin{pmatrix} p_1 \\ p_2 \\ \vdots \\ p_8 \end{pmatrix} = \begin{pmatrix} v_{11} &amp; v_{12} &amp; \cdots &amp; v_{17} \\ v_{21} &amp; v_{22} &amp; \cdots &amp; v_{27} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ v_{81} &amp; v_{82} &amp; \cdots &amp; v_{87} \end{pmatrix} \begin{pmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_7 \end{pmatrix} \tag{9.22}$$
         </div>
-        <div class="cols-2">
-          <div class="card">
-            <h3>Bước 1: Giải hệ xác định $\alpha_1, \dots, \alpha_7$</h3>
-            <div class="math-box" style="font-size:15.5px;">
+        <div class="cols-2" style="align-items:start;">
+          <div>
+            <p style="margin:0 0 8px 0; font-size:22px;"><strong>Bước 1</strong>: Giải hệ xác định $\alpha_1, \dots, \alpha_7$</p>
+            <div class="math-clean" style="font-size:19px;">
               $$\begin{pmatrix} p_2 \\ p_3 \\ \vdots \\ p_8 \end{pmatrix} = \begin{pmatrix} v_{21} &amp; v_{22} &amp; \cdots &amp; v_{27} \\ v_{31} &amp; v_{32} &amp; \cdots &amp; v_{37} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ v_{81} &amp; v_{82} &amp; \cdots &amp; v_{87} \end{pmatrix} \begin{pmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_7 \end{pmatrix}$$
             </div>
           </div>
-          <div class="card card--accent">
-            <h3>Bước 2: Thay $\alpha$ vào tính $p_1$</h3>
-            <div class="math-box" style="font-size:16.5px;">
+          <div>
+            <p style="margin:0 0 8px 0; font-size:22px;"><strong>Bước 2</strong>: Thay $\alpha$ vào để tính $p_1$</p>
+            <div class="math-clean" style="font-size:22px; margin-top:26px;">
               $$p_1 = a_2 p_2 + a_3 p_3 + \cdots + a_8 p_8 \tag{9.23}$$
             </div>
-            <p style="margin:8px 0 0 0; font-size:16px;">Áp dụng tương tự khi biết 6 loại tội phạm + Population để dự đoán biến mục tiêu còn lại.</p>
           </div>
         </div>
       </div>
-      <div class="slide-num">5 / 7</div>
+      <div class="slide-num">6</div>
     </section>
 
-    <!-- Slide 6: Problem 2 (k=7) Results -->
+    <!-- Slide 7: BT2 (k=7) Results -->
     <section class="slide slide--content">
       <div class="slide-header">
         <h2>4. BT2 ($k = 7$): Kết Quả So Sánh Vehicle Theft vs Murder</h2>
-        <span class="tag">Figure 9.5 · tr. 413</span>
       </div>
-      <div class="slide-body">
-        <div class="fig-wrap" style="padding:10px;">
-          <img src="assets/fig-9-5.png" alt="Figure 9.5 7D Vehicle Theft vs Murder" style="max-height:280px;" />
-          <div class="fig-caption"><strong>Figure 9.5</strong>: Giá trị thực tế (Testing) so với giá trị dự đoán từ tập Training (đường đỏ $y = x$).</div>
+      <div class="slide-body" style="gap:20px;">
+        <div class="fig-clean">
+          <img src="assets/fig-9-5.png" alt="Figure 9.5 7D Vehicle Theft vs Murder" style="max-height:365px;" />
+          <div class="fig-caption">Figure 9.5: Giá trị thực tế (Testing) so với giá trị dự đoán từ tập Training (đường đỏ $y = x$).</div>
         </div>
-        <div class="cols-2" style="flex:0;">
-          <div class="card" style="border-left:5px solid #15803d; background:#f0fdf4;">
-            <h3 style="color:#166534;">Vehicle Theft (Dự đoán tốt)</h3>
-            <p style="margin:0; font-size:16.5px;">Các điểm dữ liệu Test <strong>bám sát đường thẳng $y = x$</strong> $\implies$ có thể dự đoán chính xác từ 7 biến còn lại.</p>
-          </div>
-          <div class="card card--accent">
-            <h3>Murder (Dự đoán kém)</h3>
-            <p style="margin:0; font-size:16.5px;">Các điểm dữ liệu Test <strong>phân tán hỗn loạn, lệch xa đường $y = x$</strong> $\implies$ không thể dự đoán chính xác từ 7 biến còn lại.</p>
-          </div>
-        </div>
+        <ul class="clean text-lg" style="max-width:1080px; margin:0 auto;">
+          <li><strong>Vehicle Theft</strong>: Các điểm dữ liệu Test <strong>bám sát đường thẳng $y = x$</strong> $\implies$ dự đoán chính xác từ 7 biến còn lại.</li>
+          <li><strong>Murder</strong>: Các điểm dữ liệu Test <span class="accent">phân tán hỗn loạn, lệch xa đường $y = x$</span> $\implies$ không thể dự đoán chính xác.</li>
+        </ul>
       </div>
-      <div class="slide-num">6 / 7</div>
+      <div class="slide-num">7</div>
     </section>
 
-    <!-- Slide 7: End -->
-    <section class="slide slide--end">
-      <h2>Cảm ơn thầy cô và các bạn đã lắng nghe!</h2>
-      <p>Mục 9.2.4 — Application: Crime Data (PCA)</p>
-    </section>
+    <!-- Slide 8: End (Original THANK YOU image, no extra text) -->
+    <section class="slide slide--end"></section>
   </main>
 </body>
 </html>

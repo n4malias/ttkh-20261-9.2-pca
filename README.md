@@ -18,7 +18,8 @@ Repository làm việc nhóm cho Bài tập lớn môn **Tính toán khoa học 
 | [`9-2-5/`](9-2-5/) | 9.2.5 | Diễn giải hình học (3D → 2D) | *Chờ cập nhật* |
 | [`9-2-6/`](9-2-6/) | 9.2.6 | Sai số xấp xỉ & Tiêu chuẩn chọn $k$ | *Chờ cập nhật* |
 | [`9-2-7/`](9-2-7/) | 9.2.7 | Hạn chế của PCA | *Chờ cập nhật* |
-| [`templates/`](templates/) | — | Mẫu báo cáo, mẫu kịch bản slide & bộ sinh Slide HUST HTML→PDF | **Sẵn sàng** |
+| [`templates/`](templates/) | — | Mẫu báo cáo & mẫu kịch bản slide | **Sẵn sàng** |
+| [`slides/`](slides/) | — | Bộ sinh Slide HUST 16:9 (HTML/CSS + KaTeX + `build_pdf.py`) | **Sẵn sàng** |
 
 ---
 
@@ -32,10 +33,10 @@ Repository làm việc nhóm cho Bài tập lớn môn **Tính toán khoa học 
    ```
 2. **Thêm ảnh cắt từ sách** vào `9-2-1/assets/` theo đúng tên `fig-9-x.png`, `table-9-x.png`.
 3. **Tạo Slide HUST 16:9 & Xuất PDF**:
-   - Copy `templates/hust-slide-kit/slide-template.html` sang `9-2-1/slides.html` (chỉnh lại đường dẫn CSS/assets hoặc tham khảo [`9-2-4/slides.html`](9-2-4/slides.html)).
+   - Copy `slides/slide-template.html` sang `9-2-1/slides.html` (trỏ CSS về `../slides/hust-slide.css` hoặc tham khảo [`9-2-4/slides.html`](9-2-4/slides.html)).
    - Chạy lệnh xuất PDF bằng Chromium headless:
      ```bash
-     python3 templates/hust-slide-kit/build_pdf.py 9-2-1/slides.html 9-2-1/slides.pdf
+     python3 slides/build_pdf.py 9-2-1/slides.html 9-2-1/slides.pdf
      ```
 4. **Commit & Push** đúng thư mục của mình:
    ```bash

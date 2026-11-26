@@ -63,8 +63,13 @@ Mỗi mục nhỏ trong 9.2 được quản lý trong **một thư mục riêng*
 1. **Template bắt buộc**:
    - Tạo `README.md` theo khung [`templates/report-template.md`](templates/report-template.md).
    - Tạo `slide-script.md` theo khung [`templates/slide-script-template.md`](templates/slide-script-template.md).
-   - Tạo slide trình chiếu từ bộ [`templates/hust-slide-kit/`](templates/hust-slide-kit/).
-2. **Ngôn ngữ & Thuật ngữ**:
+   - Tạo slide trình chiếu từ bộ sinh chung [`slides/`](slides/) (`slides/hust-slide.css`, `slides/slide-template.html`, `slides/build_pdf.py`).
+2. **Quy chuẩn thiết kế Slide HUST (HTML → PDF)**:
+   - **Trang bìa (Title)**: Căn lề trái trong vùng trắng bên trái (Title đỏ to, Subtitle đỏ vừa, danh sách thành viên ở dưới), không thêm badge/hộp thừa, không đè họa tiết chấm đỏ bên phải.
+   - **Trang nội dung (Content)**: Tiêu đề viết bằng **chữ trắng nằm gọn trong thanh đỏ trên cùng**; vùng nội dung bên dưới **thuần trắng** (không khung xám, không viền đỏ dày, không nhãn màu thừa).
+   - **Cỡ chữ & Bố cục ảnh**: Viết ít chữ và giữ cỡ chữ to rõ (`22–28px`). Nếu slide có bảng/ảnh lớn hoặc sơ đồ Mermaid, **tách thành slide nội dung & slide minh họa riêng** để ảnh và chữ đều to, cân đối.
+   - **Trang cuối (End)**: Dùng ảnh nền `THANK YOU !` gốc của HUST, **không viết chữ đè lên**.
+3. **Ngôn ngữ & Thuật ngữ**:
    - Viết bằng **Tiếng Việt** súc tích, rõ ràng, chính xác về mặt toán học.
    - Các thuật ngữ chuyên ngành giữ nguyên tiếng Anh trong ngoặc ở lần đầu xuất hiện (ví dụ: *giá trị kỳ dị (singular value)*, *độ phân tán (scatter)*, *rò rỉ dữ liệu (data leakage)*).
 3. **Kiểm tra trước khi commit**:
