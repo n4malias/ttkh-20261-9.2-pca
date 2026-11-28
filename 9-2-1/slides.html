@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9.2 PCA & 9.2.1 Word Length — HUST PCA</title>
+  <link rel="stylesheet" href="../slides/hust-slide.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+</head>
+<body>
+  <main class="deck">
+    <!-- Slide 1: Title -->
+    <section class="slide slide--title">
+      <div class="title-block">
+        <h1>9.2. Principal Component Analysis</h1>
+        <p class="subtitle">9.2.1. Example: Word Length</p>
+        <div class="members">
+          Giáo trình Mark H. Holmes (tr. 397–402)<br/>
+          Người trình bày: Hải Anh
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: PCA là gì -->
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>9.2. PCA Là Gì?</h2></div>
+      <div class="slide-body">
+        <ul class="clean text-lg">
+          <li>Mục tiêu: <strong>tìm mối liên hệ</strong> giữa các đại lượng đo được từ thực nghiệm.</li>
+          <li>Dữ liệu = đám mây điểm ➔ PCA tìm <span class="accent">hướng trải dài nhất</span> (thành phần chính).</li>
+          <li>VD: chiều cao &amp; cân nặng ➔ 1 con số "tầm vóc" thay cho 2 con số.</li>
+          <li>Công cụ: <strong>SVD</strong>, giao thoa với bài toán hồi quy (chương 8).</li>
+        </ul>
+      </div>
+      <div class="slide-num">2</div>
+    </section>
+
+    <!-- Slide 3: Bài toán -->
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>9.2.1. Bài Toán Word Length</h2></div>
+      <div class="slide-body">
+        <ul class="clean text-lg">
+          <li>Độ dài từ $L$ có liên quan đến số từ trong định nghĩa $W$ không?</li>
+          <li>Dữ liệu: 20 từ trong từ điển Merriam-Webster (Bảng 9.1).</li>
+          <li>Khớp quan hệ tuyến tính: $$W = \alpha L + \beta \tag{9.1}$$</li>
+          <li>VD: <em>bag</em> (3; 223), <em>scoundrel</em> (9; 4), <em>if</em> (2; 101) ➔ dữ liệu phân tán.</li>
+        </ul>
+      </div>
+      <div class="slide-num">3</div>
+    </section>
+
+    <!-- Slide 4: Bảng 9.1 -->
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>Bảng 9.1: Dữ Liệu Word Length</h2></div>
+      <div class="slide-body">
+        <div class="fig-clean">
+          <img src="assets/table-9-1.png" alt="Table 9.1" style="max-height:540px;" />
+          <div class="fig-caption">Table 9.1: $L, W$ gốc; $X, Y$ đã quy tâm; $x, y$ đã chia tỷ lệ (Holmes, tr. 398).</div>
+        </div>
+      </div>
+      <div class="slide-num">4</div>
+    </section>
+
+    <!-- Slide 5: Hồi quy trực giao -->
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>Vì Sao Cần Hồi Quy Trực Giao?</h2></div>
+      <div class="slide-body">
+        <ul class="clean text-lg">
+          <li>Cũng có thể viết $L = aW + b \;(9.2)$ — chọn biến độc lập là tùy ý.</li>
+          <li>BPTT: (9.1) đo sai số <strong>phương đứng</strong>, (9.2) đo <strong>phương ngang</strong> ➔ 2 đường khác nhau.</li>
+          <li>Giải pháp: dùng <span class="accent">khoảng cách vuông góc</span>:</li>
+        </ul>
+        <div class="math-clean">$$E(\alpha, \beta) = \frac{1}{1+\alpha^2} \sum_{i=1}^{n} (\alpha L_i + \beta - W_i)^2 \tag{9.3}$$</div>
+        <ul class="clean text-lg">
+          <li>Còn 2 vấn đề ➔ <strong>Center</strong> và <strong>Scale</strong> dữ liệu.</li>
+        </ul>
+      </div>
+      <div class="slide-num">5</div>
+    </section>
+
+    <!-- Slide 6: Center -->
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>Center the Data</h2></div>
+      <div class="slide-body">
+        <div class="math-clean">
+          $$\bar{L} = \tfrac{1}{n}\textstyle\sum L_i = 6, \qquad \bar{W} = \tfrac{1}{n}\textstyle\sum W_i = 105.3 \tag{9.4}$$
+          $$X_i = L_i - \bar{L}, \qquad Y_i = W_i - \bar{W} \tag{9.5}$$
+        </div>
+        <ul class="clean text-lg">
+          <li>VD <em>bag</em>: $X = -3,\; Y = 117.7$.</li>
+          <li>Dời gốc về tâm đám mây ➔ $Y = \alpha X \;(9.6)$: mất $\beta$, chỉ còn <span class="accent">1 ẩn $\alpha$</span>.</li>
+        </ul>
+      </div>
+      <div class="slide-num">6</div>
+    </section>
+
+    <!-- Slide 7: Scale -->
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>Scale Data</h2></div>
+      <div class="slide-body">
+        <ul class="clean text-lg">
+          <li>Khác đơn vị &amp; độ lớn: $X \in [-4, 5]$, $Y \in [-101.3, 153.7]$.</li>
+        </ul>
+        <div class="math-clean">$$x_i = \frac{X_i}{X_c}, \qquad y_i = \frac{Y_i}{Y_c} \tag{9.7}$$</div>
+        <ul class="clean text-lg">
+          <li>$X_c = 5$ (<em>pretentious</em>), $Y_c = 153.7$ (<em>solid</em>) — chuẩn $L_\infty$.</li>
+          <li>$x, y \in [-1, 1]$, <span class="accent">không đơn vị</span> ➔ không biến nào lấn át.</li>
+        </ul>
+      </div>
+      <div class="slide-num">7</div>
+    </section>
+
+    <!-- Slide 8: Tìm alpha -->
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>Tìm Hệ Số $\alpha$</h2></div>
+      <div class="slide-body">
+        <div class="math-clean">
+          $$E(\alpha) = \frac{1}{1+\alpha^2} \sum_{i=1}^{n} (\alpha x_i - y_i)^2 \tag{9.8}$$
+          $$\lambda = \frac{\sum (x_i^2 - y_i^2)}{\sum x_i y_i} \tag{9.9}$$
+          $$\alpha = \frac{1}{2}\left(-\lambda \pm \sqrt{\lambda^2 + 4}\right) \tag{9.10}$$
+        </div>
+        <ul class="clean text-lg">
+          <li>$\sum x_i y_i = -3.31 &lt; 0$ ➔ dấu −; $\lambda \approx -0.374$ ➔ <span class="accent">$\alpha \approx -0.830$</span>.</li>
+        </ul>
+      </div>
+      <div class="slide-num">8</div>
+    </section>
+
+    <!-- Slide 9: Kết quả -->
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>Kết Quả Theo Biến Ban Đầu</h2></div>
+      <div class="slide-body">
+        <div class="cols-2-fig-right">
+          <div>
+            <div class="math-clean">$$W = \bar{W} + m(L - \bar{L}) \tag{9.11}$$</div>
+            <ul class="clean text-lg">
+              <li>$m = \alpha Y_c / X_c \approx -25.5$</li>
+              <li>$W \approx 258.4 - 25.5L$</li>
+              <li><span class="accent">Từ càng dài, định nghĩa càng ngắn</span> — nhưng chỉ là xu hướng.</li>
+            </ul>
+          </div>
+          <div class="fig-clean">
+            <img src="assets/fig-9-1.png" alt="Figure 9.1" style="max-height:480px;" />
+            <div class="fig-caption">Figure 9.1: Đường khớp tuyến tính (Holmes, tr. 401).</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-num">9</div>
+    </section>
+
+    <!-- Slide 10: SVD -->
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>Liên Hệ Với SVD</h2></div>
+      <div class="slide-body">
+        <div class="cols-2-fig-right">
+          <div>
+            <div class="math-clean">$$P = U \Sigma V^T \tag{9.12}$$
+              $$V = \begin{pmatrix} 0.7694 &amp; -0.6388 \\ -0.6388 &amp; -0.7694 \end{pmatrix}$$</div>
+            <ul class="clean text-lg">
+              <li>$\sigma_1 = 2.96,\; \sigma_2 = 1.42$</li>
+              <li>$v_1$: hệ số góc <span class="accent">$-0.830 = \alpha$</span></li>
+              <li>$v_2 \perp v_1$ (hệ số góc $-1/\alpha$)</li>
+            </ul>
+          </div>
+          <div class="fig-clean">
+            <img src="assets/fig-9-2.png" alt="Figure 9.2" style="max-height:480px;" />
+            <div class="fig-caption">Figure 9.2: Vectơ $v_1, v_2$ và dữ liệu chuẩn hóa (Holmes, tr. 401).</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-num">10</div>
+    </section>
+
+    <!-- Slide 11: End -->
+    <section class="slide slide--end"></section>
+  </main>
+</body>
+</html>
