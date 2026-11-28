@@ -1,0 +1,4 @@
+### **9.2.7: Lời kết (Parting Comments) – Dùng ở đâu và khi nào dễ "vấp"?**
+
+* **Ứng dụng rộng rãi:** PCA giúp tìm mối liên hệ giữa các biến trong dữ liệu lớn, ví dụ như chụp cộng hưởng từ não (MRI), nghiên cứu cháy rối, biểu hiện gen và ung thư, phát hiện gian lận bảo hiểm, đánh giá năng lượng bền vững, hay kiểm tra thuyết tương đối rộng trong vũ trụ học. Với dữ liệu siêu lớn, người ta còn dùng thuật toán ngẫu nhiên (randomized algorithm) để tính xấp xỉ cho nhanh.  
+* **Điểm hạn chế lớn nhất:** PCA giả định các biến liên hệ với nhau theo **đường thẳng (tuyến tính)**. Nếu dữ liệu có quan hệ **phi tuyến** (ví dụ quỹ đạo quả bóng chày với tốc độ, vị trí, thời gian—tốc độ là tỷ số giữa vị trí và thời gian chứ không phải quan hệ tuyến tính đơn giản), PCA dùng thẳng sẽ không phù hợp và cần các phương pháp PCA phi tuyến.

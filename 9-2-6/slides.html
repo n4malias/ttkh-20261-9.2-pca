@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9.2.6. Sai số (Error) — HUST PCA</title>
+  <link rel="stylesheet" href="../slides/hust-slide.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: {
+      primaryColor: '#ffffff', primaryBorderColor: '#ce1628', primaryTextColor: '#111827', lineColor: '#ce1628', fontSize: '19px'
+    }});
+  </script>
+</head>
+<body>
+<main class="deck">
+  <section class="slide slide--title">
+    <div class="title-block">
+      <h1>9.2.6. SAI SỐ (ERROR)</h1>
+      <p class="subtitle">Giữ lại bao nhiêu thành phần là vừa?</p>
+      <div class="members">Giáo trình Mark H. Holmes — PCA (Mục 9.2)<br/>Thành viên thực hiện: &lt;Điền tên thành viên&gt;</div>
+    </div>
+  </section>
+
+  <section class="slide slide--content">
+    <div class="slide-header"><h2>Sai số khi giữ $k$ thành phần</h2></div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div>
+          <ul class="clean text-lg">
+            <li>$p_i$: một quan sát, tức một vector dữ liệu.</li>
+            <li><strong>Chọn $k$ cột đầu tiên của $V$</strong> để tóm tắt dữ liệu.</li>
+            <li>Phần không được giữ lại chính là sai số xấp xỉ.</li>
+          </ul>
+        </div>
+        <div class="math-clean" style="text-align:center;">
+          $$E_k=\sum_{i=1}^{n}p_i\cdot p_i-\left(\sigma_1^2+\sigma_2^2+\cdots+\sigma_k^2\right)$$
+          <p style="font-size:22px; margin-top:18px;">Ví dụ: giữ 85/100 → sai số còn $15$.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-num">2</div>
+  </section>
+
+  <section class="slide slide--content">
+    <div class="slide-header"><h2>Nếu giữ toàn bộ thông tin thì sai số bằng 0</h2></div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div>
+          <div class="math-clean">
+            $$E_m=0$$
+            $$\sum_{i=1}^{n}p_i\cdot p_i=\sum_{j=1}^{m}\sigma_j^2$$
+          </div>
+        </div>
+        <div>
+          <ul class="clean text-lg">
+            <li>Không bỏ sót khi dùng đủ $m$ thành phần.</li>
+            <li><strong>Chuẩn Frobenius</strong> đo độ lớn tổng thể của ma trận $P$:</li>
+          </ul>
+          <div class="math-clean" style="text-align:center;">
+            $$\|P\|_F=\sqrt{\sum_{i,j}p_{ij}^{2}}=\sqrt{\sum_i p_i\cdot p_i}$$
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-num">3</div>
+  </section>
+
+  <section class="slide slide--content">
+    <div class="slide-header"><h2>Sai số tương đối $R(k)$</h2></div>
+    <div class="slide-body" style="align-items:center;">
+      <div class="math-clean" style="font-size:29px; text-align:center;">
+        $$R(k)=\frac{\sigma_{k+1}^{2}+\sigma_{k+2}^{2}+\cdots+\sigma_m^{2}}{\sigma_1^{2}+\sigma_2^{2}+\cdots+\sigma_m^{2}}$$
+      </div>
+      <div class="cols-2 text-lg" style="margin-top:10px;">
+        <ul class="clean"><li><strong>Tử số:</strong> phần thông tin bị bỏ.</li></ul>
+        <ul class="clean"><li><strong>Mẫu số:</strong> toàn bộ thông tin của dữ liệu.</li></ul>
+      </div>
+      <p style="text-align:center; margin:6px 0 0 0;">$R(k)$ là tỷ lệ phần trăm năng lượng còn sót lại, dễ so sánh giữa các bộ dữ liệu.</p>
+    </div>
+    <div class="slide-num">4</div>
+  </section>
+
+  <section class="slide slide--content">
+    <div class="slide-header"><h2>Ba tiêu chí chọn số thành phần $k$</h2></div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <ul class="clean text-lg">
+          <li><strong>Guttman–Kaiser:</strong><br/>Giữ $\sigma_j>\bar{\sigma}$.</li>
+          <li><strong>Scree của Cattell:</strong><br/>Tìm điểm khuỷu tay (elbow) trên đồ thị $\sigma_k$.</li>
+        </ul>
+        <ul class="clean text-lg">
+          <li><strong>Ngưỡng sai số tương đối:</strong><br/>Chọn $k$ nhỏ nhất sao cho $R(k)<\text{tol}$.</li>
+          <li>$\text{tol}$ thường nằm trong khoảng <span class="accent">0.25–0.05</span>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-num">5</div>
+  </section>
+
+  <section class="slide slide--content">
+    <div class="slide-header"><h2>Ví dụ: giá trị trung bình $\bar{\sigma}=4.42$</h2></div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <ul class="clean text-lg">
+          <li><strong>Guttman–Kaiser:</strong><br/>$\sigma_1$ gần 19; $\sigma_2>4.42$; từ cột 3 trở đi đều thấp hơn → chọn $k=2$.</li>
+          <li><strong>Scree:</strong><br/>Giảm dốc từ $k=1$ đến $k=2$, sau đó đường bắt đầu thoải → chọn $k=2$.</li>
+        </ul>
+        <ul class="clean text-lg">
+          <li><strong>Ngưỡng sai số:</strong><br/>$k=1$: $R(1)\approx0.15$.</li>
+          <li>$k=2$: $R(2)\approx0.08$.</li>
+          <li>Với $\text{tol}$ từ 0.25 đến 0.05, $k=2$ là lựa chọn hợp lý.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-num">6</div>
+  </section>
+
+  <section class="slide slide--content">
+    <div class="slide-header"><h2>Figure 9.7: Minh họa cách chọn $k$</h2></div>
+    <div class="slide-body">
+      <div class="cols-2-fig-right">
+        <ul class="clean text-lg">
+          <li>Biểu đồ trên: phổ giá trị kỳ dị $\sigma_k$.</li>
+          <li>Biểu đồ dưới: sai số tương đối $R(k)$.</li>
+          <li>Điểm khuỷu tay và ngưỡng sai số thống nhất tại <span class="accent">$k=2$</span>.</li>
+        </ul>
+        <div class="fig-clean">
+          <img src="assets/fig-9-7.png" alt="Figure 9.7 phổ giá trị kỳ dị và sai số tương đối" style="max-height:500px;" />
+          <div class="fig-caption">Figure 9.7: Giá trị kỳ dị và sai số tương đối theo số thành phần $k$.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-num">7</div>
+  </section>
+
+  <section class="slide slide--end"></section>
+</main>
+</body>
+</html>

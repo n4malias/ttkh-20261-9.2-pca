@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9.2.7. Lời kết (Parting Comments) — HUST PCA</title>
+  <link rel="stylesheet" href="../slides/hust-slide.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#ffffff',
+        primaryBorderColor: '#ce1628',
+        primaryTextColor: '#111827',
+        lineColor: '#ce1628',
+        fontSize: '19px'
+      }
+    });
+  </script>
+</head>
+<body>
+  <main class="deck">
+    <!-- Slide 1: Title -->
+    <section class="slide slide--title">
+      <div class="title-block">
+        <h1>9.2.7. Lời kết (Parting Comments)</h1>
+        <p class="subtitle">PCA — Dùng ở đâu và khi nào dễ “vấp”</p>
+        <div class="members">
+          Giáo trình Mark H. Holmes — Phân tích Thành phần Chính (PCA)<br />
+          Thành viên thực hiện: &lt;Điền tên thành viên&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Applications -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>PCA trong nghiên cứu dữ liệu quy mô lớn</h2>
+      </div>
+      <div class="slide-body">
+        <div class="cols-2">
+          <ul class="clean text-lg">
+            <li>PCA tìm <strong>mối liên hệ tuyến tính</strong> giữa các biến trong dữ liệu lớn.</li>
+            <li>Hữu ích trong chụp cộng hưởng từ não, khí tượng, gen và ung thư, y tế, tài chính.</li>
+          </ul>
+          <ul class="clean text-lg">
+            <li>Ứng dụng thêm: phát hiện gian lận bảo hiểm, đánh giá năng lượng bền vững và thiên văn học.</li>
+            <li>Dữ liệu siêu lớn: dùng <span class="accent">thuật toán ngẫu nhiên</span> để tính xấp xỉ nhanh.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-num">2</div>
+    </section>
+
+    <!-- Slide 3: Application workflow -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>Phạm vi áp dụng</h2>
+      </div>
+      <div class="slide-body text-lg" style="align-items:center; gap:22px;">
+        <div class="mermaid-clean">
+          <div class="mermaid" style="width:100%;">
+            flowchart LR
+              D["Dữ liệu nhiều chiều"] --> PCA["PCA tuyến tính"]
+              PCA --> DIR["Các hướng chính"]
+              DIR --> COMP["Nén &amp; giảm chiều"]
+              DIR --> REL["Khám phá quan hệ"]
+              COMP --> APP["Y sinh · Địa cầu · Giám sát · Thiên văn"]
+              REL --> APP
+          </div>
+        </div>
+        <p style="margin:0; text-align:center; max-width:950px;">
+          PCA tạo cầu nối giữa dữ liệu thô nhiều chiều và các kết quả dễ phân tích, trực quan hoặc dự đoán hơn.
+        </p>
+      </div>
+      <div class="slide-num">3</div>
+    </section>
+
+    <!-- Slide 4: Linear limitation -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>Hạn chế tuyến tính và cách thích ứng</h2>
+      </div>
+      <div class="slide-body">
+        <div class="cols-2-text-left">
+          <div>
+            <ul class="clean text-lg">
+              <li>PCA giả định quan hệ giữa các biến chủ yếu có thể mô tả theo <strong>đường thẳng hoặc tổ hợp tuyến tính</strong>.</li>
+              <li>Ví dụ phi tuyến: quỹ đạo, vị trí, thời gian và tốc độ có thể liên hệ theo công thức phi tuyến.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="math-clean" style="text-align:center;">
+              $$p = A v = \sum_{j=1}^{k} v_j a_j$$
+            </div>
+            <ul class="clean text-lg">
+              <li>Biểu thức trên mô tả một <strong>tổ hợp tuyến tính</strong>.</li>
+              <li>Nếu dữ liệu cong hoặc quan hệ phi tuyến chi phối: cần <span class="accent">PCA phi tuyến</span> hoặc phương pháp phi tuyến khác.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-num">4</div>
+    </section>
+
+    <!-- Slide 5: End -->
+    <section class="slide slide--end"></section>
+  </main>
+</body>
+</html>
