@@ -33,7 +33,7 @@
 - Kiểm tra xem có **quan hệ tuyến tính** hay không, tức là khớp:
 
 $$
-W = \alpha L + \beta \tag{9.1}
+W = \alpha L + \beta \qquad (9.1)
 $$
 
 - $\alpha$: hệ số góc — khi từ dài thêm 1 chữ cái thì số từ trong định nghĩa thay đổi bao nhiêu.
@@ -59,7 +59,7 @@ flowchart LR
 - Viết theo (9.1) ngầm coi $L$ là biến độc lập, $W$ là biến phụ thuộc. Ở đây việc chọn là **gần như tùy ý**, có thể viết:
 
 $$
-L = aW + b \tag{9.2}
+L = aW + b \qquad (9.2)
 $$
 
 - Về mặt toán học, (9.1) và (9.2) tương đương với $\alpha = 1/a$, $\beta = -b/a$.
@@ -75,7 +75,7 @@ $$
 - Dùng **khoảng cách thật** (vuông góc) giữa điểm và đường thẳng (Hình 8.5), tránh được vấn đề trên. Hàm sai số:
 
 $$
-E(\alpha, \beta) = \frac{1}{1+\alpha^2} \sum_{i=1}^{n} (\alpha L_i + \beta - W_i)^2 \tag{9.3}
+E(\alpha, \beta) = \frac{1}{1+\alpha^2} \sum_{i=1}^{n} (\alpha L_i + \beta - W_i)^2 \qquad (9.3)
 $$
 
 - **Cách tính**: đường thẳng $\alpha L - W + \beta = 0$; khoảng cách từ $(L_i, W_i)$ đến đường là $\dfrac{|\alpha L_i + \beta - W_i|}{\sqrt{1+\alpha^2}}$. Bình phương rồi cộng cho $n$ điểm ➔ (9.3).
@@ -90,13 +90,13 @@ $$
 - Cách giải quyết: quy tâm dữ liệu bằng giá trị trung bình:
 
 $$
-\bar{L} = \frac{1}{n}\sum_{i=1}^{n} L_i, \qquad \bar{W} = \frac{1}{n}\sum_{i=1}^{n} W_i \tag{9.4}
+\bar{L} = \frac{1}{n}\sum_{i=1}^{n} L_i, \qquad \bar{W} = \frac{1}{n}\sum_{i=1}^{n} W_i \qquad (9.4)
 $$
 
 > **VD**: $\sum L_i = 120 \Rightarrow \bar{L} = 120/20 = 6$; $\sum W_i = 2106 \Rightarrow \bar{W} = 2106/20 = 105.3$.
 
 $$
-X_i = L_i - \bar{L}, \qquad Y_i = W_i - \bar{W} \tag{9.5}
+X_i = L_i - \bar{L}, \qquad Y_i = W_i - \bar{W} \qquad (9.5)
 $$
 
 > **VD**: *bag*: $X = 3 - 6 = -3$, $Y = 223 - 105.3 = 117.7$; *scoundrel*: $X = 9 - 6 = 3$, $Y = 4 - 105.3 = -101.3$.
@@ -105,7 +105,7 @@ $$
 - Khi đó thay cho (9.1) có thể giả sử:
 
 $$
-Y = \alpha X \tag{9.6}
+Y = \alpha X \qquad (9.6)
 $$
 
 - Lý do: để (9.6) đúng cần $\sum Y_i = \alpha \sum X_i$; với dữ liệu đã quy tâm $\sum Y_i = 0$ và $\sum X_i = 0$ nên luôn thỏa.
@@ -120,7 +120,7 @@ $$
 - Cách giải quyết: chia mỗi biến cho một **giá trị đặc trưng (characteristic value)** $X_c, Y_c$:
 
 $$
-x_i = \frac{X_i}{X_c}, \qquad y_i = \frac{Y_i}{Y_c} \tag{9.7}
+x_i = \frac{X_i}{X_c}, \qquad y_i = \frac{Y_i}{Y_c} \qquad (9.7)
 $$
 
 - Có nhiều cách chọn $X_c, Y_c$ (xem 9.2.3 Scaling Factors). Ở đây chọn **giá trị lớn nhất theo trị tuyệt đối** (chuẩn $L_\infty$):
@@ -140,13 +140,13 @@ $$
 - Sau center và scale, khớp đường $y = \alpha x$ với hàm sai số:
 
 $$
-E(\alpha) = \frac{1}{1+\alpha^2} \sum_{i=1}^{n} (\alpha x_i - y_i)^2 \tag{9.8}
+E(\alpha) = \frac{1}{1+\alpha^2} \sum_{i=1}^{n} (\alpha x_i - y_i)^2 \qquad (9.8)
 $$
 
 - Lấy đạo hàm và cho bằng 0 ➔ $\alpha^2 + \lambda\alpha - 1 = 0$, với:
 
 $$
-\lambda = \frac{\sum (x_i^2 - y_i^2)}{\sum x_i y_i} \tag{9.9}
+\lambda = \frac{\sum (x_i^2 - y_i^2)}{\sum x_i y_i} \qquad (9.9)
 $$
 
 - **Biến đổi chi tiết**:
@@ -157,7 +157,7 @@ $$
 - Nghiệm:
 
 $$
-\alpha = \frac{1}{2}\left(-\lambda \pm \sqrt{\lambda^2 + 4}\right) \tag{9.10}
+\alpha = \frac{1}{2}\left(-\lambda \pm \sqrt{\lambda^2 + 4}\right) \qquad (9.10)
 $$
 
 - Chọn dấu **+** nếu $\sum x_i y_i > 0$, dấu **−** nếu $\sum x_i y_i < 0$.
@@ -172,7 +172,7 @@ $$
 ### Kết quả theo biến ban đầu
 
 $$
-W = \bar{W} + m(L - \bar{L}) \tag{9.11}
+W = \bar{W} + m(L - \bar{L}) \qquad (9.11)
 $$
 
 - Hệ số góc $m = \alpha Y_c / X_c$.
@@ -186,7 +186,7 @@ $$
 - Đường khớp cực tiểu (9.8) **cũng tìm được bằng SVD** của ma trận dữ liệu đã chuẩn hóa $P$ ($20 \times 2$, các hàng là $(x_i, y_i)$). Theo SVD (mục 4.5.2):
 
 $$
-P = U \Sigma V^T \tag{9.12}
+P = U \Sigma V^T \qquad (9.12)
 $$
 
 - $V$: ma trận trực giao $2 \times 2$, các cột $v_i$ là **vectơ riêng trực chuẩn của $P^TP$**.
