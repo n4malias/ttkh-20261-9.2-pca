@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9.2.3. Scaling Factors — HUST PCA</title>
+  <link rel="stylesheet" href="../slides/hust-slide.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#ffffff',
+        primaryBorderColor: '#ce1628',
+        primaryTextColor: '#111827',
+        lineColor: '#ce1628',
+        fontSize: '22px'
+      }
+    });
+  </script>
+  <style>
+    .formula-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; width:100%; }
+    .formula-item h3 { margin:0 0 12px; color:#a6101f; font-size:26px; }
+    .formula-item .math-clean { min-height:82px; font-size:21px; }
+    .formula-item p { margin:10px 0 0; font-size:20px; line-height:1.42; }
+    .formula-hero { text-align:center; font-size:31px; margin:6px 0 18px; }
+    .compact-list li { margin-bottom:8px !important; }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide slide--title">
+      <div class="title-block">
+        <h1>9.2.3. Scaling Factors</h1>
+        <p class="subtitle">Vai trò của thang đo trong Phân tích thành phần chính (PCA)</p>
+        <div class="members">
+          Giáo trình Mark H. Holmes — <em>Introduction to Scientific Computing and Data Analysis</em><br />
+          Thành viên thực hiện: &lt;Điền tên thành viên&gt;
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>1. Vì Sao PCA Cần Scaling?</h2></div>
+      <div class="slide-body text-lg">
+        <div class="cols-2" style="align-items:start;gap:52px;">
+          <div>
+            <p><strong>PCA tìm hướng có phương sai lớn nhất</strong>; phương sai thay đổi theo đơn vị đo.</p>
+            <ul class="clean compact-list">
+              <li>Chiều cao (m): $0.01\,\mathrm{m^2}$.</li>
+              <li>Cân nặng (kg): $100\,\mathrm{kg^2}$.</li>
+            </ul>
+          </div>
+          <div>
+            <p>Đổi chiều cao sang milimét:</p>
+            <div class="math-clean" style="font-size:29px;text-align:center;">
+              $$0.01\,\mathrm{m^2}\longrightarrow10{,}000\,\mathrm{mm^2}$$
+            </div>
+            <p>Dữ liệu không đổi, nhưng độ lớn số học đổi — PCA có thể đổi hướng chỉ do thang đo.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-num">2</div>
+    </section>
+
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>2. Quy Trình Tâm Hóa Và Co Giãn</h2></div>
+      <div class="slide-body text-lg" style="align-items:center;gap:24px;">
+        <div class="cols-2" style="align-items:center;gap:44px;">
+          <ul class="clean">
+            <li>Dữ liệu gốc: $q_{ij}$; trung bình biến $j$: $\bar q_j$.</li>
+            <li>Tâm hóa: $c_{ij}=q_{ij}-\bar q_j$.</li>
+            <li>Co giãn: $p_{ij}=c_{ij}/S_j$, với $S_j&gt;0$.</li>
+          </ul>
+          <div class="math-clean" style="font-size:27px;text-align:center;">
+            $$p_{ij}=\frac{q_{ij}-\bar q_j}{S_j}$$
+          </div>
+        </div>
+        <div class="mermaid-clean">
+          <div class="mermaid" style="width:100%;">
+            flowchart LR
+              A["Dữ liệu gốc qᵢⱼ"] --> B["Tâm hóa cᵢⱼ = qᵢⱼ − q̄ⱼ"]
+              B --> C["Chọn hệ số Sⱼ"]
+              C --> D["Co giãn pᵢⱼ = cᵢⱼ / Sⱼ"]
+              D --> E["Phân tích PCA"]
+          </div>
+        </div>
+      </div>
+      <div class="slide-num">3</div>
+    </section>
+
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>3. Các Chuẩn Vector Chọn $S_j$</h2></div>
+      <div class="slide-body text-lg">
+        <div class="formula-grid">
+          <div class="formula-item">
+            <h3>Chuẩn $L_1$</h3>
+            <div class="math-clean">$$S_j=\frac{1}{n}\sum_{i=1}^{n}|c_{ij}|$$</div>
+            <p>Độ lệch tuyệt đối trung bình; ít nhạy với ngoại lai hơn $L_2$.</p>
+          </div>
+          <div class="formula-item">
+            <h3>Chuẩn $L_2$</h3>
+            <div class="math-clean">$$S_j=\sqrt{\frac{1}{n}\sum_{i=1}^{n}c_{ij}^{2}}$$</div>
+            <p>RMS; độ lệch chuẩn tổng thể của cột đã tâm hóa.</p>
+          </div>
+          <div class="formula-item">
+            <h3>Chuẩn $L_\infty$</h3>
+            <div class="math-clean">$$S_j=\max_i|c_{ij}|$$</div>
+            <p>Co giãn theo độ lệch tuyệt đối lớn nhất.</p>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:22px;margin:18px 0 0;"><span class="accent">Mỗi chuẩn đo độ lệch theo một quy tắc khác nhau.</span></p>
+      </div>
+      <div class="slide-num">4</div>
+    </section>
+
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>4. Autoscaling</h2></div>
+      <div class="slide-body text-lg">
+        <div class="formula-hero">
+          $$S_j=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}c_{ij}^{2}}$$
+        </div>
+        <div class="cols-2" style="align-items:start;gap:50px;">
+          <ul class="clean">
+            <li>Dùng $n-1$ thay cho $n$.</li>
+            <li>$S_j$ là độ lệch chuẩn mẫu (<em>sample standard deviation</em>).</li>
+          </ul>
+          <ul class="clean">
+            <li>Sau co giãn, phương sai mẫu bằng 1 nếu biến không hằng.</li>
+            <li>Cân bằng mức đóng góp theo phương sai mẫu.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-num">5</div>
+    </section>
+
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>5. Range Scaling</h2></div>
+      <div class="slide-body text-lg">
+        <div class="formula-hero">
+          $$S_j=\max_i q_{ij}-\min_i q_{ij}$$
+        </div>
+        <div class="cols-2" style="align-items:start;gap:50px;">
+          <div>
+            <p><strong>Ý nghĩa</strong></p>
+            <ul class="clean">
+              <li>Tính trên dữ liệu gốc chưa tâm hóa.</li>
+              <li>Phù hợp khi biến có ngưỡng hoặc giới hạn cảm biến rõ ràng.</li>
+            </ul>
+          </div>
+          <div>
+            <p><strong>Lưu ý</strong></p>
+            <ul class="clean">
+              <li>Cực trị quyết định hệ số co giãn.</li>
+              <li>Giá trị ngoại lai có thể nén phần lớn dữ liệu còn lại.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-num">6</div>
+    </section>
+
+    <section class="slide slide--content">
+      <div class="slide-header"><h2>6. Cách Chọn Hệ Số Co Giãn</h2></div>
+      <div class="slide-body text-lg">
+        <div class="cols-2" style="align-items:start;gap:52px;">
+          <ul class="clean">
+            <li><strong>$L_1$</strong>: giảm ảnh hưởng tương đối của độ lệch lớn.</li>
+            <li><strong>$L_2$</strong>: chuẩn hóa theo RMS tổng thể.</li>
+            <li><strong>$L_\infty$</strong>: kiểm soát độ lệch cực đại.</li>
+          </ul>
+          <ul class="clean">
+            <li><strong>Autoscaling</strong>: cân bằng phương sai mẫu.</li>
+            <li><strong>Range</strong>: giữ ý nghĩa của biên độ quan sát.</li>
+            <li>Nếu $S_j=0$ (tất cả các giá trị trong cột dữ liệu đều giống hệt nhau): cần loại bỏ cột j.</li>
+          </ul>
+        </div>
+        <p style="text-align:center;font-size:24px;margin:16px 0 0;"><span class="accent">Không có cách chọn hệ số co giãn tốt nhất mà cần đánh giá trực quan dữ liệu để đánh giá & chọn lựa.</span></p>
+      </div>
+      <div class="slide-num">7</div>
+    </section>
+
+    <section class="slide slide--end"></section>
+  </main>
+</body>
+</html>
