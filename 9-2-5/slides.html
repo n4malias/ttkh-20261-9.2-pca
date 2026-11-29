@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9.2.5. Geometric Interpretation — HUST PCA</title>
+  <link rel="stylesheet" href="../slides/hust-slide.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+</head>
+<body>
+  <main class="deck">
+    <!-- Slide 1: Title -->
+    <section class="slide slide--title">
+      <div class="title-block">
+        <h1>9.2.5. Geometric Interpretation</h1>
+        <p class="subtitle">PCA nhìn từ hình học: quay trục, chiếu vuông góc<br/>và cái giá của việc bỏ chiều</p>
+        <div class="members">
+          Giáo trình Mark H. Holmes, Chương 9 (từ tr. 414)<br/>
+          Thành viên thực hiện: &lt;Điền tên thành viên&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: PCA is a rotation of axes -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>1. PCA Là Một Phép Quay Trục</h2>
+      </div>
+      <div class="slide-body">
+        <div class="cols-2-fig-right">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="math-clean" style="font-size:19px;">
+              $$P = U\Sigma V^{T} \qquad \alpha_{ij} = p_i^{T}v_j$$
+              $$p_i \approx \sum_{j=1}^{k}\alpha_{ij}v_j \tag{9.15}$$
+            </div>
+            <ul class="clean" style="font-size:21.5px;">
+              <li>Cột của $V$ là <span class="accent">hệ trục mới</span>, trực giao đôi một.</li>
+              <li>$V$ trực giao $\Rightarrow \|p_i\|_2 = \|\alpha_i\|_2$: <strong>quay trục không mất thông tin</strong>.</li>
+              <li>Chỉ khi <em>bỏ</em> tọa độ $\alpha_{i,k+1},\dots,\alpha_{im}$ mới mất dữ liệu.</li>
+            </ul>
+          </div>
+          <div class="fig-clean">
+            <img src="assets/fig-9-2.png" alt="Figure 9.2: hai vector riêng v1, v2 và đường fit tuyến tính" style="max-height:470px;" />
+            <div class="fig-caption">Figure 9.2: $v_1, v_2$ từ SVD, dữ liệu chuẩn hóa và đường fit (đỏ) cực tiểu hóa (9.8).</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-num">2</div>
+    </section>
+
+    <!-- Slide 3: 3D -> 2D projection -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>2. Từ 3D Xuống 2D: Chiếu Vuông Góc</h2>
+      </div>
+      <div class="slide-body">
+        <div class="cols-2-fig-right">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <ul class="clean" style="font-size:21.5px;">
+              <li><strong>Trên</strong>: dữ liệu 3 biến và xấp xỉ bậc một theo $v_1$ (đường đỏ).</li>
+              <li><strong>Dưới</strong>: chiếu lên mặt phẳng <span class="accent">vuông góc</span> với $v_1$ — bỏ đúng một tọa độ trong hệ trục mới.</li>
+              <li>Phần mất đi là khoảng cách vuông góc:
+                $$d_i^{2} = \|p_i\|_2^{2} - \sum_{j=1}^{k}\left(p_i^{T}v_j\right)^{2}$$</li>
+              <li>Trục bị bỏ là trục ngắn nên <strong>cấu trúc dữ liệu vẫn còn rõ</strong>.</li>
+            </ul>
+          </div>
+          <div class="fig-clean">
+            <img src="assets/fig-9-3.png" alt="Figure 9.3: dữ liệu ba biến và hình chiếu lên mặt phẳng vuông góc" style="max-height:455px;" />
+            <div class="fig-caption">Figure 9.3: dữ liệu 3 biến (trên) và hình chiếu lên mặt phẳng vuông góc với đường đỏ (dưới).</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-num">3</div>
+    </section>
+
+    <!-- Slide 4: three orthogonal axes -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>3. Ba Trục Trực Giao Và Cái Mất Đi</h2>
+      </div>
+      <div class="slide-body">
+        <div class="cols-2-fig-right">
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <ul class="clean" style="font-size:21.5px;">
+              <li>Ba vector $v_1, v_2, v_3$ trực giao; độ dài tỉ lệ với $\sigma_1, \sigma_2, \sigma_3$.</li>
+              <li>Đám mây dữ liệu là <span class="accent">ellipsoid</span> với nửa trục $\sigma_j/\sqrt{n}$.</li>
+              <li>$v_1$ = hướng biến thiên mạnh nhất; $\sigma_3$ nhỏ $\Rightarrow$ đám mây gần như phẳng.</li>
+            </ul>
+            <div class="math-clean" style="font-size:20px;">
+              $$\operatorname{rank}(P) \le \min(n-1,\, m)$$
+            </div>
+            <p style="margin:0; font-size:19px; color:#4b5563;">Quy tâm tạo ràng buộc $\sum_i p_i = 0$ nên $n$ điểm chỉ nằm trong không gian $n-1$ chiều.</p>
+          </div>
+          <div class="fig-clean">
+            <img src="assets/fig-9-6.png" alt="Figure 9.6: ba vector trực giao xác định bằng PCA" style="max-height:455px;" />
+            <div class="fig-caption">Figure 9.6: cùng dữ liệu như Hình 9.3, thêm ba vector trực giao từ PCA.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-num">4</div>
+    </section>
+
+    <!-- Slide 5: how many points -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>4. Bao Nhiêu Điểm Là Đủ?</h2>
+      </div>
+      <div class="slide-body" style="gap:22px;">
+        <div class="cols-2" style="align-items:start;">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <p style="margin:0; font-size:24px;"><strong>Điều kiện đại số</strong></p>
+            <div class="math-clean" style="font-size:20px;">
+              $$m \lt n, \qquad \operatorname{rank}(P) \le \min(n-1, m)$$
+            </div>
+            <ul class="clean" style="font-size:20.5px;">
+              <li>$n \le m \Rightarrow$ ít nhất $m-n+1$ giá trị kỳ dị bằng 0.</li>
+              <li>2 điểm trong $\mathbb{R}^2$ luôn thẳng hàng ($\sigma_2 = 0$).</li>
+              <li>3 điểm trong $\mathbb{R}^3$ luôn đồng phẳng ($\sigma_3 = 0$).</li>
+            </ul>
+            <p style="margin:0; font-size:19px;" class="accent">Sai số 0 kiểu này là giả tạo, không nói gì về cấu trúc dữ liệu.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <p style="margin:0; font-size:24px;"><strong>Trực giác hình học</strong></p>
+            <ul class="clean" style="font-size:20.5px;">
+              <li>$m = 2$: ba điểm là quá ít để xác định hướng trục chính.</li>
+              <li>Tạm coi $20$ điểm là đủ cho $m = 2$.</li>
+              <li>Ngoại suy cho $m$ biến $\Rightarrow$ quy tắc ngón tay cái.</li>
+            </ul>
+            <div class="math-clean" style="font-size:26px; text-align:center;">
+              $$n \ge 10m$$
+            </div>
+            <p style="margin:0; font-size:19px; text-align:center;"><span class="accent">“quy tắc 10 lần” (rule of 10)</span></p>
+          </div>
+        </div>
+        <p style="margin:0; font-size:19px; color:#4b5563; text-align:center;">Điều kiện $n > m$ chỉ bảo đảm bài toán có nghiệm — <strong>không</strong> bảo đảm nghiệm đáng tin.</p>
+      </div>
+      <div class="slide-num">5</div>
+    </section>
+
+    <!-- Slide 6: Monte Carlo -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>5. Kiểm Chứng Monte Carlo</h2>
+      </div>
+      <div class="slide-body">
+        <div class="cols-2-fig-right" style="grid-template-columns: 1fr 1.05fr;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <p style="margin:0; font-size:20px;">Góc lệch $\angle(\hat{v}_1, v_1)$, $m=2$, $\lambda_1{=}4,\ \lambda_2{=}1$:</p>
+            <table style="border-collapse:collapse; font-size:19.5px; width:100%;">
+              <tr style="background:#fdf2f3;">
+                <th style="border:1px solid #e5b8be; padding:5px 8px;">$n$</th>
+                <th style="border:1px solid #e5b8be; padding:5px 8px;">$n/m$</th>
+                <th style="border:1px solid #e5b8be; padding:5px 8px;">Sai số TB</th>
+                <th style="border:1px solid #e5b8be; padding:5px 8px;">$&gt;15°$</th>
+              </tr>
+              <tr><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">3</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">1.5</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">$25.60°$</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">57.4%</td></tr>
+              <tr><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">10</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">5</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">$12.27°$</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">—</td></tr>
+              <tr><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">20</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">10</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">$7.34°$</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">10.5%</td></tr>
+              <tr><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">40</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">20</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">$5.05°$</td><td style="border:1px solid #e5e7eb; padding:4px 8px; text-align:center;">—</td></tr>
+            </table>
+            <ul class="clean" style="font-size:19.5px;">
+              <li>$m = 5, 10, 20$: tỉ lệ $10{:}1$ cho $12.64°$–$14.75°$; $20{:}1$ cho $8.92°$–$9.83°$.</li>
+              <li>Ngay tại $n = 10m$ vẫn còn $10.5\%$ số mẫu lệch quá $15°$.</li>
+            </ul>
+            <p style="margin:0; font-size:19.5px;"><span class="accent">$10m$ là mốc tham chiếu, không phải bảo đảm.</span></p>
+          </div>
+          <div class="fig-clean">
+            <img src="assets/fig-9-2-5-mc-angle.png" alt="Sai số góc hướng trục chính theo tỉ lệ n/m" style="max-height:420px;" />
+            <div class="fig-caption">Mô phỏng kiểm chứng (3000 lần lặp): sai số góc trung bình và bách phân vị 95.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-num">6</div>
+    </section>
+
+    <!-- Slide 7: two critiques -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>6. Hai Phản Biện: $10m$ Không Phải Ngưỡng Vạn Năng</h2>
+      </div>
+      <div class="slide-body" style="gap:18px;">
+        <div class="cols-2" style="align-items:start;">
+          <div>
+            <p style="margin:0 0 10px 0; font-size:22px;"><strong>Costello &amp; Osborne (2005)</strong><br/><span style="font-size:18px; color:#4b5563;">Dữ liệu xã hội nhiều nhiễu — quy tắc 10 lần <em>quá lỏng</em></span></p>
+            <ul class="clean" style="font-size:19.5px;">
+              <li>$63.2\%$ nghiên cứu tâm lý dùng tỉ lệ $\le 10{:}1$ ($40.5\%$ ở mức $\le 5{:}1$).</li>
+              <li>Ngay ở $20{:}1$ chỉ $\approx 70\%$ mẫu tái lập đúng cấu trúc nhân tố.</li>
+              <li>EFA trên bảng hỏi, độ tải chỉ $0.30$–$0.50$; dữ liệu “mạnh” thì mẫu nhỏ vẫn ổn.</li>
+            </ul>
+          </div>
+          <div>
+            <p style="margin:0 0 10px 0; font-size:22px;"><strong>Mei và cộng sự (2008)</strong><br/><span style="font-size:18px; color:#4b5563;">Hình dáng thống kê — $10m$ <em>quá chặt</em></span></p>
+            <ul class="clean" style="font-size:19.5px;">
+              <li>$m$ hàng trăm đến hàng nghìn, $n$ vài chục đến vài trăm.</li>
+              <li>Kiểm tra độ đủ mẫu bằng bootstrap thay vì áp tỉ lệ cố định.</li>
+              <li>Khuôn mặt 3D (500 mốc): 70 mode ổn định chỉ với $\sim 150$ mẫu.</li>
+              <li>Tâm thất trái 3D (527 mốc): $319$ mẫu vẫn chưa hội tụ đủ.</li>
+            </ul>
+          </div>
+        </div>
+        <p style="margin:6px 0 0 0; font-size:21px; text-align:center;">
+          Không tồn tại tỉ lệ $n/m$ đúng cho mọi bài toán — phải <span class="accent">kiểm chứng trên chính dữ liệu đang dùng</span>.
+        </p>
+      </div>
+      <div class="slide-num">7</div>
+    </section>
+
+    <!-- Slide 8: four-step framework -->
+    <section class="slide slide--content">
+      <div class="slide-header">
+        <h2>7. Khung Kiểm Tra Bốn Bước</h2>
+      </div>
+      <div class="slide-body" style="gap:20px;">
+        <p style="margin:0; font-size:21px; color:#4b5563;">Trước khi tin vào một hình PCA, cần kiểm tra bốn điều:</p>
+        <ul class="clean" style="font-size:23px;">
+          <li><strong>1. Soát phân bố &amp; chọn phép co giãn.</strong><br/>
+            <span style="color:#4b5563;">Ngoại lai làm $L_\infty$/Range nén dẹp đám mây; Autoscaling khuếch đại nhiễu đo.</span></li>
+          <li><strong>2. Đọc phổ giá trị kỳ dị.</strong><br/>
+            <span style="color:#4b5563;">$\sigma_k \approx \sigma_{k+1}$ $\Rightarrow$ gộp không gian con, không diễn giải riêng từng trục.</span></li>
+          <li><strong>3. Đánh giá độ đủ mẫu.</strong><br/>
+            <span style="color:#4b5563;">Bắt buộc $n \gt m$; lấy $10m$ làm mốc; xác nhận bằng cross-validation hoặc bootstrap.</span></li>
+          <li><strong>4. Kiểm tra giả định tuyến tính.</strong><br/>
+            <span style="color:#4b5563;">Dữ liệu trên đa tạp phi tuyến $\Rightarrow$ PCA cục bộ, Isomap, Diffusion Maps.</span></li>
+        </ul>
+      </div>
+      <div class="slide-num">8</div>
+    </section>
+
+    <!-- Slide 9: End (Original THANK YOU image, no extra text) -->
+    <section class="slide slide--end"></section>
+  </main>
+</body>
+</html>
