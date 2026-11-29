@@ -14,7 +14,7 @@
 - **Nội dung trên slide**:
   - Tiêu đề chính (căn trái): `9.2.5. GEOMETRIC INTERPRETATION`
   - Tiêu đề phụ: `PCA nhìn từ hình học: quay trục, chiếu vuông góc và cái giá của việc bỏ chiều`
-  - Thành viên thực hiện: `<Điền tên thành viên>`
+  - Thành viên thực hiện: `Nguyễn Bình Minh — 20235780`
 - **Lời dẫn**: *"Sau khi đã có công thức SVD và một ứng dụng cụ thể, phần 9.2.5 trả lời câu hỏi: phép biến đổi của PCA trông như thế nào trong không gian, và khi nào thì không nên tin vào hình."*
 
 ---

@@ -1,7 +1,7 @@
 # 9.2.5. Geometric Interpretation — Diễn Giải Hình Học Của PCA
 
-> **Phạm vi**: Sách *Mark H. Holmes — Introduction to Scientific Computing and Data Analysis*, Mục 9.2.5 (bắt đầu từ tr. 414, Hình 9.6).  
-> **Người phụ trách**: `<Điền tên thành viên>`
+> **Phạm vi**: Sách *Mark H. Holmes — Introduction to Scientific Computing and Data Analysis*, Mục 9.2.5 (tr. 414–415).  
+> **Người phụ trách**: Nguyễn Bình Minh — 20235780
 
 ---
 
