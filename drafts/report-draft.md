@@ -1,7 +1,7 @@
 # Báo Cáo Bài Tập Lớn — Phân Tích Thành Phần Chính (PCA)
 
-> **Học phần**: Tính toán khoa học (SOICT — Đại học Bách khoa Hà Nội)
-> **Giảng viên hướng dẫn**: `[Tên giảng viên]`
+> **Học phần**: Tính toán khoa học (`IT4110` — Mã lớp: `171267`, SOICT — Đại học Bách khoa Hà Nội)
+> **Giảng viên hướng dẫn**: TS. Tạ Duy Hoàng
 > **Nhóm thực hiện**: Nguyễn Minh Đức (`20236024`), Nguyễn Bình Minh (`20235780`), Lê Hải Anh (`20236019`), Hoàng Khánh Trình (`20236056`), Đặng Vũ Khánh Vân (`202517115`), Nguyễn Minh Đức (`202517085`)
 > **Tài liệu chuẩn**: Mark H. Holmes, *Introduction to Scientific Computing and Data Analysis*, Chương 9, Mục 9.2 (tr. 397–418).
 
@@ -216,15 +216,15 @@ Chạy SVD trên $P_{\text{train}} \in \mathbb{R}^{52 \times 8}$ thu được k�
 *Bảng 1 — Giá trị kỳ dị và tỷ lệ đóng góp phương sai của từng thành phần đơn lẻ ($j = 1, \dots, 8$):*
 
 | Chỉ số thành phần $j$ | Giá trị kỳ dị $\sigma_j$ | Đóng góp riêng lẻ ($\sigma_j^2 / \|P\|_F^2$) |
-| :---: | :---: | :---: |
-| **1** | **18.8063** | $85.02\%$ |
-| **2** | **5.4178** | $7.06\%$ |
-| **3** | $4.2784$ | $4.40\%$ |
-| **4** | $3.1603$ | $2.40\%$ |
-| **5** | $1.6044$ | $0.62\%$ |
-| **6** | $1.2829$ | $0.40\%$ |
-| **7** | $0.6506$ | $0.10\%$ |
-| **8** | $0.1837$ | $0.01\%$ |
+| :-------------------: | :----------------------: | :------------------------------------------: |
+|         **1**         |       **18.8063**        |                  $85.02\%$                   |
+|         **2**         |        **5.4178**        |                   $7.06\%$                   |
+|         **3**         |         $4.2784$         |                   $4.40\%$                   |
+|         **4**         |         $3.1603$         |                   $2.40\%$                   |
+|         **5**         |         $1.6044$         |                   $0.62\%$                   |
+|         **6**         |         $1.2829$         |                   $0.40\%$                   |
+|         **7**         |         $0.6506$         |                   $0.10\%$                   |
+|         **8**         |         $0.1837$         |                   $0.01\%$                   |
 
 *Bảng 2 — Tổng phương sai giữ lại và sai số tương đối $R(k)$ khi giữ lại $k$ thành phần đầu tiên ($1 \le k \le 8$):*
 
@@ -311,5 +311,3 @@ Báo cáo đã trình bày có hệ thống cơ sở toán học, quy trình thu
 
 1. Mark H. Holmes, *Introduction to Scientific Computing and Data Analysis*, Springer (2016), Chapter 9 (Section 9.2, pp. 397–418) và bộ dữ liệu kèm theo tại `HolmesRPI/IntroSciComp2nd`.
 2. Vũ Văn Thiệu, Ban Hà Bằng, Tạ Duy Hoàng, *Giáo trình Tính toán khoa học*, Đại học Bách khoa Hà Nội (SOICT).
-3. Pearson, K. (1901), *On lines and planes of closest fit to systems of points in space*, Philosophical Magazine, 2(11), 559–572.
-4. Hotelling, H. (1933), *Analysis of a complex of statistical variables into principal components*, Journal of Educational Psychology, 24(6), 417–441.
