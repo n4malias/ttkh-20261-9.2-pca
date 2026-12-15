@@ -2,7 +2,7 @@
 
 > **Học phần**: Tính toán khoa học (SOICT — Đại học Bách khoa Hà Nội)
 > **Giảng viên hướng dẫn**: `[Tên giảng viên]`
-> **Nhóm thực hiện**: `[Tên thành viên 1 (MSSV)]`, `[Tên thành viên 2 (MSSV)]`, ...
+> **Nhóm thực hiện**: Nguyễn Minh Đức (`20236024`), Nguyễn Bình Minh (`20235780`), Lê Hải Anh (`20236019`), Hoàng Khánh Trình (`20236056`), Đặng Vũ Khánh Vân (`202517115`), Nguyễn Minh Đức (`202517085`)
 > **Tài liệu chuẩn**: Mark H. Holmes, *Introduction to Scientific Computing and Data Analysis*, Chương 9, Mục 9.2 (tr. 397–418).
 
 ---
