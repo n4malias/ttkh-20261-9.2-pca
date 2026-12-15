@@ -1,0 +1,9 @@
+\clearpage
+\chaptercustom{4}{KẾT LUẬN}
+
+Báo cáo đã trình bày có hệ thống cơ sở toán học, quy trình thuật toán và thực nghiệm ứng dụng của phương pháp Phân tích Thành phần Chính (PCA):
+\begin{enumerate}
+    \item \textbf{Về mặt lý thuyết}: Làm rõ nền tảng đại số tuyến tính và mối liên hệ trực tiếp giữa khai triển giá trị kỳ dị $P = U\Sigma V^T$ với bài toán trị riêng của $P^T P$; chứng minh đầy đủ Định lý PCD (cả trường hợp $k=1$ và quy nạp tổng quát $k$ chiều với $\mu_r = 0$), đẳng thức bảo toàn năng lượng $\|P\|_F^2 = \sum \sigma_j^2$ và công thức sai số tương đối $R(k)$.
+    \item \textbf{Về mặt thực nghiệm}: Triển khai hoàn chỉnh quy trình Train/Test chống rò rỉ dữ liệu trên bộ \textit{Crime Data} gốc (105 thành phố, 8 biến) của Mark H. Holmes. Kết quả thực nghiệm khẳng định mốc giảm chiều hợp lý $k = 2$ (giữ lại $92.07\%$ phương sai) và làm rõ khả năng dự đoán của mô hình 1-D so với 7-D trên từng loại biến.
+    \item \textbf{Hướng phát triển}: Kết hợp PCA với các kỹ thuật phi tuyến (Kernel PCA, Manifold Learning) hoặc tiền xử lý chống ngoại lai để xử lý hiệu quả hơn những biến đặc thù có quan hệ phi tuyến.
+\end{enumerate}

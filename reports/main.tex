@@ -1,0 +1,53 @@
+\documentclass{thesis-config}
+
+\title{Phân Tích Thành Phần Chính (PCA):\\Cơ Sở Toán Học và Ứng Dụng Crime Data}
+\universitycity{HÀ NỘI}
+\university{ĐẠI HỌC BÁCH KHOA HÀ NỘI}
+\school{Trường Công nghệ Thông tin và Truyền thông (SOICT)}
+\department{Tính toán khoa học}
+\specialization{Học phần: Tính toán khoa học}
+\degree{Báo cáo Bài tập lớn}
+\advisor{[Tên giảng viên]}
+\degreemonth{\the\month}
+\degreeyear{\the\year}
+\classcode{[Mã lớp học]}
+\members{Nguyễn Minh Đức -- 20236024 \\ Nguyễn Bình Minh -- 20235780 \\ Lê Hải Anh -- 20236019 \\ Hoàng Khánh Trình -- 20236056 \\ Đặng Vũ Khánh Vân -- 202517115 \\ Nguyễn Minh Đức -- 202517085}
+
+\begin{document}
+    \hypersetup{pageanchor=false}
+    \groupTitle
+    \addtocontents{toc}{\protect\thispagestyle{empty}}
+    \setcounter{tocdepth}{2}
+    \tableofcontents
+    \thispagestyle{empty}
+    \thesisbreak
+
+    \thesispagenumbering{roman}
+    \hypersetup{pageanchor=true}
+
+    \phantomsection
+    {
+        \let\oldnumberline\numberline
+        \renewcommand{\numberline}{\figurename~\oldnumberline}
+        \listoffigures
+    }
+    \addcontentsline{toc}{section}{\numberline{}DANH MỤC HÌNH VẼ}
+    \clearpage
+
+    \phantomsection
+    {
+        \let\oldnumberline\numberline
+        \renewcommand{\numberline}{\tablename~\oldnumberline}
+        \listoftables
+    }
+    \addcontentsline{toc}{section}{\numberline{}DANH MỤC BẢNG BIỂU}
+    \thesisbreak
+
+    \thesispagenumbering{arabic}
+
+    \input{sections/01_dat_van_de}
+    \input{sections/02_thuat_toan_phuong_phap}
+    \input{sections/03_ung_dung_thuc_nghiem}
+    \input{sections/04_ket_luan}
+    \input{sections/05_tai_lieu_tham_khao}
+\end{document}

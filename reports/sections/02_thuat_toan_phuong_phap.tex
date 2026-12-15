@@ -1,0 +1,192 @@
+\chaptercustom{2}{THUẬT TOÁN VÀ PHƯƠNG PHÁP}
+
+Bảng~\ref{tab:symbols} tóm tắt các ký hiệu toán học sử dụng xuyên suốt báo cáo theo quy ước của giáo trình Mark H. Holmes.
+
+\begin{table}[H]
+    \centering
+    \caption{Quy ước ký hiệu sử dụng trong Chương 2.}
+    \label{tab:symbols}
+    \small
+    \begin{tabularx}{\textwidth}{@{}c X l@{}}
+        \toprule
+        \textbf{Ký hiệu} & \textbf{Ý nghĩa} & \textbf{Miền giá trị / Kích thước} \\
+        \midrule
+        $Q = (q_{ij})$ & Ma trận dữ liệu thô gồm $n$ mẫu (hàng) và $m$ biến (cột) & $\mathbb{R}^{n \times m}$ \\
+        $\bar{q}_j,\; c_j$ & Trung bình cột $j$ và vector cột đã quy tâm ($c_{ij} = q_{ij} - \bar{q}_j$) & $\bar{q}_j \in \mathbb{R},\; c_j \in \mathbb{R}^n$ \\
+        $S_j,\; P$ & Hệ số tỷ lệ cùng thứ nguyên $q_j$ và ma trận chuẩn hóa $p_{ij} = c_{ij}/S_j$ & $S_j > 0,\; P \in \mathbb{R}^{n \times m}$ \\
+        $p_i$ & Vector điểm dữ liệu (hàng thứ $i$ của $P$) & $\mathbb{R}^m$ \\
+        $P = U\Sigma V^T$ & Khai triển SVD của $P$, $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_m \ge 0$ & $U \in \mathbb{R}^{n\times n},\, V \in \mathbb{R}^{m\times m}$ \\
+        $v_j,\; E_k,\; R(k)$ & Cột thứ $j$ của $V$, tổng bình phương sai số và sai số tương đối với $k$ chiều & $\|v_j\|_2=1,\; R(k)\in[0,1]$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Kiến thức nền tảng}
+
+Từ ma trận dữ liệu thô $Q \in \mathbb{R}^{n \times m}$, sau khi thực hiện chuẩn hóa qua hai bước (trừ trung bình cột và chia cho hệ số tỷ lệ $S_j$, trình bày chi tiết ở Mục~2.2), ta thu được ma trận chuẩn hóa $P \in \mathbb{R}^{n \times m}$ với các hàng là điểm dữ liệu $p_1, \dots, p_n \in \mathbb{R}^m$. Phương pháp PCA dựa trên bốn công cụ đại số tuyến tính sau:
+
+\begin{enumerate}
+    \item \textbf{Chuẩn vector và chuẩn Frobenius}: Với vector $x \in \mathbb{R}^m$, chuẩn Euclid là $\|x\|_2 = \sqrt{x^T x}$. Với ma trận $P \in \mathbb{R}^{n \times m}$, chuẩn Frobenius được định nghĩa là:
+    \begin{equation}
+        \|P\|_F = \sqrt{\sum_{i=1}^n \sum_{j=1}^m p_{ij}^2} = \sqrt{\sum_{i=1}^n \|p_i\|_2^2} \label{eq:frob_def}
+    \end{equation}
+    \item \textbf{Phép chiếu trực giao}: Chiếu điểm $p_i \in \mathbb{R}^m$ lên đường thẳng đi qua gốc tọa độ theo vector đơn vị $v_1$ ($\|v_1\|_2 = 1$) cho tọa độ chiếu $\alpha_i = p_i \cdot v_1$ và điểm hình chiếu $\hat{p}_i = (p_i \cdot v_1)v_1$.
+    \item \textbf{Định lý Phổ (Spectral Theorem)}: Ma trận $P^T P \in \mathbb{R}^{m \times m}$ luôn đối xứng thực ($(P^T P)^T = P^T P$) và nửa xác định dương vì với mọi $v \in \mathbb{R}^m$:
+    \begin{equation}
+        v^T (P^T P) v = (Pv)^T(Pv) = \|Pv\|_2^2 \ge 0 \label{eq:psd}
+    \end{equation}
+    Do đó, $P^T P$ có đủ $m$ trị riêng thực không âm $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_m \ge 0$ và tồn tại ma trận trực giao $V = [v_1, v_2, \dots, v_m] \in \mathbb{R}^{m \times m}$ ($V^T V = V V^T = I_m$) sao cho:
+    \begin{equation}
+        P^T P = V \Lambda V^T, \quad \Lambda = \operatorname{diag}(\lambda_1, \lambda_2, \dots, \lambda_m) \label{eq:spectral}
+    \end{equation}
+    \item \textbf{Khai triển giá trị kỳ dị (SVD)}: Theo định lý SVD, mọi ma trận $P \in \mathbb{R}^{n \times m}$ đều phân tích được thành:
+    \begin{equation}
+        P = U \Sigma V^T \label{eq:svd}
+    \end{equation}
+    trong đó:
+    \begin{itemize}
+        \item $U \in \mathbb{R}^{n \times n}$ và $V \in \mathbb{R}^{m \times m}$ là các ma trận trực giao ($U^T U = I_n$, $V^T V = V V^T = I_m$).
+        \item $\Sigma \in \mathbb{R}^{n \times m}$ là ma trận đường chéo chứa các giá trị kỳ dị $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$ ($r \le \min(n, m)$, và $\sigma_j = 0$ nếu $j > r$).
+    \end{itemize}
+    Thay \eqref{eq:svd} vào $P^T P$:
+    \begin{equation}
+        P^T P = (V \Sigma^T U^T)(U \Sigma V^T) = V (\Sigma^T \Sigma) V^T \label{eq:ptp_svd}
+    \end{equation}
+    Vì $U^T U = I_n$ và $\Sigma^T \Sigma = \operatorname{diag}(\sigma_1^2, \sigma_2^2, \dots, \sigma_m^2) \in \mathbb{R}^{m \times m}$, đối chiếu \eqref{eq:ptp_svd} với \eqref{eq:spectral} suy ra các cột của $V$ trong SVD chính là các vector riêng trực chuẩn của $P^T P$ và $\lambda_j = \sigma_j^2$ ($j = 1, \dots, m$).
+\end{enumerate}
+
+\subsection{Tiền xử lý dữ liệu: Dịch chuyển tâm và Chuẩn hóa tỷ lệ}
+
+Trước khi phân tích ma trận dữ liệu thô $Q = (q_{ij}) \in \mathbb{R}^{n \times m}$, dữ liệu bắt buộc phải trải qua hai bước biến đổi chuẩn hóa (Holmes, Mục 9.2.2--9.2.3):
+\begin{enumerate}
+    \item \textbf{Dịch chuyển về tâm dữ liệu (Centering)}: Tính trung bình cộng cột $\bar{q}_j = \frac{1}{n}\sum_{i=1}^n q_{ij}$ và đặt $c_{ij} = q_{ij} - \bar{q}_j$. Phép tịnh tiến này đưa trọng tâm đám mây điểm về gốc tọa độ $O(0, \dots, 0)$, nhờ đó siêu phẳng khớp tối ưu đi qua $O$ và triệt tiêu hệ số chặn.
+    \item \textbf{Chuẩn hóa tỷ lệ (Scaling)}: Chia mỗi cột đã quy tâm $c_j \in \mathbb{R}^n$ cho một hệ số tỷ lệ $S_j > 0$ \textbf{có cùng đơn vị đo với $q_j$}:
+    \begin{equation}
+        p_{ij} = \frac{c_{ij}}{S_j} = \frac{q_{ij} - \bar{q}_j}{S_j} \label{eq:scaling}
+    \end{equation}
+\end{enumerate}
+
+Nhờ \eqref{eq:scaling}, ma trận $P$ trở thành \textbf{vô thứ nguyên}, ngăn tình trạng một biến có độ lớn số học hàng triệu (như dân số) lấn át hoàn toàn phương sai của các biến nhỏ hơn hàng trăm lần (như số vụ giết người). Bảng~\ref{tab:scaling} tổng hợp 5 công thức chọn $S_j$ trong giáo trình Holmes (Mục 9.2.3, tr.~409--410).
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp các phương pháp chuẩn hóa tỷ lệ $S_j$ theo giáo trình Holmes.}
+    \label{tab:scaling}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l l X@{}}
+        \toprule
+        \textbf{Phương pháp chuẩn hóa} & \textbf{Công thức $S_j$} & \textbf{Đặc điểm và Phạm vi áp dụng} \\
+        \midrule
+        Chuẩn $L_1$ trung bình & $S_j = \frac{1}{n}\|c_j\|_1$ & Ít nhạy với điểm ngoại lai (outliers) hơn chuẩn $L_2$ \\
+        Chuẩn $L_2$ (RMS) & $S_j = \frac{1}{\sqrt{n}}\|c_j\|_2$ & Chuẩn hóa theo cỡ mẫu $n$; được Holmes dùng trực tiếp trong mã nguồn thực nghiệm Crime Data \\
+        Autoscaling (Z-score) & $S_j = \frac{1}{\sqrt{n-1}}\|c_j\|_2$ & Chia cho độ lệch chuẩn mẫu; $\frac{1}{n-1}P^T P$ là ma trận tương quan \\
+        Chuẩn vô cùng ($L_\infty$) & $S_j = \|c_j\|_\infty = \max_i |c_{ij}|$ & Đưa toàn bộ dữ liệu vào $[-1, 1]$ (dùng trong ví dụ Word Length) \\
+        Range scaling & $S_j = \max_i q_{ij} - \min_i q_{ij}$ & Chuẩn hóa theo biên độ lớn nhất -- nhỏ nhất của biến thô \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Định lý Principal Component Decomposition (PCD) và Chứng minh}
+
+\begin{theorem}[Principal Component Decomposition --- Holmes, Theorem 9.1, tr.~405]
+Cho $P \in \mathbb{R}^{n \times m}$ có khai triển SVD là $P = U\Sigma V^T$ với các cột trực chuẩn của $V$ là $v_1, v_2, \dots, v_m$ ứng với $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_m \ge 0$. Khi đó, với mọi $1 \le k < m$, không gian con $k$ chiều đi qua gốc tọa độ tối thiểu hóa tổng bình phương khoảng cách vuông góc $E_k$ tới các điểm $p_1, \dots, p_n$ được sinh bởi $k$ cột đầu tiên $v_1, v_2, \dots, v_k$ của ma trận $V$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Bước 1 --- Trường hợp $k = 1$ (Bài toán tối ưu một trục đơn vị $v_1$).}
+Với một vector đơn vị $v_1 \in \mathbb{R}^m$ ($\|v_1\|_2^2 = v_1^T v_1 = 1$), hình chiếu vuông góc của điểm $p_i$ lên đường thẳng sinh bởi $v_1$ là $\hat{p}_i = (p_i \cdot v_1)v_1$. Vì $(p_i - \hat{p}_i) \perp \hat{p}_i$, áp dụng định lý Pythagoras trong $\mathbb{R}^m$ ta có bình phương khoảng cách vuông góc từ $p_i$ tới đường thẳng là:
+\begin{equation}
+    d_i^2 = \|p_i - \hat{p}_i\|_2^2 = \|p_i\|_2^2 - \|\hat{p}_i\|_2^2 = p_i \cdot p_i - (p_i \cdot v_1)^2 \label{eq:dist_1d}
+\end{equation}
+Cộng theo toàn bộ $n$ điểm và lưu ý vector cột $P v_1$ có phần tử thứ $i$ đúng bằng $p_i \cdot v_1$, nên $\sum_{i=1}^n (p_i \cdot v_1)^2 = \|P v_1\|_2^2 = v_1^T (P^T P) v_1$. Tổng bình phương sai số trở thành:
+\begin{equation}
+    E_1(v_1) = \sum_{i=1}^n d_i^2 = \sum_{i=1}^n \|p_i\|_2^2 - v_1^T (P^T P) v_1 = \|P\|_F^2 - v_1^T (P^T P) v_1 \label{eq:e1}
+\end{equation}
+Để tìm cực tiểu của $E_1(v_1)$ dưới ràng buộc $v_1^T v_1 - 1 = 0$, ta lập hàm Lagrange:
+\begin{equation}
+    \mathcal{L}(v_1, \lambda_1) = \|P\|_F^2 - v_1^T (P^T P) v_1 + \lambda_1 (v_1^T v_1 - 1) \label{eq:lagrange1}
+\end{equation}
+Lấy gradient theo $v_1$ và cho bằng không (sử dụng tính đối xứng của $P^T P$):
+\begin{equation}
+    \nabla_{v_1}\mathcal{L} = -2(P^T P)v_1 + 2\lambda_1 v_1 = 0 \iff (P^T P)v_1 = \lambda_1 v_1 \label{eq:eig1}
+\end{equation}
+Nhân trái \eqref{eq:eig1} với $v_1^T$ và dùng $v_1^T v_1 = 1$, ta được $v_1^T (P^T P) v_1 = \lambda_1$. Thay vào \eqref{eq:e1} cho $E_1(v_1) = \|P\|_F^2 - \lambda_1$. Vì kết quả phân rã SVD \eqref{eq:ptp_svd} ở Mục~2.1 đã chỉ ra các cột của $V$ là vector riêng trực chuẩn của $P^T P$ ứng với $\lambda_1 = \sigma_1^2 \ge \dots \ge \lambda_m = \sigma_m^2$, nên $E_1$ đạt giá trị nhỏ nhất khi chọn trị riêng lớn nhất $\lambda_{\max} = \sigma_1^2$, tức $v_1$ chính là cột đầu tiên của $V$.
+
+\textbf{Bước 2 --- Quy nạp cho $k$ chiều ($2 \le k < m$).}
+Giả sử không gian con $k$ chiều được sinh bởi cơ sở trực chuẩn $\{w_1, \dots, w_k\}$ thỏa mãn $w_r^T w_r = 1$ và $w_r^T w_s = 0$ ($\forall r \ne s$). Hình chiếu của $p_i$ lên không gian con này là $\hat{p}_i = \sum_{r=1}^k (p_i \cdot w_r)w_r$. Do các vector thành phần $(p_i \cdot w_r)w_r$ đôi một trực giao với nhau ($w_r \cdot w_s = 0$ khi $r \ne s$), áp dụng định lý Pythagoras nhiều chiều ta thu được:
+\begin{equation}
+    \|\hat{p}_i\|_2^2 = \left\|\sum_{r=1}^k (p_i \cdot w_r)w_r\right\|_2^2 = \sum_{r=1}^k (p_i \cdot w_r)^2 \label{eq:proj_k}
+\end{equation}
+Cộng theo $i = 1, \dots, n$ tương tự \eqref{eq:e1}, tổng bình phương khoảng cách vuông góc $E_k$ viết gọn thành:
+\begin{equation}
+    E_k(w_1,\dots,w_k) = \|P\|_F^2 - \sum_{r=1}^k w_r^T (P^T P) w_r \label{eq:ek_sum}
+\end{equation}
+Theo giả thiết quy nạp, $k-1$ trục tối ưu đầu tiên đã chọn là $w_s = v_s$ ($s = 1, \dots, k-1$) thỏa $(P^T P)v_s = \lambda_s v_s$ và $v_s^T v_s = 1$. Tách số hạng $r = k$ trong \eqref{eq:ek_sum} và thay $w_s^T (P^T P) w_s = v_s^T (\lambda_s v_s) = \lambda_s (v_s^T v_s) = \lambda_s$ ($s = 1, \dots, k-1$), ta được hàm mục tiêu chỉ còn phụ thuộc vào ẩn $w_k$:
+\begin{equation}
+    E_k(w_k) = \|P\|_F^2 - \sum_{s=1}^{k-1} \lambda_s - w_k^T (P^T P) w_k \label{eq:ek_wk}
+\end{equation}
+Lập hàm Lagrange cho bài toán cực tiểu hóa $E_k(w_k)$ với ràng buộc chuẩn hóa $w_k^T w_k = 1$ và các ràng buộc trực giao $v_s^T w_k = 0$ ($s = 1, \dots, k-1$):
+\begin{equation}
+    \mathcal{L}_k(w_k, \lambda_k, \mu) = \|P\|_F^2 - \sum_{s=1}^{k-1} \lambda_s - w_k^T(P^T P)w_k + \lambda_k(w_k^T w_k - 1) + \sum_{s=1}^{k-1} \mu_s (v_s^T w_k) \label{eq:lagrange_k}
+\end{equation}
+Lấy gradient theo $w_k$ và cho bằng không:
+\begin{equation}
+    -2(P^T P)w_k + 2\lambda_k w_k + \sum_{s=1}^{k-1} \mu_s v_s = 0 \label{eq:grad_k}
+\end{equation}
+Nhân trái \eqref{eq:grad_k} với $v_r^T$ ($1 \le r \le k-1$):
+\begin{itemize}
+    \item Vì hệ $\{v_1,\dots,v_{k-1}\}$ trực chuẩn, trong tổng $\sum_{s=1}^{k-1} \mu_s (v_r^T v_s)$ mọi số hạng $s \ne r$ bị triệt tiêu ($v_r^T v_s = 0$), chỉ còn duy nhất số hạng $s = r$ có $v_r^T v_r = 1$, cho kết quả $\mu_r$.
+    \item Hai số hạng đầu đều triệt tiêu vì $v_r^T w_k = 0$ và $v_r^T (P^T P) w_k = ((P^T P)v_r)^T w_k = \lambda_r (v_r^T w_k) = 0$.
+\end{itemize}
+Suy ra $\mu_r = 0$ với mọi $r = 1, \dots, k-1$. Do đó \eqref{eq:grad_k} rút gọn thành $(P^T P)w_k = \lambda_k w_k$ và sai số là:
+\begin{equation}
+    E_k = \|P\|_F^2 - (\lambda_1 + \lambda_2 + \dots + \lambda_k) \label{eq:ek_eig}
+\end{equation}
+Để $E_k$ nhỏ nhất, phải chọn $\lambda_k$ là trị riêng lớn thứ $k$ của $P^T P$ ($\lambda_k = \sigma_k^2$), tương ứng với $w_k = v_k$.
+\end{proof}
+
+\subsection{Diễn giải hình học và Sai số xấp xỉ \texorpdfstring{$R(k)$}{R(k)}}
+
+Trong không gian $\mathbb{R}^3$ (Holmes, Mục 9.2.5), một đám mây điểm thường phân bố dạng khối bầu dục (ellipsoid). Về mặt hình học, PCA thực hiện hai phép biến đổi: (1) đưa tâm đám mây về gốc tọa độ $O$, và (2) xoay hệ trục sang các vector trực chuẩn $(v_1, v_2, v_3)$ sao cho $v_1$ hướng theo phương phân tán dài nhất, $v_2$ theo phương phân tán lớn thứ hai (vuông góc $v_1$), và $v_3$ theo phương có độ trải nhỏ nhất. Khi độ trải theo $v_3$ rất nhỏ ($\sigma_3 \ll \sigma_1, \sigma_2$), phép chiếu xuống mặt phẳng $(v_1, v_2)$ làm phẳng dữ liệu từ 3D về 2D mà hầu như không làm mất thông tin (Hình~\ref{fig:svd_ellipsoid}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig_02_svd_ellipsoid.png}
+    \caption{Minh họa hình học xoay trục khối ellipsoid 3D và hình chiếu xuống mặt phẳng $(v_1, v_2)$.}
+    \label{fig:svd_ellipsoid}
+\end{figure}
+
+Để định lượng sai số khi chỉ giữ $k$ trục đầu tiên, khi dùng đủ toàn bộ $m$ cột trực chuẩn của $V$ thì sai số xấp xỉ $E_m = 0$, nên từ \eqref{eq:ek_eig} với $k = m$ và $\lambda_j = \sigma_j^2$ suy ra đẳng thức bảo toàn năng lượng:
+\begin{equation}
+    \|P\|_F^2 = \sum_{i=1}^n \|p_i\|_2^2 = \sum_{j=1}^m \|P v_j\|_2^2 = \sum_{j=1}^m \sigma_j^2 \label{eq:energy}
+\end{equation}
+Thay \eqref{eq:energy} và $\lambda_j = \sigma_j^2$ vào \eqref{eq:ek_eig}, tổng bình phương sai số bị bỏ đi khi giữ $k$ thành phần (tương ứng công thức (9.24) trong sách Holmes) là:
+\begin{equation}
+    E_k = \sum_{j=1}^m \sigma_j^2 - \sum_{j=1}^k \sigma_j^2 = \sum_{j=k+1}^m \sigma_j^2 \label{eq:ek_sigma}
+\end{equation}
+Từ đó thu được \textbf{sai số tương đối $R(k)$} (tỷ lệ phương sai bị mất, tương ứng công thức (9.25) của Holmes, tr.~416):
+\begin{equation}
+    R(k) = \frac{E_k}{\|P\|_F^2} = \frac{\sigma_{k+1}^2 + \sigma_{k+2}^2 + \cdots + \sigma_m^2}{\sigma_1^2 + \sigma_2^2 + \cdots + \sigma_m^2}, \quad (1 \le k < m) \label{eq:rk}
+\end{equation}
+Tỷ lệ thông tin (phương sai) giữ lại tương ứng bằng $1 - R(k)$.
+
+\subsection{Thuật toán PCA qua SVD và Tiêu chuẩn chọn \texorpdfstring{$k$}{k}}
+
+Quy trình tính toán PCA cho một ma trận dữ liệu $Q \in \mathbb{R}^{n \times m}$ gồm 5 bước:
+\begin{enumerate}
+    \item \textbf{Dịch chuyển tâm}: Tính trung bình cột $\bar{q}_j = \frac{1}{n}\sum_{i=1}^n q_{ij}$ và $c_{ij} = q_{ij} - \bar{q}_j$.
+    \item \textbf{Chuẩn hóa tỷ lệ}: Chọn hệ số $S_j > 0$ phù hợp và tính $P = (p_{ij})$ với $p_{ij} = c_{ij}/S_j$.
+    \item \textbf{Khai triển SVD}: Tính trực tiếp $P = U \Sigma V^T$ bằng thuật toán SVD số học để thu $\sigma_1 \ge \dots \ge \sigma_m$ và $V = [v_1, \dots, v_m]$.
+    \item \textbf{Chọn số chiều $k$}: Áp dụng một trong ba tiêu chuẩn: \textbf{Guttman--Kaiser}, \textbf{Cattell's Scree Test}, hoặc \textbf{Ngưỡng sai số $R(k) < \text{tol}$}.
+    \item \textbf{Xấp xỉ không gian con $k$ chiều}: Lấy $V_k = [v_1, \dots, v_k] \in \mathbb{R}^{m \times k}$; mỗi điểm dữ liệu $p_i$ được xấp xỉ bởi hình chiếu $\hat{p}_i = \sum_{j=1}^k \alpha_{ij} v_j$ với hệ số $\alpha_{ij} = p_i \cdot v_j$.
+\end{enumerate}
+
+\textbf{Lưu ý ổn định số học}: Luôn chạy SVD trực tiếp trên $P$ thay vì tính tường minh ma trận $P^T P$ rồi tìm trị riêng, vì $\kappa(P^T P) = \kappa(P)^2$ dễ làm mất chữ số có nghĩa ở các giá trị kỳ dị nhỏ $\sigma_m$.
+
+Ba tiêu chuẩn chọn số thành phần chính $k$ theo Holmes (Mục 9.2.6, tr.~416--417):
+\begin{itemize}
+    \item \textbf{Tiêu chuẩn Guttman--Kaiser}: Tính giá trị kỳ dị trung bình $\bar{\sigma} = \frac{1}{m}\sum_{j=1}^m \sigma_j$ và chỉ giữ lại các thành phần thỏa $\sigma_j > \bar{\sigma}$ (các trục mang thông tin trên mức trung bình).
+    \item \textbf{Kiểm tra khuỷu tay (Cattell's Scree Test)}: Vẽ đồ thị $\sigma_k$ giảm dần theo $k$ và chọn điểm gãy (``khuỷu tay'') nơi đường cong chuyển từ dốc đứng sang đi ngang thoải.
+    \item \textbf{Ngưỡng sai số tương đối $R(k) < \text{tol}$}: Chọn $k$ nhỏ nhất sao cho phần mất mát nhỏ hơn ngưỡng cho trước (thường $\text{tol} \in [0{,}05;\; 0{,}25]$, giữ lại $75\%\text{--}95\%$ tổng phương sai).
+\end{itemize}
+*(Minh họa trực quan đồ thị $\sigma_k$ kèm ngưỡng Guttman--Kaiser và đường cong $R(k)$ được trình bày trực tiếp trên dữ liệu Crime Data ở Hình~\ref{fig:crime_scree_rk}, Chương~3).*

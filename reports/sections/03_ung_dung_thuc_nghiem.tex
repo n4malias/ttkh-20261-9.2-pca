@@ -1,0 +1,213 @@
+\chaptercustom{3}{ỨNG DỤNG VÀ THỰC NGHIỆM}
+
+\subsection{Môi trường thực nghiệm}
+
+Toàn bộ thí nghiệm được cài đặt tự viết bằng \textbf{Python 3.13} sử dụng hai thư viện chính: \texttt{numpy} (tính toán ma trận và khai triển SVD) và \texttt{matplotlib}.
+
+\subsection{Dữ liệu thực nghiệm}
+
+Dữ liệu thực nghiệm là tập \textbf{Crime Data gốc} (\texttt{crime\_data\_2009.txt}, \textit{U.S. Census Bureau}, số liệu tội phạm năm 2009 tại các thành phố lớn nhất Hoa Kỳ), gồm \textbf{$n = 105$ thành phố} và \textbf{$m = 8$ biến} \textit{(dân số và số vụ của 7 loại tội phạm)}:
+\begin{itemize}
+    \item \texttt{Population}, \texttt{Murder}, \texttt{Rape}, \texttt{Robbery}, \texttt{Assault}, \texttt{Burglary}, \texttt{Larceny}, \texttt{Vehicle Theft}.
+\end{itemize}
+
+\textbf{Quy trình Train / Test và phương pháp thực nghiệm}:
+\begin{itemize}
+    \item \textbf{Chia dữ liệu}: Tách xen kẽ các hàng của tập dữ liệu thành tập Training ($n_{\text{train}} = 52$, các hàng lẻ) và tập Testing ($n_{\text{test}} = 52$, các hàng chẵn).
+    \item \textbf{Chuẩn hóa chống rò rỉ dữ liệu (Data Leakage)}: Tính trung bình $\bar{q}_j^{\text{train}}$ và hệ số tỷ lệ \textbf{RMS} (\textit{Root Mean Square}: $S_j^{\text{train}} = \frac{1}{\sqrt{n_{\text{train}}}}\|c_j\|_2$) \textbf{chỉ trên tập Training}; giữ nguyên hai giá trị này để chuẩn hóa tập Testing.
+    \item \textbf{Kịch bản đánh giá}:
+    \begin{itemize}
+        \item Xác định phổ giá trị kỳ dị $\sigma_j$ và ngưỡng chọn số chiều $k$.
+        \item Kiểm định dự đoán 1-D từ 1 biến (\texttt{Murder}) sang 7 biến còn lại.
+        \item Kiểm định dự đoán 7-D từ 7 biến đã biết sang 1 biến còn lại (\texttt{Vehicle Theft} và \texttt{Murder}).
+    \end{itemize}
+\end{itemize}
+
+\subsection{Mô tả kết quả thực nghiệm}
+
+\subsubsection{Thống kê mô tả và Phổ giá trị kỳ dị trên tập Training}
+
+Bảng~\ref{tab:crime_stats} tóm tắt phân bố thô của 8 biến trên tập Training ($n_{\text{train}} = 52$), cho thấy sự chênh lệch hàng trăm nghìn lần về thang đo giữa \texttt{Population} và các biến tội phạm.
+
+\begin{table}[H]
+    \centering
+    \caption{Thống kê mô tả 8 biến dữ liệu Crime Data trên tập Training ($n_{\text{train}} = 52$).}
+    \label{tab:crime_stats}
+    \small
+    \begin{tabular}{l r r r r}
+        \toprule
+        \textbf{Biến đặc trưng} & \textbf{Trung bình $\bar{q}_j$} & \textbf{Hệ số tỷ lệ $S_j$ (RMS)} & \textbf{Nhỏ nhất} & \textbf{Lớn nhất} \\
+        \midrule
+        \texttt{Population}    & $640{,}405.67$ & $1{,}154{,}732.78$ & $202{,}714$ & $8{,}400{,}907$ \\
+        \texttt{Murder}        & $5{,}268.12$   & $7{,}517.66$       & $153$       & $46{,}357$ \\
+        \texttt{Rape}          & $70.58$        & $97.11$            & $2$         & $471$ \\
+        \texttt{Robbery}       & $221.56$       & $205.70$           & $19$        & $896$ \\
+        \texttt{Assault}       & $2{,}122.37$   & $3{,}163.11$       & $55$        & $18{,}597$ \\
+        \texttt{Burglary}      & $25{,}812.33$  & $27{,}371.50$      & $2{,}996$   & $142{,}000$ \\
+        \texttt{Larceny}       & $5{,}875.96$   & $5{,}891.17$       & $481$       & $29{,}279$ \\
+        \texttt{Vehicle Theft} & $17{,}015.08$  & $19{,}688.83$      & $2{,}365$   & $112{,}526$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Chạy SVD trên $P_{\text{train}} \in \mathbb{R}^{52 \times 8}$ thu được kết quả ở Bảng~\ref{tab:svd_single} và Bảng~\ref{tab:svd_cum} (với giá trị kỳ dị trung bình Guttman--Kaiser $\bar{\sigma} = 4.4231$).
+
+\begin{table}[H]
+    \centering
+    \caption{Giá trị kỳ dị và tỷ lệ đóng góp phương sai của từng thành phần đơn lẻ ($j = 1, \dots, 8$).}
+    \label{tab:svd_single}
+    \small
+    \begin{tabular}{c c c}
+        \toprule
+        \textbf{Chỉ số thành phần $j$} & \textbf{Giá trị kỳ dị $\sigma_j$} & \textbf{Đóng góp riêng lẻ ($\sigma_j^2 / \|P\|_F^2$)} \\
+        \midrule
+        \textbf{1} & \textbf{18.8063} & $85.02\%$ \\
+        \textbf{2} & \textbf{5.4178}  & $7.06\%$ \\
+        3 & $4.2784$ & $4.40\%$ \\
+        4 & $3.1603$ & $2.40\%$ \\
+        5 & $1.6044$ & $0.62\%$ \\
+        6 & $1.2829$ & $0.40\%$ \\
+        7 & $0.6506$ & $0.10\%$ \\
+        8 & $0.1837$ & $0.01\%$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng phương sai giữ lại và sai số tương đối $R(k)$ khi giữ lại $k$ thành phần đầu tiên.}
+    \label{tab:svd_cum}
+    \small
+    \begin{tabular}{c c c}
+        \toprule
+        \textbf{Số thành phần giữ lại $k$} & \textbf{Phương sai tích lũy $1 - R(k)$} & \textbf{Sai số tương đối $R(k)$} \\
+        \midrule
+        1 & $85.02\%$ & $14.98\%$ \\
+        \textbf{2} & \textbf{92.07\%} & \textbf{7.93\%} \\
+        3 & $96.47\%$ & $3.53\%$ \\
+        4 & $98.88\%$ & $1.12\%$ \\
+        5 & $99.49\%$ & $0.51\%$ \\
+        6 & $99.89\%$ & $0.11\%$ \\
+        7 & $99.99\%$ & $0.01\%$ \\
+        8 & $100.00\%$ & $0.00\%$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/fig_03_crime_scree_rk.png}
+    \caption{Phổ giá trị kỳ dị và đường cong sai số tương đối $R(k)$ trên dữ liệu Crime Data.}
+    \label{fig:crime_scree_rk}
+\end{figure}
+
+Cả tiêu chuẩn Guttman--Kaiser ($\sigma_1, \sigma_2 > \bar{\sigma} = 4.4231$, trong khi $\sigma_3 = 4.2784 < \bar{\sigma}$), điểm khuỷu tay trên đồ thị Scree (Hình~\ref{fig:crime_scree_rk}) lẫn ngưỡng $R(k) < 10\%$ đều hội tụ tại \textbf{$k = 2$} (bảo toàn $92.07\%$ phương sai gốc).
+
+\subsubsection{Thí nghiệm 1 --- Xấp xỉ 1-D (Dùng \texttt{Murder} dự đoán 7 biến còn lại)}
+
+Xét một thành phố bất kỳ trên tập Test có vector chuẩn hóa $p = [p_1, p_2, \dots, p_8]^T$ (với $p_2$ là \texttt{Murder}). Theo xấp xỉ $k=1$ của Định lý PCD, $p$ được xấp xỉ dọc theo trục chính thứ nhất $v_1$:
+\begin{equation}
+    p = \begin{bmatrix} p_1 \\ p_2 \\ \vdots \\ p_8 \end{bmatrix} \approx \alpha v_1 = \alpha \begin{bmatrix} v_{11} \\ v_{21} \\ \vdots \\ v_{81} \end{bmatrix} \implies
+    \begin{cases}
+        p_2 \approx \alpha v_{21} \implies \alpha = \dfrac{p_2}{v_{21}}, \\[8pt]
+        p_i \approx \alpha v_{i1} = a_i p_2, \quad a_i = \dfrac{v_{i1}}{v_{21}} & (i \ne 2).
+    \end{cases} \label{eq:pred_1d}
+\end{equation}
+Kết quả dự đoán trên tập Testing được tổng hợp trong Bảng~\ref{tab:crime_1d} và minh họa tại Hình~\ref{fig:crime_1d}.
+
+\begin{table}[H]
+    \centering
+    \caption{Kết quả thí nghiệm 1-D dùng \texttt{Murder} dự đoán 7 biến còn lại trên tập Testing.}
+    \label{tab:crime_1d}
+    \small
+    \begin{tabular}{l c c c c}
+        \toprule
+        \textbf{Biến mục tiêu} & \textbf{Hệ số góc $a_i$} & \textbf{MSPE (Test)} & \textbf{MAD (Test)} & \textbf{Hệ số $R^2$ (Test)} \\
+        \midrule
+        \texttt{Assault}       & $0.995$ & $0.0213$ & $0.0900$ & \textbf{0.950} \\
+        \texttt{Rape}          & $0.910$ & $0.0343$ & $0.1493$ & $0.916$ \\
+        \texttt{Burglary}      & $0.998$ & $0.0693$ & $0.1703$ & $0.826$ \\
+        \texttt{Vehicle Theft} & $0.980$ & $0.0735$ & $0.1875$ & $0.772$ \\
+        \texttt{Robbery}       & $0.902$ & $0.2465$ & $0.3765$ & $0.769$ \\
+        \texttt{Population}    & $0.908$ & $0.0671$ & $0.2018$ & $0.757$ \\
+        \texttt{Larceny}       & $0.893$ & $0.1405$ & $0.2494$ & $0.743$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.84\textwidth]{figures/fig_04_crime_1d.png}
+    \caption{Thí nghiệm 1-D: Dùng \texttt{Murder} dự đoán 4 biến đại diện trên tập Testing.}
+    \label{fig:crime_1d}
+\end{figure}
+
+\subsubsection{Thí nghiệm 2 --- Xấp xỉ 7-D (Dùng 7 biến dự đoán 1 biến còn lại)}
+
+Chọn mô hình xấp xỉ $k = 7$ thành phần chính đầu tiên theo Định lý PCD và hoán đổi cột dữ liệu sao cho biến cần dự đoán nằm ở vị trí $p_1$, xấp xỉ $p \approx \sum_{i=1}^7 \alpha_i v_i$ được viết thành hệ ma trận (tương ứng công thức (9.22) trong sách Holmes, tr.~413):
+\begin{equation}
+    \begin{bmatrix} p_1 \\ \hline p_2 \\ \vdots \\ p_8 \end{bmatrix} =
+    \begin{bmatrix} v_{11} & v_{12} & \cdots & v_{17} \\ \hline v_{21} & v_{22} & \cdots & v_{27} \\ \vdots & \vdots & \ddots & \vdots \\ v_{81} & v_{82} & \cdots & v_{87} \end{bmatrix}
+    \begin{bmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_7 \end{bmatrix} \label{eq:mat_7d}
+\end{equation}
+Tách phần khối dưới gồm 7 phương trình và 7 ẩn $\alpha = [\alpha_1, \dots, \alpha_7]^T$:
+\begin{equation}
+    \begin{bmatrix} p_2 \\ \vdots \\ p_8 \end{bmatrix} =
+    \underbrace{\begin{bmatrix} v_{21} & \cdots & v_{27} \\ \vdots & \ddots & \vdots \\ v_{81} & \cdots & v_{87} \end{bmatrix}}_{V_{\text{dưới}} \in \mathbb{R}^{7\times 7}}
+    \begin{bmatrix} \alpha_1 \\ \vdots \\ \alpha_7 \end{bmatrix}
+    \implies \alpha_i = \sum_{j=2}^8 a_{ij} p_j, \quad (A_{\text{inv}} = V_{\text{dưới}}^{-1}) \label{eq:inv_7d}
+\end{equation}
+Thế biểu thức của $\alpha_i$ từ \eqref{eq:inv_7d} vào hàng thứ nhất $p_1 = \sum_{i=1}^7 v_{1i}\alpha_i$ của \eqref{eq:mat_7d}:
+\begin{equation}
+    p_1 = \sum_{i=1}^7 v_{1i}\left(\sum_{j=2}^8 a_{ij} p_j\right) = \sum_{j=2}^8 \left(\sum_{i=1}^7 v_{1i} a_{ij}\right) p_j = a_2 p_2 + a_3 p_3 + \cdots + a_8 p_8 \label{eq:pred_7d}
+\end{equation}
+với $a_j = \sum_{i=1}^7 v_{1i} a_{ij}$ (tương ứng công thức (9.23) trong sách Holmes). Kết quả đối chiếu được trình bày trong Bảng~\ref{tab:crime_7d} và Hình~\ref{fig:crime_7d}.
+
+\begin{table}[H]
+    \centering
+    \caption{Kết quả thí nghiệm 7-D dự đoán \texttt{Vehicle Theft} và \texttt{Murder} trên tập Testing.}
+    \label{tab:crime_7d}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{l c c c c l}
+        \toprule
+        \textbf{Biến mục tiêu} & \textbf{MSPE} & \textbf{RMSE} & \textbf{MAD} & \textbf{$R^2$} & \textbf{So với 1-D} \\
+        \midrule
+        \texttt{Vehicle Theft} & \textbf{0.0110} & \textbf{0.1047} & \textbf{0.0634} & \textbf{0.973} & Cải thiện mạnh ($0.772 \to 0.973$) \\
+        \texttt{Murder}        & $144.0781$      & $12.0033$       & $7.2685$        & $0.233$        & Sai lệch rất lớn \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig_05_crime_7d.png}
+    \caption{Thí nghiệm 7-D: Dự đoán \texttt{Vehicle Theft} và \texttt{Murder} trên tập Testing đối chiếu đường $y = x$.}
+    \label{fig:crime_7d}
+\end{figure}
+
+\subsection{Phân tích kết quả}
+
+\begin{itemize}
+    \item \textbf{Kết quả thực nghiệm 1-D}:
+    \begin{itemize}
+        \item Khi chỉ dùng \texttt{Murder} để dự đoán các biến khác trên tập Test, mô hình ước lượng khá chính xác \texttt{Assault} ($R^2 = 0.950$) và đạt mức khá đối với \texttt{Population} ($R^2 = 0.757$).
+        \item Ngược lại, các loại tội phạm khác (như \texttt{Robbery} $R^2 = 0.769$ hay \texttt{Larceny} $R^2 = 0.743$) có độ phân tán rộng hơn, cho thấy một thành phần chính $v_1$ chưa đủ để mô tả toàn bộ cấu trúc dữ liệu.
+    \end{itemize}
+    \item \textbf{Kết quả thực nghiệm 7-D}:
+    \begin{itemize}
+        \item Với dữ liệu 7 biến đã biết (6 loại tội phạm còn lại và dân số), mô hình 7-D \eqref{eq:pred_7d} dự đoán rất chính xác tỷ lệ trộm xe (\texttt{Vehicle Theft}, $R^2 = 0.973$, các điểm bám sát đường chuẩn $y = x$).
+        \item Ngược lại, kết quả dự đoán \texttt{Murder} sai lệch rất mạnh trên tập Test ($R^2 = 0.233$, $\text{RMSE} = 12.003$; về mặt số học, các hệ số $a_j$ bị khuếch đại lớn khi nghịch đảo $V_{\text{dưới}}$).
+        \item Như vậy, PCA giúp chỉ rõ giữa các biến có tồn tại mối liên hệ tuyến tính hay không; còn nguyên nhân thực tế vì sao \texttt{Murder} không thể suy ra từ 7 biến còn lại liên quan tới các yếu tố kinh tế -- xã hội phức tạp nằm ngoài phạm vi toán học.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Hạn chế của PCA và Hướng mở rộng}
+
+Theo Holmes (Mục 9.2.7, tr.~417--418), dù hiệu quả trong giảm chiều tuyến tính, PCA vẫn tồn tại các hạn chế cốt lõi:
+\begin{itemize}
+    \item \textbf{Giả định quan hệ tuyến tính}: PCA không biểu diễn được các cấu trúc phi tuyến; ví dụ trong vật lý chuyển động (Holmes tr.~417), liên hệ giữa vận tốc $v$, vị trí $x$ và thời gian $t$ ($v \approx \Delta x / \Delta t$) là quan hệ tỷ số phi tuyến nên không thể xấp xỉ bằng mặt phẳng tuyến tính.
+    \item \textbf{Nhạy cảm với ngoại lai (outliers)}: Do tối thiểu hóa tổng bình phương khoảng cách $L_2$, các điểm dị thường kéo lệch đáng kể hướng trục chính.
+    \item \textbf{Khó diễn giải và không giám sát}: Các trục $v_j$ là tổ hợp tuyến tính của toàn bộ biến gốc và chỉ tối ưu phương sai mà không sử dụng nhãn mục tiêu.
+    \item \textbf{Hướng mở rộng}: Áp dụng \textbf{Kernel PCA}, \textbf{Isomap}, \textbf{Laplacian Eigenmaps} cho dữ liệu phi tuyến hoặc \textbf{Robust PCA} khi dữ liệu có nhiễu ngoại lai mạnh.
+\end{itemize}

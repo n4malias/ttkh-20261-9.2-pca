@@ -1,0 +1,54 @@
+\chaptercustom{1}{ĐẶT VẤN ĐỀ}
+
+\subsection{Bài toán}
+
+Trong tính toán khoa học và phân tích dữ liệu, các tập quan sát thực nghiệm thường được biểu diễn dưới dạng ma trận dữ liệu $Q \in \mathbb{R}^{n \times m}$, gồm $n$ mẫu quan sát (hàng) và $m$ biến đặc trưng (cột). Khi số chiều $m$ lớn và các biến có tương quan tuyến tính chặt chẽ với nhau, dữ liệu gặp ba vấn đề chính:
+\begin{itemize}
+    \item \textbf{Dư thừa thông tin}: Nhiều biến phản ánh cùng một xu hướng nền tảng, gây tốn kém lưu trữ và tính toán.
+    \item \textbf{Khó trực quan hóa}: Không thể quan sát trực tiếp cấu trúc phân bố của đám mây điểm trong không gian $m > 3$.
+    \item \textbf{Giảm tính ổn định mô hình}: Đa cộng tuyến làm tăng sai số và nguy cơ quá khớp (overfitting) khi xây dựng mô hình dự đoán.
+\end{itemize}
+
+Từ đó đặt ra bài toán \textbf{giảm chiều dữ liệu tuyến tính}: tìm một không gian con $k$ chiều ($1 \le k < m$) đi qua gốc tọa độ sao cho hình chiếu của đám mây điểm lên không gian con đó bảo toàn tối đa cấu trúc phân tán ban đầu.
+
+Từ bài toán \textit{Word Length} (Mark H. Holmes, Mục 9.2.1, tr.~398), xét $n = 20$ cặp quan sát $(L_i, W_i)$ giữa độ dài từ $L_i$ (số chữ cái) và độ dài định nghĩa $W_i$ (số từ) để khớp đường thẳng $W = \alpha L + \beta$:
+\begin{itemize}
+    \item \textbf{Bất đối xứng của bình phương tối thiểu thông thường (OLS)}: OLS chỉ tối thiểu hóa sai số theo phương của biến phụ thuộc (phương thẳng đứng trên đồ thị). Về nguyên lý, nếu hai biến $L$ và $W$ bình đẳng nhau và tồn tại đường thẳng khớp chung $W = \alpha L + \beta$, thì hệ số góc khi hồi quy $W$ theo $L$ phải bằng nghịch đảo hệ số góc khi hồi quy $L$ theo $W$ ($\alpha_{W|L} = 1/\alpha_{L|W}$). Tuy nhiên trong thực nghiệm:
+    \begin{itemize}
+        \item Hồi quy $W$ theo $L$ cho hệ số góc $\alpha_{W|L} = -16{,}97$.
+        \item Hồi quy $L$ theo $W$ khi quy đổi ngược lại cho hệ số góc $-44{,}19$.
+    \end{itemize}
+    Hai đường thẳng thu được hoàn toàn khác nhau.
+    \item \textbf{Hồi quy trực giao}: Để khử tính bất đối xứng, ta tối thiểu hóa tổng bình phương \textbf{khoảng cách vuông góc} từ mỗi điểm $(L_i, W_i)$ đến đường thẳng $\alpha L - W + \beta = 0$:
+    \begin{equation}
+        E(\alpha, \beta) = \frac{1}{1+\alpha^2}\sum_{i=1}^n (\alpha L_i + \beta - W_i)^2 \label{eq:orth_err}
+    \end{equation}
+\end{itemize}
+
+Giải trực tiếp \eqref{eq:orth_err} dẫn tới một phương trình bậc ba phi tuyến theo $\alpha$. Để tránh giải phương trình bậc ba đó, ta chuẩn hóa dữ liệu qua hai bước: dịch chuyển tâm (trừ trung bình cột để triệt tiêu hệ số chặn $\beta$) và chuẩn hóa tỷ lệ theo chuẩn $L_\infty$ để thu ma trận $P \in \mathbb{R}^{20 \times 2}$. Khi đó, bài toán quy gọn trực tiếp về \textbf{Khai triển giá trị kỳ dị (SVD)} $P = U\Sigma V^T$. Vì khoảng cách vuông góc $d_i$ bất biến khi hoán đổi hai trục tọa độ $(L, W) \leftrightarrow (W, L)$, nghiệm đường thẳng thu được từ SVD là \textbf{duy nhất và đối xứng hoàn toàn} cho cả hai biến (Hình~\ref{fig:ols_vs_pca}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig_01_ols_vs_pca.png}
+    \caption{So sánh sai số đứng của OLS và sai số vuông góc của PCA trên dữ liệu Word Length.}
+    \label{fig:ols_vs_pca}
+\end{figure}
+
+\subsection{Lịch sử phát triển}
+
+Phương pháp Phân tích Thành phần Chính (\textbf{Principal Component Analysis --- PCA}) được hình thành qua hai dấu mốc nền tảng:
+\begin{enumerate}
+    \item \textbf{Karl Pearson (1901)}: Đề xuất bài toán hình học tìm đường thẳng và mặt phẳng đi qua trọng tâm đám mây điểm sao cho \textbf{tổng bình phương khoảng cách vuông góc} từ các điểm tới mặt phẳng là nhỏ nhất.
+    \item \textbf{Harold Hotelling (1933)}: Tiếp cận độc lập từ góc độ thống kê bằng cách tìm các tổ hợp tuyến tính trực giao có \textbf{phương sai cực đại} và đặt tên gọi chính thức là \textit{Principal Components} (Thành phần chính).
+\end{enumerate}
+
+Hai cách tiếp cận trên thực chất hoàn toàn tương đương nhau về mặt toán học và đều dẫn về bài toán trị riêng của ma trận $P^T P$ hoặc khai triển SVD của $P$.
+
+\subsection{Ứng dụng thực tế}
+
+Trong thực tế, PCA được ứng dụng rộng rãi để rút trích mối liên hệ giữa các biến trong tập dữ liệu lớn (Holmes, Mục 9.2.7, tr.~417):
+\begin{enumerate}
+    \item \textbf{Y học \& Sinh học}: Phân tích ảnh chụp cộng hưởng từ (MRI) não bộ; xác định mối liên hệ giữa biểu hiện gen và bệnh ung thư.
+    \item \textbf{Vật lý \& Kỹ thuật}: Nghiên cứu quá trình đốt cháy rối (\textit{turbulent combustion}) và kiểm định lý thuyết tương đối rộng trong vũ trụ học.
+    \item \textbf{Kinh tế, Bảo hiểm \& Xã hội}: Phát hiện gian lận trong hồ sơ bồi thường bảo hiểm tai nạn giao thông; đánh giá tính bền vững năng lượng tại các cộng đồng nông thôn.
+\end{enumerate}
