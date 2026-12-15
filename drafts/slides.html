@@ -2,13 +2,13 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <title>Preview Slide HUST — PCA (Mục 9.2 Holmes)</title>
+  <title>PCA — Cơ sở Toán học và Crime Data</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
   <style>
-  :root {
+      :root {
     --red: #CE1628;
     --soft: #FEF2F2;
     --ink: #1F2937;
@@ -280,86 +280,69 @@
 <div class="stage">
 
   <!-- Slide 1 -->
-    <section class="slide cover active">
-      <h1 style="color:var(--red);">PHÂN TÍCH THÀNH PHẦN CHÍNH (PCA)</h1>
-      <p style="font-size:23px !important; font-weight:600; color:#334155; margin:0 0 24px;">
-        Cơ sở Toán học, Chứng minh Thuật toán &amp; Ứng dụng Crime Data
-      </p>
-      <div style="font-size:18px; color:#475569; line-height:1.65; max-width:720px;">
-        <div><strong>Học phần:</strong> Tính toán khoa học (IT4110 — Mã lớp: 171267, SOICT — HUST)</div>
-        <div style="margin-bottom:8px;"><strong>Giảng viên hướng dẫn:</strong> TS. Tạ Duy Hoàng</div>
-        <div><strong>Nhóm thực hiện:</strong></div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 20px; margin-top:4px;">
-          <span>• Nguyễn Minh Đức (20236024)</span>
-          <span>• Hoàng Khánh Trình (20236056)</span>
-          <span>• Nguyễn Bình Minh (20235780)</span>
-          <span>• Lê Hải Anh (20236019)</span>
-          <span>• Đặng Vũ Khánh Vân (202517115)</span>
-          <span>• Nguyễn Minh Đức (202517085)</span>
+  <section class="slide cover active">
+    <h1 style="color:var(--red)">PHÂN TÍCH THÀNH PHẦN CHÍNH (PCA)</h1>
+    <p style="font-size:23px!important;font-weight:600;color:#334155;margin:0 0 24px">Cơ sở Toán học, Chứng minh Thuật toán &amp; Ứng dụng Crime Data</p>
+    <div style="font-size:18px;color:#475569;line-height:1.65;max-width:720px">
+      <div><strong>Học phần:</strong> Tính toán khoa học (IT4110 — Mã lớp: 171267, SOICT — HUST)</div>
+      <div style="margin-bottom:8px"><strong>Giảng viên hướng dẫn:</strong> TS. Tạ Duy Hoàng</div>
+      <div><strong>Nhóm thực hiện:</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:4px">
+        <span>• Nguyễn Minh Đức (20236024)</span><span>• Hoàng Khánh Trình (20236056)</span>
+        <span>• Nguyễn Bình Minh (20235780)</span><span>• Lê Hải Anh (20236019)</span>
+        <span>• Đặng Vũ Khánh Vân (202517115)</span><span>• Nguyễn Minh Đức (202517085)</span>
+      </div>
+    </div>
+  </section>
+
+    <!-- Slide 2 -->
+    <section class="slide content">
+      <h2 class="hdr">Nội dung trình bày</h2>
+      <div class="grid3" style="margin-top:30px;">
+        <div class="block"><div class="block-t">I. Đang làm gì?</div><div class="block-b"><ul><li>Bài toán giảm chiều $\mathbb{R}^m \to \mathbb{R}^k$.</li><li>Hồi quy trực giao vs OLS.</li><li>Lịch sử &amp; Ứng dụng thực tế.</li></ul></div></div>
+        <div class="block"><div class="block-t">II. Cách làm?</div><div class="block-b"><ul><li>Quy tâm &amp; Co giãn $S_j$.</li><li>Định lý 9.1 (PCD) &amp; Lagrange.</li><li>Cầu nối SVD &amp; Sai số $R(k)$.</li></ul></div></div>
+        <div class="block"><div class="block-t">III. Kết quả?</div><div class="block-b"><ul><li>Thực nghiệm Crime Data (105 TP).</li><li>Mô hình 1-D, 7-D &amp; độ nhạy Scaling.</li><li>Hạn chế tuyến tính &amp; Kết luận.</li></ul></div></div>
+      </div>
+      <div class="neo"><strong>Luồng tư duy cốt lõi:</strong> Dữ liệu $Q \xrightarrow{\text{Quy tâm + Co giãn } S_j} P \xrightarrow{\text{SVD } P=U\Sigma V^T} \text{Giữ } k \text{ trục } V_k \xrightarrow{R(k)} \text{Xấp xỉ tối ưu}$</div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide content">
+      <h2 class="hdr">I.1. Bài toán giảm chiều dữ liệu &amp; Động lực</h2>
+      <div class="grid2" style="margin-top:24px;">
+        <div>
+          <ul>
+            <li>Dữ liệu khoa học $Q \in \mathbb{R}^{n\times m}$ có nhiều biến tương quan $\to$ dư thừa, khó quan sát, dễ quá khớp.</li>
+            <li><strong>Mục tiêu:</strong> Tìm không gian con $k$ chiều ($k &lt; m$) đi qua gốc tọa độ bảo toàn tối đa độ phân tán.</li>
+            <li><strong>Ứng dụng thực tế:</strong> Eigenfaces (Turk &amp; Pentland 1991), bản đồ gen châu Âu (Novembre 2008), Crime Data (2009).</li>
+          </ul>
+        </div>
+        <div>
+          <div class="block"><div class="block-t">Lưu ý</div><div class="block-b">
+            <p><strong>3 từ khóa:</strong> Đa cộng tuyến $\cdot$ Không gian con $k$-D $\cdot$ Bảo toàn phương sai</p>
+            <p style="text-align:center; font-size:20px;">$$p_i \in \mathbb{R}^m \;\longmapsto\; \hat{p}_i = \sum_{j=1}^k \alpha_{ij} v_j$$</p>
+          </div></div>
         </div>
       </div>
     </section>
 
-  <!-- Slide 2 -->
-  <section class="slide content">
-    <h2 class="hdr">Nội dung trình bày</h2>
-    <div class="grid3" style="margin-top:30px;">
-      <div class="block"><div class="block-t">I. Đang làm gì?</div><div class="block-b"><ul><li>Bài toán giảm chiều $\mathbb{R}^m \to \mathbb{R}^k$.</li><li>Hồi quy trực giao vs OLS.</li><li>Lịch sử &amp; Ứng dụng thực tế.</li></ul></div></div>
-      <div class="block"><div class="block-t">II. Cách làm?</div><div class="block-b"><ul><li>Quy tâm &amp; Co giãn $S_j$.</li><li>Định lý 9.1 (PCD) &amp; Lagrange.</li><li>Cầu nối SVD &amp; Sai số $R(k)$.</li></ul></div></div>
-      <div class="block"><div class="block-t">III. Kết quả?</div><div class="block-b"><ul><li>Thực nghiệm Crime Data (105 TP).</li><li>Mô hình 1-D, 7-D &amp; độ nhạy Scaling.</li><li>Hạn chế tuyến tính &amp; Kết luận.</li></ul></div></div>
-    </div>
-    <div class="neo"><strong>Luồng tư duy cốt lõi:</strong> Dữ liệu $Q \xrightarrow{\text{Quy tâm + Co giãn } S_j} P \xrightarrow{\text{SVD } P=U\Sigma V^T} \text{Giữ } k \text{ trục } V_k \xrightarrow{R(k)} \text{Xấp xỉ tối ưu}$</div>
-  </section>
-
-  <!-- Slide 3 -->
-  <section class="slide content spacious">
-    <h2 class="hdr">I.1. Bài toán giảm chiều dữ liệu &amp; Động lực</h2>
-    <div class="grid2" style="margin-top:24px;">
-      <div>
-        <ul>
-          <li>Dữ liệu khoa học $Q \in \mathbb{R}^{n\times m}$ có nhiều biến tương quan $\to$ dư thừa, khó quan sát, dễ quá khớp.</li>
-          <li><strong>Mục tiêu:</strong> Tìm không gian con $k$ chiều ($k &lt; m$) đi qua gốc tọa độ bảo toàn tối đa độ phân tán.</li>
-          <li><strong>Ứng dụng thực tế:</strong> Eigenfaces (Turk &amp; Pentland 1991), bản đồ gen châu Âu (Novembre 2008), Crime Data (2009).</li>
-        </ul>
+    <!-- Slide 4 -->
+    <section class="slide content">
+      <h2 class="hdr">I.2. Liên hệ trên lớp: Hồi quy OLS vs. PCA</h2>
+      <div class="grid2-img">
+        <img class="fig" src="figures/fig1_ols_vs_pca.png" alt="OLS vs PCA" />
+        <div>
+          <div class="class-link"><strong>Liên hệ Chương 3 (Đường cong khớp):</strong> Trên lớp học OLS đo sai số <em>đứng</em> (phân biệt $x$ và $y$). Trong PCA, mọi biến bình đẳng $\to$ đo sai số <em>vuông góc</em>!</div>
+          <ul>
+            <li>Ví dụ Word Length ($n=20$): OLS $W(L)$ cho độ dốc $-16.97$, khác ngược lại $L(W)$ là $-44.19$.</li>
+            <li>Hồi quy trực giao dùng hàm `(9.3)`: $$E(\alpha,\beta)=\frac{1}{1+\alpha^2}\sum_{i=1}^n(\alpha L_i+\beta-W_i)^2$$</li>
+          </ul>
+          <div class="neo"><strong>Lưu ý:</strong> OLS = Sai số ĐỨNG $\neq$ PCA = Sai số VUÔNG GÓC ($v_1 \implies \alpha = -0.830$).</div>
+        </div>
       </div>
-      <div>
-        <div class="block"><div class="block-t">Lưu ý</div><div class="block-b">
-          <p><strong>3 từ khóa:</strong> Đa cộng tuyến $\cdot$ Không gian con $k$-D $\cdot$ Bảo toàn phương sai</p>
-          <p style="text-align:center; font-size:20px;">$$p_i \in \mathbb{R}^m \;\longmapsto\; \hat{p}_i = \sum_{j=1}^k \alpha_{ij} v_j$$</p>
-        </div></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Slide 4 -->
-  <section class="slide content">
-    <h2 class="hdr">I.2. Liên hệ trên lớp: Hồi quy OLS vs. PCA</h2>
-    <div class="grid2-img">
-      <img class="fig" src="figures/fig1_ols_vs_pca.png" alt="OLS vs PCA" />
-      <div>
-        <div class="class-link"><strong>Liên hệ Chương 3 (Đường cong khớp):</strong> Trên lớp học OLS đo sai số <em>đứng</em> (phân biệt $x$ và $y$). Trong PCA, mọi biến bình đẳng $\to$ đo sai số <em>vuông góc</em>!</div>
-        <ul>
-          <li>Ví dụ Word Length ($n=20$): OLS $W(L)$ cho độ dốc $-16.97$, khác ngược lại $L(W)$ là $-44.19$.</li>
-          <li>Hồi quy trực giao dùng hàm `(9.3)`: $$E(\alpha,\beta)=\frac{1}{1+\alpha^2}\sum_{i=1}^n(\alpha L_i+\beta-W_i)^2$$</li>
-        </ul>
-        <div class="neo"><strong>Lưu ý:</strong> OLS = Sai số ĐỨNG $\neq$ PCA = Sai số VUÔNG GÓC ($v_1 \implies \alpha = -0.830$).</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 5 -->
-  <section class="slide content spacious">
-    <h2 class="hdr">I.3. Lịch sử phát triển &amp; Mục tiêu báo cáo</h2>
-    <div class="grid2" style="margin-top:28px;">
-      <div class="block"><div class="block-t">1901 — Karl Pearson</div><div class="block-b">Tiếp cận <strong>hình học</strong>: tìm đường/mặt phẳng đi qua tâm đám mây sao cho tổng bình phương khoảng cách <strong>vuông góc</strong> nhỏ nhất.</div></div>
-      <div class="block"><div class="block-t">1933 — Harold Hotelling</div><div class="block-b">Tiếp cận <strong>thống kê</strong>: tìm tổ hợp tuyến tính trực giao có <strong>phương sai cực đại</strong> và đặt tên <em>Principal Components</em>.</div></div>
-    </div>
-    <div class="neo" style="margin-top:26px;">
-      <strong>Mục tiêu thực hiện:</strong> (1) Chứng minh đầy đủ cầu nối SVD $\leftrightarrow$ PCA và Định lý 9.1; (2) Thực nghiệm định lượng trên bộ dữ liệu gốc <strong>Crime Data (105 thành phố)</strong> của Mark H. Holmes.
-    </div>
-  </section>
-
-  <!-- Slide 6 -->
+  <!-- Slide 5 -->  
   <section class="slide content">
     <h2 class="hdr">II.1. Bước 1: Quy tâm &amp; Co giãn dữ liệu ($S_j$)</h2>
     <p style="font-size:19px; margin:4px 0 12px;"><strong>Quy tâm:</strong> $c_{ij} = q_{ij} - \bar{q}_j$ (dời gốc về $O$) $\qquad\longrightarrow\qquad$ <strong>Co giãn:</strong> $p_{ij} = \dfrac{c_{ij}}{S_j}$ ($P$ trở thành <strong>vô thứ nguyên</strong>)</p>
@@ -375,7 +358,7 @@
     <div class="neo"><strong>Cảnh báo:</strong> $S_j$ phải cùng thứ nguyên với $q_j$. Nếu không co giãn, biến đơn vị lớn (`Population`) sẽ nuốt chửng $v_1$!</div>
   </section>
 
-  <!-- Slide 7 -->
+  <!-- Slide 6 -->
   <section class="slide content spacious">
     <h2 class="hdr">II.2. Bước 2: Bài toán tối ưu &amp; Định lý 9.1 (PCD)</h2>
     <div class="grid2" style="margin-top:10px;">
@@ -394,7 +377,7 @@
     </div>
   </section>
 
-  <!-- Slide 8 -->
+  <!-- Slide 7 -->
   <section class="slide content spacious">
     <h2 class="hdr">II.3. Bước 3: Cầu nối SVD &amp; Thuật toán tính toán</h2>
     <div class="grid2" style="margin-top:14px;">
@@ -413,7 +396,7 @@
     </div>
   </section>
 
-  <!-- Slide 9 -->
+  <!-- Slide 8 -->
   <section class="slide content spacious">
     <h2 class="hdr">II.4. Diễn giải hình học (Xoay trục 3D $\to$ 2D)</h2>
     <div class="grid2-img">
@@ -429,7 +412,7 @@
     </div>
   </section>
 
-  <!-- Slide 10 -->
+  <!-- Slide 9 -->
   <section class="slide content spacious">
     <h2 class="hdr">II.5. Sai số tương đối $R(k)$ &amp; 3 tiêu chuẩn chọn $k$</h2>
     <div class="class-link"><strong>Liên hệ Chương 2 (Chuẩn Frobenius):</strong> $\|P\|_F^2 = \operatorname{tr}(P^T P) = \sum_{j=1}^m \sigma_j^2$ — chính là tổng năng lượng được bảo toàn!</div>
@@ -441,50 +424,89 @@
     </div>
   </section>
 
-  <!-- Slide 11 -->
-  <section class="slide content spacious">
-    <h2 class="hdr">III.1. Dữ liệu Crime Data &amp; Quy trình Train / Test</h2>
-    <div class="grid2" style="margin-top:16px;">
+  <!-- Slide 10 -->
+  <section class="slide content">
+    <h2 class="hdr">III.1. Môi trường thực nghiệm và dữ liệu Crime Data</h2>
+    <div class="grid2">
       <div>
-        <ul>
-          <li><strong>Nguồn gốc Holmes (`crime_data_2009.txt`):</strong> Tỷ lệ tội phạm năm 2009 (*U.S. Census Bureau*) của <strong>105 thành phố Mỹ</strong> (đã loại 3 TP thiếu dữ liệu).</li>
-          <li><strong>8 biến ($m=8$):</strong> `Population`, `Murder`, `Rape`, `Robbery`, `Assault`, `Burglary`, `Larceny`, `Vehicle Theft`.</li>
-          <li><strong>Môi trường:</strong> Python 3.13 (`numpy`, `matplotlib`), co giãn RMS $S_j = \frac{1}{\sqrt{n}}\|c_j\|_2$.</li>
-        </ul>
+        <div class="block"><div class="block-t">Môi trường thực nghiệm</div><div class="block-b"><ul>
+          <li>Python 3.13</li>
+          <li><code>numpy</code>: tính ma trận và khai triển SVD</li>
+          <li><code>matplotlib</code>: trực quan Scree plot và kết quả dự đoán</li>
+        </ul></div></div>
       </div>
       <div>
-        <div class="block"><div class="block-t">Chống rò rỉ dữ liệu (Data Leakage)</div><div class="block-b">
-          1. Tách xen kẽ: <strong>Train $n=52$</strong>, <strong>Test $n=52$</strong>.<br />
-          2. Học $\bar{q}_j, S_j, V$ <strong>duy nhất trên Train</strong>.<br />
-          3. Dùng đúng $\bar{q}_j^{\text{train}}, S_j^{\text{train}}$ để chuẩn hóa Test.
+        <div class="block"><div class="block-t">Crime Data gốc 2009</div><div class="block-b"><ul>
+          <li>U.S. Census Bureau</li>
+          <li>$n=105$ thành phố</li>
+          <li>$m=8$ biến: dân số và 7 loại tội phạm</li>
+        </ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide content">
+    <h2 class="hdr">III.2. Tám biến và quy trình Train/Test</h2>
+    <div class="grid2">
+      <div>
+        <div class="block"><div class="block-t">Tám biến đặc trưng</div><div class="block-b">
+          <code>Population</code>, <code>Murder</code>, <code>Rape</code>, <code>Robbery</code>, <code>Assault</code>, <code>Burglary</code>, <code>Larceny</code>, <code>Vehicle Theft</code>
         </div></div>
-        <div class="neo"><strong>Chênh lệch thang đo:</strong> `Population` ($\bar{q}\approx 640{,}406$) gấp $>9{,}000\times$ `Rape` ($\bar{q}\approx 70.6$)!</div>
+      </div>
+      <div>
+        <div class="block"><div class="block-t">Chia dữ liệu xen kẽ</div><div class="block-b"><ul>
+          <li>Training: $n_{train}=52$, các hàng lẻ</li>
+          <li>Testing: $n_{test}=52$, các hàng chẵn</li>
+        </ul></div></div>
+        <div class="neo"><strong>Chống rò rỉ dữ liệu:</strong> $ bar q_j$, $S_j$ và $V$ chỉ được học trên Train.</div>
       </div>
     </div>
   </section>
 
   <!-- Slide 12 -->
   <section class="slide content">
-    <h2 class="hdr">III.2. Phổ $\sigma_k$, Sai số $R(k)$ &amp; Độ nhạy Scaling</h2>
-    <div class="grid2-img">
-      <img class="fig" src="figures/fig3_crime_scree_rk.png" alt="Scree plot and R(k)" />
+    <h2 class="hdr">III.3. Chuẩn hóa RMS và thang đo dữ liệu</h2>
+    <div class="grid2">
       <div>
-        <img class="fig" src="figures/fig6_scaling_comparison.png" alt="Scaling comparison" style="max-height:220px; margin-bottom:10px;" />
-        <table>
-          <thead><tr><th>Chế độ Scaling</th><th>PC1 (%)</th><th>$|v_{11}|$ Pop</th></tr></thead>
-          <tbody>
-            <tr><td>Không Scaling</td><td><strong>99.97%</strong></td><td><strong>0.9997</strong></td></tr>
-            <tr><td><strong>RMS (Holmes)</strong></td><td>85.02%</td><td>0.3382</td></tr>
-          </tbody>
-        </table>
-        <div class="neo"><strong>Chọn $k=2$:</strong> $\bar{\sigma}=4.42$ cắt giữa $\sigma_2=5.42$ và $\sigma_3=4.28$; $R(2)=7.93\%$ (giữ $92.07\%$).</div>
+        <p><strong>Quy tâm:</strong> $c_{ij}=q_{ij}- bar q_j^{train}$</p>
+        <p><strong>Hệ số RMS:</strong> $S_j^{train}=\dfrac1{\sqrt{n_{train}}}\|c_j\|_2$</p>
+        $$p_{ij}=\frac{q_{ij}- bar q_j^{train}}{S_j^{train}}$$
+      </div>
+      <div>
+        <div class="block"><div class="block-t">Chênh lệch thang đo</div><div class="block-b"><ul>
+          <li><code>Population</code>: trung bình 640,405.67</li>
+          <li><code>Murder</code>: trung bình 5,268.12</li>
+          <li><code>Rape</code>: trung bình 70.58</li>
+        </ul></div></div>
+        <div class="neo">Không co giãn thì <code>Population</code> sẽ chi phối gần toàn bộ phương sai.</div>
       </div>
     </div>
   </section>
 
   <!-- Slide 13 -->
   <section class="slide content">
-    <h2 class="hdr">III.3. Thực nghiệm 1 — Xấp xỉ 1-D (Từ `Murder`)</h2>
+    <h2 class="hdr">III.4. Phổ giá trị kỳ dị và chọn $k=2$</h2>
+    <div class="grid2-img">
+      <img class="fig" src="../reports/figures/fig_03_crime_scree_rk.png" alt="Scree plot và R(k)" />
+      <div>
+        <table>
+          <thead><tr><th>$j$</th><th>$ sigma_j$</th><th>Đóng góp</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><strong>18.8063</strong></td><td><strong>85.02%</strong></td></tr>
+            <tr><td><strong>2</strong></td><td><strong>5.4178</strong></td><td><strong>7.06%</strong></td></tr>
+            <tr><td>3</td><td>4.2784</td><td>4.40%</td></tr>
+            <tr><td>8</td><td>0.1837</td><td>0.01%</td></tr>
+          </tbody>
+        </table>
+        <div class="neo"><strong>Guttman–Kaiser:</strong> $ bar sigma=4.4231$, giữ $ sigma_1, sigma_2$. Với $k=2$: $R(2)=7.93\%$, giữ $92.07\%$ phương sai.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide content">
+    <h2 class="hdr">III.4.1. Thực nghiệm 1 — Xấp xỉ 1-D (Từ `Murder`)</h2>
     <div class="grid2-img">
       <img class="fig" src="figures/fig4_crime_1d.png" alt="1D Prediction from Murder" />
       <div>
@@ -503,9 +525,9 @@
     </div>
   </section>
 
-  <!-- Slide 14 -->
+  <!-- Slide 15 -->
   <section class="slide content">
-    <h2 class="hdr">III.4. Thực nghiệm 2 — Xấp xỉ 7-D (Công thức 9.22–9.23)</h2>
+    <h2 class="hdr">III.4.2. Thực nghiệm 2 — Xấp xỉ 7-D (Công thức 9.22–9.23)</h2>
     <div class="grid2-img">
       <img class="fig" src="figures/fig5_crime_7d.png" alt="7D Prediction" />
       <div>
@@ -522,51 +544,31 @@
     </div>
   </section>
 
-  <!-- Slide 15 -->
+  <!-- Slide 16 -->
   <section class="slide content">
-    <h2 class="hdr">III.5. Hạn chế của PCA &amp; Kết luận</h2>
-    <div class="grid2" style="margin-top:12px;">
-      <div class="block"><div class="block-t">Hạn chế của PCA (Holmes 9.2.7)</div><div class="block-b">
-        <ul>
-          <li><strong>Giả định tuyến tính:</strong> Thất bại với quan hệ phi tuyến (ví dụ $v \approx \Delta x / \Delta t$).</li>
-          <li><strong>Nhạy ngoại lai:</strong> Sai số $L_2$ dễ bị điểm dị thường kéo lệch trục.</li>
-          <li><strong>Mở rộng:</strong> Kernel PCA, Isomap, Robust PCA.</li>
-        </ul>
-      </div></div>
-      <div class="block"><div class="block-t">Kết luận tổng quát</div><div class="block-b">
-        <ul>
-          <li>Chứng minh chặt chẽ PCA $\leftrightarrow$ SVD, Định lý 9.1 và công thức $R(k)$.</li>
-          <li>Kiểm chứng trên Crime Data gốc: chọn $k=2$ ($92.07\%$ phương sai) và vai trò bắt buộc của Scaling.</li>
-          <li>Hiểu rõ ranh giới 1-D / 7-D và giả định tuyến tính khi ứng dụng thực tế.</li>
-        </ul>
-      </div></div>
+    <h2 class="hdr">III.5. Hạn chế và kết luận</h2>
+    <div class="grid2">
+      <div class="block"><div class="block-t">Hạn chế của PCA</div><div class="block-b"><ul>
+        <li><strong>Giả định tuyến tính:</strong> không biểu diễn tốt quan hệ phi tuyến.</li>
+        <li><strong>Nhạy ngoại lai:</strong> chuẩn $L_2$ bị điểm dị thường kéo lệch.</li>
+        <li><strong>Khó diễn giải:</strong> trục chính là tổ hợp của mọi biến gốc.</li>
+      </ul></div></div>
+      <div class="block"><div class="block-t">Kết luận</div><div class="block-b"><ul>
+        <li>PCA $\leftrightarrow$ SVD và Định lý PCD đã được chứng minh đầy đủ.</li>
+        <li>Crime Data xác định $k=2$, giữ $92.07\%$ phương sai.</li>
+        <li>Kết quả 1-D/7-D làm rõ ranh giới tuyến tính của PCA.</li>
+      </ul></div></div>
     </div>
   </section>
 
-  <!-- Slide 16 -->
   <section class="slide end-slide"></section>
 
 </div>
-
-<div class="nav">
-  <button onclick="step(-1)">&#9664; Trước</button>
-  <span id="counter">1 / 16</span>
-  <button onclick="step(1)">Sau &#9654;</button>
-</div>
-
+<div class="nav"><button onclick="step(-1)">◀ Trước</button><span id="counter">1 / 16</span><button onclick="step(1)">Sau ▶</button></div>
 <script>
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  let cur = 0;
-  function go(idx) {
-    cur = (idx + slides.length) % slides.length;
-    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
-    document.getElementById('counter').textContent = `${cur + 1} / ${slides.length}`;
-  }
-  function step(delta) { go(cur + delta); }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === ' ') step(1);
-    if (e.key === 'ArrowLeft') step(-1);
-  });
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function go(i){cur=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===cur));document.getElementById('counter').textContent=`${cur+1} / ${slides.length}`}
+function step(d){go(cur+d)}document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')step(1);if(e.key==='ArrowLeft')step(-1)});
 </script>
 </body>
 </html>
