@@ -22,9 +22,16 @@
     \thispagestyle{empty}
     \thesisbreak
 
-    \thesispagenumbering{roman}
+    \thesispagenumbering{arabic}
     \hypersetup{pageanchor=true}
 
+    \input{sections/01_dat_van_de}
+    \input{sections/02_thuat_toan_phuong_phap}
+    \input{sections/03_ung_dung_thuc_nghiem}
+    \input{sections/04_ket_luan}
+    \input{sections/05_tai_lieu_tham_khao}
+
+    \clearpage
     \phantomsection
     {
         \let\oldnumberline\numberline
@@ -32,8 +39,8 @@
         \listoffigures
     }
     \addcontentsline{toc}{section}{\numberline{}DANH MỤC HÌNH VẼ}
-    \clearpage
 
+    \clearpage
     \phantomsection
     {
         \let\oldnumberline\numberline
@@ -41,13 +48,4 @@
         \listoftables
     }
     \addcontentsline{toc}{section}{\numberline{}DANH MỤC BẢNG BIỂU}
-    \thesisbreak
-
-    \thesispagenumbering{arabic}
-
-    \input{sections/01_dat_van_de}
-    \input{sections/02_thuat_toan_phuong_phap}
-    \input{sections/03_ung_dung_thuc_nghiem}
-    \input{sections/04_ket_luan}
-    \input{sections/05_tai_lieu_tham_khao}
 \end{document}
