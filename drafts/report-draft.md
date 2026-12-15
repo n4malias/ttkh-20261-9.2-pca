@@ -18,7 +18,7 @@ Trong tính toán khoa học và phân tích dữ liệu, các tập quan sát t
 
 Từ đó đặt ra bài toán **giảm chiều dữ liệu tuyến tính**: tìm một không gian con $k$ chiều ($1 \le k < m$) đi qua gốc tọa độ sao cho hình chiếu của đám mây điểm lên không gian con đó bảo toàn tối đa cấu trúc phân tán ban đầu.
 
-Ví dụ dẫn nhập trực quan trong giáo trình Holmes (trường hợp riêng $m = 2$, $k = 1$) xét $n = 20$ cặp quan sát $(L_i, W_i)$ giữa độ dài từ $L_i$ (số chữ cái) và độ dài định nghĩa $W_i$ (số từ) để khớp đường thẳng $W = \alpha L + \beta$:
+Từ bài toán *Word Length* (Mark H. Holmes, Mục 9.2.1, tr. 398), xét $n = 20$ cặp quan sát $(L_i, W_i)$ giữa độ dài từ $L_i$ (số chữ cái) và độ dài định nghĩa $W_i$ (số từ) để khớp đường thẳng $W = \alpha L + \beta$:
 * **Bất đối xứng của bình phương tối thiểu thông thường (OLS)**: OLS chỉ tối thiểu hóa sai số theo phương của biến phụ thuộc (phương thẳng đứng trên đồ thị). Về nguyên lý, nếu hai biến $L$ và $W$ bình đẳng nhau và tồn tại đường thẳng khớp chung $W = \alpha L + \beta$, thì hệ số góc khi hồi quy $W$ theo $L$ phải bằng nghịch đảo hệ số góc khi hồi quy $L$ theo $W$ ($\alpha_{W|L} = 1/\alpha_{L|W}$). Tuy nhiên trong thực nghiệm:
   * Hồi quy $W$ theo $L$ cho hệ số góc $\alpha_{W|L} = -16.97$.
   * Hồi quy $L$ theo $W$ khi quy đổi ngược lại cho hệ số góc $-44.19$.
@@ -41,10 +41,10 @@ Hai cách tiếp cận trên thực chất hoàn toàn tương đương nhau v�
 
 ### 1.3. Ứng dụng thực tế
 
-Trong giáo trình *Mark H. Holmes* (Chương 9, Mục 9.2), PCA được trình bày gắn liền với các ứng dụng xử lý và phân tích dữ liệu đa chiều:
-1. **Nén thông tin và khử nhiễu**: Giảm số chiều dữ liệu từ $m$ xuống $k$ nhưng vẫn giữ lại phần lớn năng lượng ($1 - R(k)$), hỗ trợ lưu trữ và trực quan hóa dữ liệu nhiều chiều (như dữ liệu hình ảnh hoặc tín hiệu đo đạc).
-2. **Khớp tuyến tính đối xứng (Ví dụ minh họa *Word Length*, Mục 9.2.1)**: Xử lý bài toán hồi quy giữa các biến có vai trò bình đẳng, khắc phục sự phụ thuộc chiều của OLS.
-3. **Phân tích và dự đoán dữ liệu kinh tế – xã hội (Ứng dụng *Crime Data*, Mục 9.2.4)**: Phân tích bảng số liệu dân số và tội phạm của 105 thành phố lớn nhất Hoa Kỳ (*U.S. Census Bureau*, 2009) để đánh giá mức độ liên hệ tuyến tính giữa các biến và dự đoán biến chưa biết từ một phần dữ liệu.
+Trong thực tế, PCA được ứng dụng rộng rãi để rút trích mối liên hệ giữa các biến trong tập dữ liệu lớn (Holmes, Mục 9.2.7, tr. 417):
+1. **Y học & Sinh học**: Phân tích ảnh chụp cộng hưởng từ (MRI) não bộ; xác định mối liên hệ giữa biểu hiện gen và bệnh ung thư.
+2. **Vật lý & Kỹ thuật**: Nghiên cứu quá trình đốt cháy rối (*turbulent combustion*) và kiểm định lý thuyết tương đối rộng trong vũ trụ học.
+3. **Kinh tế, Bảo hiểm & Xã hội**: Phát hiện gian lận trong hồ sơ bồi thường bảo hiểm tai nạn giao thông; đánh giá tính bền vững năng lượng tại các cộng đồng nông thôn.
 
 ---
 
@@ -99,7 +99,7 @@ Trước khi phân tích ma trận dữ liệu thô $Q = (q_{ij}) \in \mathbb{R}
 | Chuẩn vô cùng ($L_\infty$)                             | $S_j = \|c_j\|_\infty = \max_i \lvert c_{ij}\rvert$ | Đưa toàn bộ dữ liệu vào $[-1, 1]$ (dùng trong ví dụ Word Length)                                                       |
 | Range scaling                                          | $S_j = \max_i q_{ij} - \min_i q_{ij}$               | Chuẩn hóa theo biên độ lớn nhất – nhỏ nhất của biến thô                                                                |
 
-### 2.3. Định lý Principal Component Decomposition (PCD) và Chứng minh tối ưu
+### 2.3. Định lý Principal Component Decomposition (PCD)
 
 > **Định lý PCD (Holmes — Theorem 9.1, tr. 405).**
 > Cho $P \in \mathbb{R}^{n \times m}$ có khai triển SVD là $P = U\Sigma V^T$ với các cột trực chuẩn của $V$ là $v_1, v_2, \dots, v_m$ ứng với $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_m \ge 0$. Khi đó, với mọi $1 \le k < m$, không gian con $k$ chiều đi qua gốc tọa độ tối thiểu hóa tổng bình phương khoảng cách vuông góc $E_k$ tới các điểm $p_1, \dots, p_n$ được sinh bởi $k$ cột đầu tiên $v_1, v_2, \dots, v_k$ của ma trận $V$.
@@ -121,8 +121,7 @@ Nhân trái `(11)` với $v_1^T$ và dùng $v_1^T v_1 = 1$, ta được $v_1^T (
 Giả sử không gian con $k$ chiều được sinh bởi cơ sở trực chuẩn $\{w_1, \dots, w_k\}$ thỏa mãn $w_r^T w_r = 1$ và $w_r^T w_s = 0$ ($\forall r \ne s$). Hình chiếu của $p_i$ lên không gian con này là $\hat{p}_i = \sum_{r=1}^k (p_i \cdot w_r)w_r$. Do các vector thành phần $(p_i \cdot w_r)w_r$ đôi một trực giao với nhau ($w_r \cdot w_s = 0$ khi $r \ne s$), áp dụng định lý Pythagoras nhiều chiều ta thu được:
 $$\|\hat{p}_i\|_2^2 = \left\|\sum_{r=1}^k (p_i \cdot w_r)w_r\right\|_2^2 = \sum_{r=1}^k (p_i \cdot w_r)^2 \tag{12}$$
 Cộng theo $i = 1, \dots, n$ tương tự `(9)`, tổng bình phương khoảng cách vuông góc $E_k$ viết gọn thành:
-$$E_k(w_1,\dots,w_k) = \|P\|_F^2 - \sum_{r=1}^k w_r^T (P^T P) w_r = \|P\|_F^2 - \sum_{r=1}^k \|P w_r\|_2^2 \tag{13}$$
-Từ `(13)` thấy rõ **tính tương đương hai góc nhìn**: vì $\|P\|_F^2$ là hằng số không phụ thuộc vào $\{w_r\}$, bài toán tối thiểu hóa tổng bình phương khoảng cách vuông góc $E_k$ (cách tiếp cận của Pearson) hoàn toàn tương đương với bài toán tối đa hóa tổng bình phương tọa độ chiếu $\sum_{r=1}^k \|P w_r\|_2^2$ (tức tổng phương sai chiếu theo cách tiếp cận của Hotelling).
+$$E_k(w_1,\dots,w_k) = \|P\|_F^2 - \sum_{r=1}^k w_r^T (P^T P) w_r \tag{13}$$
 
 Theo giả thiết quy nạp, $k-1$ trục tối ưu đầu tiên đã chọn là $w_s = v_s$ ($s = 1, \dots, k-1$) thỏa $(P^T P)v_s = \lambda_s v_s$ và $v_s^T v_s = 1$. Tách số hạng $r = k$ trong `(13)` và thay:
 $$w_s^T (P^T P) w_s = v_s^T (\lambda_s v_s) = \lambda_s (v_s^T v_s) = \lambda_s \quad (s = 1, \dots, k-1)$$
@@ -184,13 +183,16 @@ Toàn bộ thí nghiệm được cài đặt tự viết bằng **Python 3.13**
 
 ### 3.2. Dữ liệu thực nghiệm
 
-Dữ liệu thực nghiệm là tập **Crime Data gốc** (`crime_data_2009.txt`) từ bộ tài liệu đi kèm giáo trình Mark H. Holmes (*U.S. Census Bureau*, số liệu tội phạm năm 2009 tại các thành phố lớn nhất Hoa Kỳ). Đối chiếu với tệp bảng gốc (`original_crime_dataset.xlsx`), sau khi loại 3 thành phố khuyết dữ liệu (Chicago, Tucson, Toledo) từ 108 thành phố ban đầu, tập dữ liệu gồm **$n = 105$ thành phố** và **$m = 8$ biến** *(trong đó 7 cột tội phạm là số vụ báo cáo tại từng thành phố trong năm 2009)*:
-* `Population` (dân số thành phố), `Murder` (cột 2 trong file dữ liệu rút gọn của tác giả), `Rape`, `Robbery`, `Assault`, `Burglary`, `Larceny`, `Vehicle Theft`.
+Dữ liệu thực nghiệm là tập **Crime Data gốc** (`crime_data_2009.txt`, *U.S. Census Bureau*, số liệu tội phạm năm 2009 tại các thành phố lớn nhất Hoa Kỳ), gồm **$n = 105$ thành phố** và **$m = 8$ biến** *(dân số và số vụ của 7 loại tội phạm)*:
+* `Population`, `Murder`, `Rape`, `Robbery`, `Assault`, `Burglary`, `Larceny`, `Vehicle Theft`.
 
 **Quy trình Train / Test và phương pháp thực nghiệm**:
-* **Chia dữ liệu**: Tuân thủ đúng thiết lập trong mã nguồn mẫu của Holmes, các hàng được tách xen kẽ thành tập Training ($n_{\text{train}} = 52$, hàng lẻ) và tập Testing ($n_{\text{test}} = 52$, hàng chẵn).
+* **Chia dữ liệu**: Tách xen kẽ các hàng của tập dữ liệu thành tập Training ($n_{\text{train}} = 52$, các hàng lẻ) và tập Testing ($n_{\text{test}} = 52$, các hàng chẵn).
 * **Chuẩn hóa chống rò rỉ dữ liệu (Data Leakage)**: Tính trung bình $\bar{q}_j^{\text{train}}$ và hệ số tỷ lệ **RMS** (*Root Mean Square*: $S_j^{\text{train}} = \frac{1}{\sqrt{n_{\text{train}}}}\|c_j\|_2$) **chỉ trên tập Training**; giữ nguyên hai giá trị này để chuẩn hóa tập Testing.
-* **Kịch bản đánh giá**: (1) Xác định phổ $\sigma_k$ và ngưỡng chọn $k$; (2) Kiểm định dự đoán 1-D từ 1 biến (`Murder`) sang 7 biến còn lại; (3) Kiểm định dự đoán 7-D từ 7 biến sang 1 biến (`Vehicle Theft` và `Murder`).
+* **Kịch bản đánh giá**:
+  * Xác định phổ giá trị kỳ dị $\sigma_j$ và ngưỡng chọn số chiều $k$.
+  * Kiểm định dự đoán 1-D từ 1 biến (`Murder`) sang 7 biến còn lại.
+  * Kiểm định dự đoán 7-D từ 7 biến đã biết sang 1 biến còn lại (`Vehicle Theft` và `Murder`).
 
 ### 3.3. Mô tả kết quả thực nghiệm
 
@@ -209,18 +211,33 @@ Bảng dưới tóm tắt phân bố thô của 8 biến trên tập Training ($
 | `Larceny`       |      $5{,}875.96$      |       $5{,}891.17$      |      $481$       |    $29{,}279$    |
 | `Vehicle Theft` |     $17{,}015.08$      |      $19{,}688.83$      |    $2{,}365$     |   $112{,}526$    |
 
-Chạy SVD trên $P_{\text{train}} \in \mathbb{R}^{52 \times 8}$ thu được phổ giá trị kỳ dị $\sigma_k$, tỷ lệ phương sai và sai số tương đối $R(k)$ như sau (trung bình Guttman–Kaiser $\bar{\sigma} = 4.4231$):
+Chạy SVD trên $P_{\text{train}} \in \mathbb{R}^{52 \times 8}$ thu được kết quả ở hai bảng dưới đây (với giá trị kỳ dị trung bình Guttman–Kaiser $\bar{\sigma} = 4.4231$):
 
-| Thành phần $k$ | Giá trị kỳ dị $\sigma_k$ | Phương sai đóng góp ($\sigma_k^2 / \|P\|_F^2$) | Phương sai tích lũy $1 - R(k)$ | Sai số tương đối $R(k)$ |
-| :---: | :---: | :---: | :---: | :---: |
-| **1** | **18.8063** | $85.02\%$ | $85.02\%$ | $14.98\%$ |
-| **2** | **5.4178** | $7.06\%$ | $92.07\%$ | **$7.93\%$** |
-| **3** | $4.2784$ | $4.40\%$ | $96.47\%$ | $3.53\%$ |
-| **4** | $3.1603$ | $2.40\%$ | $98.88\%$ | $1.12\%$ |
-| **5** | $1.6044$ | $0.62\%$ | $99.49\%$ | $0.51\%$ |
-| **6** | $1.2829$ | $0.40\%$ | $99.89\%$ | $0.11\%$ |
-| **7** | $0.6506$ | $0.10\%$ | $99.99\%$ | $0.01\%$ |
-| **8** | $0.1837$ | $0.01\%$ | $100.00\%$ | $0.00\%$ |
+*Bảng 1 — Giá trị kỳ dị và tỷ lệ đóng góp phương sai của từng thành phần đơn lẻ ($j = 1, \dots, 8$):*
+
+| Chỉ số thành phần $j$ | Giá trị kỳ dị $\sigma_j$ | Đóng góp riêng lẻ ($\sigma_j^2 / \|P\|_F^2$) |
+| :---: | :---: | :---: |
+| **1** | **18.8063** | $85.02\%$ |
+| **2** | **5.4178** | $7.06\%$ |
+| **3** | $4.2784$ | $4.40\%$ |
+| **4** | $3.1603$ | $2.40\%$ |
+| **5** | $1.6044$ | $0.62\%$ |
+| **6** | $1.2829$ | $0.40\%$ |
+| **7** | $0.6506$ | $0.10\%$ |
+| **8** | $0.1837$ | $0.01\%$ |
+
+*Bảng 2 — Tổng phương sai giữ lại và sai số tương đối $R(k)$ khi giữ lại $k$ thành phần đầu tiên ($1 \le k \le 8$):*
+
+| Số thành phần giữ lại $k$ | Phương sai tích lũy $1 - R(k)$ | Sai số tương đối $R(k)$ |
+| :---: | :---: | :---: |
+| **1** | $85.02\%$ | $14.98\%$ |
+| **2** | **$92.07\%$** | **$7.93\%$** |
+| **3** | $96.47\%$ | $3.53\%$ |
+| **4** | $98.88\%$ | $1.12\%$ |
+| **5** | $99.49\%$ | $0.51\%$ |
+| **6** | $99.89\%$ | $0.11\%$ |
+| **7** | $99.99\%$ | $0.01\%$ |
+| **8** | $100.00\%$ | $0.00\%$ |
 
 ![Phổ giá trị kỳ dị và đường cong sai số tương đối R(k) trên Crime Data](figures/fig3_crime_scree_rk.png)
 
@@ -228,8 +245,8 @@ Cả tiêu chuẩn Guttman–Kaiser ($\sigma_1, \sigma_2 > \bar{\sigma} = 4.4231
 
 #### b) Thí nghiệm 1 — Xấp xỉ 1-D (Dùng `Murder` dự đoán 7 biến còn lại)
 
-Xét một thành phố bất kỳ trên tập Test có vector chuẩn hóa $p = [p_1, p_2, \dots, p_8]^T$ (với $p_2$ là `Murder`). Theo xấp xỉ $k=1$ của Định lý PCD, $p \approx \alpha v_1$. Biết $p_2$, suy ra tọa độ $\alpha = p_2 / v_{21}$ và dự đoán 7 biến còn lại theo:
-$$p_i \approx a_i p_2, \quad a_i = \frac{v_{i1}}{v_{21}} \quad (i \ne 2) \tag{21}$$
+Xét một thành phố bất kỳ trên tập Test có vector chuẩn hóa $p = [p_1, p_2, \dots, p_8]^T$ (với $p_2$ là `Murder`). Theo xấp xỉ $k=1$ của Định lý PCD, $p$ được xấp xỉ dọc theo trục chính thứ nhất $v_1$:
+$$p = \begin{bmatrix} p_1 \\ p_2 \\ \vdots \\ p_8 \end{bmatrix} \approx \alpha v_1 = \alpha \begin{bmatrix} v_{11} \\ v_{21} \\ \vdots \\ v_{81} \end{bmatrix} \implies \begin{cases} p_2 \approx \alpha v_{21} \implies \alpha = \dfrac{p_2}{v_{21}} \\ p_i \approx \alpha v_{i1} = a_i p_2, \quad a_i = \dfrac{v_{i1}}{v_{21}} & (i \ne 2) \end{cases} \tag{21}$$
 
 | Biến mục tiêu | Hệ số góc $a_i$ | MSPE (Test) | MAD (Test) | Hệ số $R^2$ (Test) |
 | :--- | :---: | :---: | :---: | :---: |
@@ -267,9 +284,9 @@ với $a_j = \sum_{i=1}^7 v_{1i} a_{ij}$ (tương ứng công thức 9.23 trong 
   * Khi chỉ dùng `Murder` để dự đoán các biến khác trên tập Test, mô hình ước lượng khá chính xác `Assault` ($R^2 = 0.950$) và đạt mức khá đối với `Population` ($R^2 = 0.757$).
   * Ngược lại, các loại tội phạm khác (như `Robbery` $R^2 = 0.769$ hay `Larceny` $R^2 = 0.743$) có độ phân tán rộng hơn, cho thấy một thành phần chính $v_1$ chưa đủ để mô tả toàn bộ cấu trúc dữ liệu.
 * **Kết quả thực nghiệm 7-D**:
-  * Theo Định lý PCD ($1 \le k < m$), khi chọn xấp xỉ $k = 7$ chiều ($p \approx \sum_{i=1}^7 \alpha_i v_i$), 7 biến đã biết giúp giải hệ vuông $7 \times 7$ xác định duy nhất $(\alpha_1, \dots, \alpha_7)$, từ đó dự đoán biến còn lại qua `(24)`.
-  * Mô hình dự đoán rất chính xác `Vehicle Theft` (bám sát đường chuẩn $y = x$, $R^2 = 0.973$), ngược lại dự đoán `Murder` sai lệch mạnh ($R^2 = 0.233$; về mặt số học, các hệ số $a_j$ của `Murder` bị khuếch đại lớn khi nghịch đảo $V_{\text{dưới}}$).
-  * Như vậy, PCA giúp làm rõ sự tồn tại hay không tồn tại của mối liên hệ tuyến tính giữa các biến; còn nguyên nhân thực tế vì sao `Murder` không thể suy ra từ 7 biến còn lại liên quan tới các yếu tố kinh tế – xã hội phức tạp nằm ngoài phạm vi toán học.
+  * Với dữ liệu 7 biến đã biết (6 loại tội phạm còn lại và dân số), mô hình 7-D `(24)` dự đoán rất chính xác tỷ lệ trộm xe (`Vehicle Theft`, $R^2 = 0.973$, các điểm bám sát đường chuẩn $y = x$).
+  * Ngược lại, kết quả dự đoán `Murder` sai lệch rất mạnh trên tập Test ($R^2 = 0.233$, $\text{RMSE} = 12.003$; về mặt số học, các hệ số $a_j$ bị khuếch đại lớn khi nghịch đảo $V_{\text{dưới}}$).
+  * Như vậy, PCA giúp chỉ rõ giữa các biến có tồn tại mối liên hệ tuyến tính hay không; còn nguyên nhân thực tế vì sao `Murder` không thể suy ra từ 7 biến còn lại liên quan tới các yếu tố kinh tế – xã hội phức tạp nằm ngoài phạm vi toán học.
 
 ### 3.5. Hạn chế của PCA và Hướng mở rộng
 
