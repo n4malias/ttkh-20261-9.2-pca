@@ -61,8 +61,8 @@ Mỗi mục nhỏ trong 9.2 được quản lý trong **một thư mục riêng*
 ## 4. Quy Chuẩn Nội Dung Báo Cáo & Kịch Bản Slide
 
 1. **Template bắt buộc**:
-   - Tạo `README.md` theo khung [`templates/report-template.md`](templates/report-template.md).
-   - Tạo `slide-script.md` theo khung [`templates/slide-script-template.md`](templates/slide-script-template.md).
+   - Tạo `README.md` theo khung [`templates/report-template.md`](report-template.md).
+   - Tạo `slide-script.md` theo khung [`templates/slide-script-template.md`](slide-script-template.md).
    - Tạo slide trình chiếu từ bộ sinh chung [`slides/`](slides/) (`slides/hust-slide.css`, `slides/slide-template.html`, `slides/build_pdf.py`).
 2. **Quy chuẩn thiết kế Slide HUST (HTML → PDF)**:
    - **Trang bìa (Title)**: Căn lề trái trong vùng trắng bên trái (Title đỏ to, Subtitle đỏ vừa, danh sách thành viên ở dưới), không thêm badge/hộp thừa, không đè họa tiết chấm đỏ bên phải.

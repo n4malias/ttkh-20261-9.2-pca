@@ -33,7 +33,7 @@ Repository làm việc nhóm cho Bài tập lớn môn **Tính toán khoa học 
    ```
 2. **Thêm ảnh cắt từ sách** vào `9-2-1/assets/` theo đúng tên `fig-9-x.png`, `table-9-x.png`.
 3. **Tạo Slide HUST 16:9 & Xuất PDF**:
-   - Copy `slides/slide-template.html` sang `9-2-1/slides.html` (trỏ CSS về `../slides/hust-slide.css` hoặc tham khảo [`9-2-4/slides.html`](9-2-4/slides.html)).
+   - Copy `slides/slide-template.html` sang `9-2-1/slides.html` (trỏ CSS về `../slides/hust-slide.css` hoặc tham khảo [`9-2-4/slides.html`](04-ttkh/projects/repo/9-2-4/slides.html)).
    - Chạy lệnh xuất PDF bằng Chromium headless:
      ```bash
      python3 slides/build_pdf.py 9-2-1/slides.html 9-2-1/slides.pdf

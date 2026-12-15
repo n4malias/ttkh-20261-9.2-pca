@@ -2,7 +2,7 @@
 
 - **Tổng thời lượng dự kiến**: ~4 phút
 - **Tổng số slide**: 5 slides (tỷ lệ 16:9, mẫu HUST thuần trắng)
-- **File trình chiếu**: [`slides.html`](slides.html) / [`slides.pdf`](slides.pdf)
+- **File trình chiếu**: [`slides.html`](04-ttkh/projects/repo/9-2-7/slides.html) / [`slides.pdf`](04-ttkh/projects/repo/9-2-7/slides.pdf)
 
 ---
 

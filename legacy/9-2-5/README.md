@@ -17,7 +17,7 @@ Mục tiêu của phần này gồm ba việc:
 
 Ba hình dưới đây là bộ khung trực quan của toàn mục: trường hợp 2 biến, trường hợp 3 biến bị chiếu xuống 2 chiều, và trường hợp 3 biến với đầy đủ ba trục chính.
 
-![Figure 9.2: Các vector riêng $v_1, v_2$ thu được từ SVD, cùng dữ liệu chuẩn hóa của Bảng 9.1 và đường fit tuyến tính (đỏ) cực tiểu hóa (9.8) (Sách Holmes)](assets/fig-9-2.png)
+![Figure 9.2: Các vector riêng $v_1, v_2$ thu được từ SVD, cùng dữ liệu chuẩn hóa của Bảng 9.1 và đường fit tuyến tính (đỏ) cực tiểu hóa (9.8) (Sách Holmes)](04-ttkh/projects/repo/9-2-5/assets/fig-9-2.png)
 
 ---
 
@@ -129,7 +129,7 @@ Hai trục $v_1$ và $v_2$ vuông góc nhau, $v_1$ chạy dọc theo hướng d�
 
 ### 4.2. Trường hợp ba biến chiếu xuống hai chiều (Figure 9.3)
 
-![Figure 9.3: (Trên) dữ liệu 3 biến và đường xấp xỉ tuyến tính màu đỏ; (dưới) dữ liệu được chiếu lên mặt phẳng vuông góc với đường đỏ (Sách Holmes, tr. 404)](assets/fig-9-3.png)
+![Figure 9.3: (Trên) dữ liệu 3 biến và đường xấp xỉ tuyến tính màu đỏ; (dưới) dữ liệu được chiếu lên mặt phẳng vuông góc với đường đỏ (Sách Holmes, tr. 404)](fig-9-3.png)
 
 Hình trên cho thấy đám mây 3D bị "dẹt" theo một hướng. Hình dưới là kết quả của việc chiếu dữ liệu lên mặt phẳng vuông góc với đường đỏ: phần còn lại sau khi bỏ hướng $v_1$ vẫn có cấu trúc rõ ràng, cho thấy cần thêm trục thứ hai để mô tả dữ liệu.
 
@@ -137,7 +137,7 @@ Hình trên cho thấy đám mây 3D bị "dẹt" theo một hướng. Hình dư
 
 ### 4.3. Ba trục chính trong không gian ba chiều (Figure 9.6)
 
-![Figure 9.6: Cùng bộ dữ liệu như Hình 9.3, nhưng có thêm ba vector trực giao xác định bằng PCA (Sách Holmes, tr. 414)](assets/fig-9-6.png)
+![Figure 9.6: Cùng bộ dữ liệu như Hình 9.3, nhưng có thêm ba vector trực giao xác định bằng PCA (Sách Holmes, tr. 414)](fig-9-6.png)
 
 Ba vector màu tím là $v_1, v_2, v_3$; độ dài của chúng tỉ lệ với $\sigma_1, \sigma_2, \sigma_3$. Hình này là bản "đầy đủ" của Figure 9.3: thay vì chỉ một đường, ta thấy cả ba bán trục của ellipsoid dữ liệu.
 
@@ -189,7 +189,7 @@ Mô phỏng trên dữ liệu chuẩn nhiều biến, đo góc lệch $\angle(\h
 | 20 | 10 | $7.34°$ (bách phân vị 95: $19.08°$) | 10.5% |
 | 40 | 20 | $5.05°$ | — |
 
-![Kiểm chứng Monte Carlo: sai số góc hướng trục chính giảm theo tỉ lệ n/m (m = 2)](assets/fig-9-2-5-mc-angle.png)
+![Kiểm chứng Monte Carlo: sai số góc hướng trục chính giảm theo tỉ lệ n/m (m = 2)](fig-9-2-5-mc-angle.png)
 
 Ngay tại mốc $n = 10m$, vẫn còn khoảng $10.5\%$ số mẫu lệch quá $15°$ — nghĩa là quy tắc 10 lần là **mốc tham chiếu**, không phải bảo đảm.
 
@@ -200,7 +200,7 @@ Khi mở rộng sang $m = 5, 10, 20$ chiều (với $\lambda_1 = 4$, $\lambda_2 
 | 10:1 | $12.64°$ – $14.75°$ |
 | 20:1 | $8.92°$ – $9.83°$ |
 
-![Sai số hướng trục chính theo số chiều m, so sánh n = 10m và n = 20m](assets/fig-9-2-5-mc-dims.png)
+![Sai số hướng trục chính theo số chiều m, so sánh n = 10m và n = 20m](fig-9-2-5-mc-dims.png)
 
 Hai nhận xét:
 

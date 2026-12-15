@@ -2,7 +2,7 @@
 
 - **Tổng thời lượng dự kiến**: ~6 phút 30 giây
 - **Tổng số slide**: 9 slides (tỷ lệ 16:9, mẫu HUST thuần trắng)
-- **File trình chiếu**: [`slides.html`](slides.html) / [`slides.pdf`](slides.pdf)
+- **File trình chiếu**: [`slides.html`](04-ttkh/projects/repo/9-2-5/slides.html) / [`slides.pdf`](04-ttkh/projects/repo/9-2-5/slides.pdf)
 - **Layout HUST sử dụng**: `title`, `content`, `end`
 
 > Ghi chú: kịch bản dùng 9 slide thay vì 8 vì phần 9.2.5 có ba hình sách cần tách riêng cho đủ lớn, cộng thêm bảng số liệu Monte Carlo và khung kiểm tra 4 bước.

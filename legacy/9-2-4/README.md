@@ -7,7 +7,7 @@
 
 ## 1. Thiết Lập Thí Nghiệm (Train / Test Split & Chuẩn Hóa)
 
-![Table 9.4: Dữ liệu tội phạm 105 thành phố lớn nhất nước Mỹ năm 2009 (Sách Holmes, tr. 411)](assets/table-9-4.png)
+![Table 9.4: Dữ liệu tội phạm 105 thành phố lớn nhất nước Mỹ năm 2009 (Sách Holmes, tr. 411)](table-9-4.png)
 
 - Chia **105 thành phố** trong **Table 9.4** thành 2 tập xen kẽ theo hàng:
   - **Training set (53 thành phố — hàng lẻ)**: Tính giá trị trung bình $\bar{q}_j$, hệ số co giãn $S_j$, và khai triển **SVD (Singular Value Decomposition)** để tìm các thành phần chính $V$.
@@ -38,7 +38,7 @@ Xét **3 tiêu chuẩn** chọn số thành phần chính $k$:
    - Với $\text{tol} = 0.2 \implies$ **chọn $k = 1$** ($R(1) \approx 0.15$).
    - Với $\text{tol} = 0.1 \implies$ **chọn $k = 2$** ($R(2) \approx 0.08$).
 
-![Figure 9.7: Phổ giá trị kỳ dị và sai số tương đối R(k) trên Crime Data (Sách Holmes, tr. 417)](assets/fig-9-7.png)
+![Figure 9.7: Phổ giá trị kỳ dị và sai số tương đối R(k) trên Crime Data (Sách Holmes, tr. 417)](04-ttkh/projects/repo/9-2-4/assets/fig-9-7.png)
 
 ---
 
@@ -65,7 +65,7 @@ $$
 p_i = \frac{v_{i1}}{v_{21}}\, p_2 \qquad (i = 1, 3, \dots, 8)
 $$
 
-![Figure 9.4: Dùng Murder dự đoán Assault, Population, Robbery và Vehicle Theft trên tập Test (Sách Holmes, tr. 412)](assets/fig-9-4.png)
+![Figure 9.4: Dùng Murder dự đoán Assault, Population, Robbery và Vehicle Theft trên tập Test (Sách Holmes, tr. 412)](fig-9-4.png)
 
 **Nhận xét kết quả**:
 - Từ tỷ lệ *Murder*, mô hình dự đoán **khá chính xác *Assault*** và **tương đối tốt cho *Population*** (các điểm tập Test bám sát đường thẳng Train).
@@ -132,7 +132,7 @@ $$
 p_1 = a_2 p_2 + a_3 p_3 + \cdots + a_8 p_8 \tag{9.23}
 $$
 
-![Figure 9.5: So sánh giá trị Test và giá trị dự đoán cho Vehicle Theft và Murder với k = 7 (Sách Holmes, tr. 413)](assets/fig-9-5.png)
+![Figure 9.5: So sánh giá trị Test và giá trị dự đoán cho Vehicle Theft và Murder với k = 7 (Sách Holmes, tr. 413)](fig-9-5.png)
 
 **Kết quả**:
 - **Vehicle Theft**: Các điểm dữ liệu Test **bám sát đường thẳng $y = x$** $\implies$ **có thể dự đoán chính xác** từ 7 biến còn lại.

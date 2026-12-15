@@ -28,7 +28,7 @@
   - $X, Y$: giá trị đã quy tâm (*centered*).
   - $x, y$: giá trị đã chia tỷ lệ (*scaled*).
 
-![Table 9.1: Số chữ cái L, số từ W trong định nghĩa, giá trị quy tâm X, Y và giá trị chia tỷ lệ x, y (Sách Holmes, tr. 398)](assets/table-9-1.png)
+![Table 9.1: Số chữ cái L, số từ W trong định nghĩa, giá trị quy tâm X, Y và giá trị chia tỷ lệ x, y (Sách Holmes, tr. 398)](04-ttkh/projects/repo/9-2-1/assets/table-9-1.png)
 
 - Kiểm tra xem có **quan hệ tuyến tính** hay không, tức là khớp:
 
@@ -203,13 +203,13 @@ $$
 
 ## 4. Kết Quả & Phân Tích
 
-![Figure 9.1: Đường khớp tuyến tính giữa độ dài của từ và số từ trong định nghĩa (Sách Holmes, tr. 401)](assets/fig-9-1.png)
+![Figure 9.1: Đường khớp tuyến tính giữa độ dài của từ và số từ trong định nghĩa (Sách Holmes, tr. 401)](fig-9-1.png)
 
 - $m < 0$ ➔ **từ càng dài thì định nghĩa càng ngắn**; mỗi chữ cái thêm vào thì định nghĩa ngắn đi khoảng 25 từ.
 - Đường thẳng đi qua tâm dữ liệu $(6;\ 105.3)$.
 - Các điểm phân tán khá xa đường khớp ➔ đây là một **xu hướng**, không phải quan hệ chặt chẽ.
 
-![Figure 9.2: Vectơ v1, v2 từ SVD, dữ liệu đã chuẩn hóa và đường khớp cực tiểu (9.8) (Sách Holmes, tr. 401)](assets/fig-9-2.png)
+![Figure 9.2: Vectơ v1, v2 từ SVD, dữ liệu đã chuẩn hóa và đường khớp cực tiểu (9.8) (Sách Holmes, tr. 401)](04-ttkh/projects/repo/9-2-1/assets/fig-9-2.png)
 
 - $v_1 = (0.7694;\ -0.6388)$: hệ số góc $-0.6388/0.7694 \approx \mathbf{-0.830 = \alpha}$ ➔ $v_1$ trùng hướng đường khớp.
 - $v_2 = (-0.6388;\ -0.7694)$: hệ số góc $\approx 1.205 = -1/\alpha$ (đúng nghiệm bị loại) ➔ $v_2 \perp v_1$.
