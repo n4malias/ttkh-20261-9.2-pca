@@ -31,8 +31,6 @@ Bảng~\ref{tab:crime_stats} tóm tắt phân bố thô của 8 biến trên t�
 
 \begin{table}[H]
     \centering
-    \caption{Thống kê mô tả 8 biến dữ liệu Crime Data trên tập Training ($n_{\text{train}} = 52$).}
-    \label{tab:crime_stats}
     \small
     \begin{tabular}{l r r r r}
         \toprule
@@ -48,14 +46,14 @@ Bảng~\ref{tab:crime_stats} tóm tắt phân bố thô của 8 biến trên t�
         \texttt{Vehicle Theft} & $17{,}015.08$  & $19{,}688.83$      & $2{,}365$   & $112{,}526$ \\
         \bottomrule
     \end{tabular}
+    \caption{Thống kê mô tả 8 biến dữ liệu Crime Data trên tập Training ($n_{\text{train}} = 52$).}
+    \label{tab:crime_stats}
 \end{table}
 
 Chạy SVD trên $P_{\text{train}} \in \mathbb{R}^{52 \times 8}$ thu được kết quả ở Bảng~\ref{tab:svd_single} và Bảng~\ref{tab:svd_cum} (với giá trị kỳ dị trung bình Guttman--Kaiser $\bar{\sigma} = 4.4231$).
 
 \begin{table}[H]
     \centering
-    \caption{Giá trị kỳ dị và tỷ lệ đóng góp phương sai của từng thành phần đơn lẻ ($j = 1, \dots, 8$).}
-    \label{tab:svd_single}
     \small
     \begin{tabular}{c c c}
         \toprule
@@ -71,12 +69,12 @@ Chạy SVD trên $P_{\text{train}} \in \mathbb{R}^{52 \times 8}$ thu được k�
         8 & $0.1837$ & $0.01\%$ \\
         \bottomrule
     \end{tabular}
+    \caption{Giá trị kỳ dị và tỷ lệ đóng góp phương sai của từng thành phần đơn lẻ ($j = 1, \dots, 8$).}
+    \label{tab:svd_single}
 \end{table}
 
 \begin{table}[H]
     \centering
-    \caption{Tổng phương sai giữ lại và sai số tương đối $R(k)$ khi giữ lại $k$ thành phần đầu tiên.}
-    \label{tab:svd_cum}
     \small
     \begin{tabular}{c c c}
         \toprule
@@ -92,6 +90,8 @@ Chạy SVD trên $P_{\text{train}} \in \mathbb{R}^{52 \times 8}$ thu được k�
         8 & $100.00\%$ & $0.00\%$ \\
         \bottomrule
     \end{tabular}
+    \caption{Tổng phương sai giữ lại và sai số tương đối $R(k)$ khi giữ lại $k$ thành phần đầu tiên.}
+    \label{tab:svd_cum}
 \end{table}
 
 \begin{figure}[H]
@@ -117,8 +117,6 @@ Kết quả dự đoán trên tập Testing được tổng hợp trong Bảng~\
 
 \begin{table}[H]
     \centering
-    \caption{Kết quả thí nghiệm 1-D dùng \texttt{Murder} dự đoán 7 biến còn lại trên tập Testing.}
-    \label{tab:crime_1d}
     \small
     \begin{tabular}{l c c c c}
         \toprule
@@ -133,6 +131,8 @@ Kết quả dự đoán trên tập Testing được tổng hợp trong Bảng~\
         \texttt{Larceny}       & $0.893$ & $0.1405$ & $0.2494$ & $0.743$ \\
         \bottomrule
     \end{tabular}
+    \caption{Kết quả thí nghiệm 1-D dùng \texttt{Murder} dự đoán 7 biến còn lại trên tập Testing.}
+    \label{tab:crime_1d}
 \end{table}
 
 \begin{figure}[H]
@@ -165,8 +165,6 @@ với $a_j = \sum_{i=1}^7 v_{1i} a_{ij}$ (tương ứng công thức (9.23) tron
 
 \begin{table}[H]
     \centering
-    \caption{Kết quả thí nghiệm 7-D dự đoán \texttt{Vehicle Theft} và \texttt{Murder} trên tập Testing.}
-    \label{tab:crime_7d}
     \small
     \setlength{\tabcolsep}{4pt}
     \begin{tabular}{l c c c c l}
@@ -177,6 +175,8 @@ với $a_j = \sum_{i=1}^7 v_{1i} a_{ij}$ (tương ứng công thức (9.23) tron
         \texttt{Murder}        & $144.0781$      & $12.0033$       & $7.2685$        & $0.233$        & Sai lệch rất lớn \\
         \bottomrule
     \end{tabular}
+    \caption{Kết quả thí nghiệm 7-D dự đoán \texttt{Vehicle Theft} và \texttt{Murder} trên tập Testing.}
+    \label{tab:crime_7d}
 \end{table}
 
 \begin{figure}[H]
