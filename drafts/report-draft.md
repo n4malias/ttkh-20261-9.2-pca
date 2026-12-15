@@ -18,13 +18,16 @@ Trong tính toán khoa học và phân tích dữ liệu, các tập quan sát t
 
 Từ đó đặt ra bài toán **giảm chiều dữ liệu tuyến tính**: tìm một không gian con $k$ chiều ($1 \le k < m$) đi qua gốc tọa độ sao cho hình chiếu của đám mây điểm lên không gian con đó bảo toàn tối đa cấu trúc phân tán ban đầu.
 
-Động lực toán học trực tiếp nhất của bài toán này xuất phát từ **bài toán hồi quy trực giao**. Xét $n = 20$ cặp quan sát $(L_i, W_i)$ giữa độ dài từ $L_i$ (số chữ cái) và độ dài định nghĩa $W_i$ (số từ) để khớp đường thẳng $W = \alpha L + \beta$:
-* **Bất đối xứng của bình phương tối thiểu thông thường (OLS)**: OLS chỉ tối thiểu hóa sai số theo phương thẳng đứng. Nếu hai biến $L$ và $W$ bình đẳng nhau và tồn tại một đường thẳng khớp chung $W = \alpha L + \beta$ (tức $L = \frac{1}{\alpha}W - \frac{\beta}{\alpha}$), thì về nguyên lý tích hai hệ số góc phải bằng $1$ ($\alpha_{W|L} \cdot \alpha_{L|W} = 1$, hay quy đổi về hệ trục $(L, W)$ thì $\alpha_{W|L} = 1/\alpha_{L|W}$). Tuy nhiên trong thực nghiệm, hồi quy $W$ theo $L$ cho hệ số góc $-16.97$, còn hồi quy $L$ theo $W$ khi quy đổi ngược lại cho $-44.19$ — hai đường thẳng hoàn toàn khác nhau.
+Ví dụ dẫn nhập trực quan trong giáo trình Holmes (trường hợp riêng $m = 2$, $k = 1$) xét $n = 20$ cặp quan sát $(L_i, W_i)$ giữa độ dài từ $L_i$ (số chữ cái) và độ dài định nghĩa $W_i$ (số từ) để khớp đường thẳng $W = \alpha L + \beta$:
+* **Bất đối xứng của bình phương tối thiểu thông thường (OLS)**: OLS chỉ tối thiểu hóa sai số theo phương của biến phụ thuộc (phương thẳng đứng trên đồ thị). Về nguyên lý, nếu hai biến $L$ và $W$ bình đẳng nhau và tồn tại đường thẳng khớp chung $W = \alpha L + \beta$, thì hệ số góc khi hồi quy $W$ theo $L$ phải bằng nghịch đảo hệ số góc khi hồi quy $L$ theo $W$ ($\alpha_{W|L} = 1/\alpha_{L|W}$). Tuy nhiên trong thực nghiệm:
+  * Hồi quy $W$ theo $L$ cho hệ số góc $\alpha_{W|L} = -16.97$.
+  * Hồi quy $L$ theo $W$ khi quy đổi ngược lại cho hệ số góc $-44.19$.
+  Hai đường thẳng thu được hoàn toàn khác nhau.
 * **Hồi quy trực giao**: Để khử tính bất đối xứng, ta tối thiểu hóa tổng bình phương **khoảng cách vuông góc** từ mỗi điểm $(L_i, W_i)$ đến đường thẳng $\alpha L - W + \beta = 0$:
   $$E(\alpha, \beta) = \frac{1}{1+\alpha^2}\sum_{i=1}^n (\alpha L_i + \beta - W_i)^2 \tag{1}$$
 
 Giải trực tiếp `(1)` dẫn tới một phương trình bậc ba phi tuyến theo $\alpha$.
-Thay vì giải phương trình bậc ba đó, sau khi quy tâm và co giãn chuẩn $L_\infty$ thành ma trận chuẩn hóa $P \in \mathbb{R}^{20 \times 2}$, bài toán quy gọn trực tiếp về **Khai triển giá trị kỳ dị (SVD)** $P = U\Sigma V^T$: thu được $\sigma_1 = 2.9579$, $\sigma_2 = 1.4181$ và hướng trục chính $v_1 = [0.7694,\; -0.6388]^T$ ứng với hệ số góc chuẩn hóa $\alpha = v_{21}/v_{11} = -0.8302$ (tức $-25.52$ trong hệ tọa độ gốc). Vì khoảng cách vuông góc $d_i$ bất biến khi hoán đổi vai trò hai trục tọa độ $(L, W) \leftrightarrow (W, L)$, nghiệm thu được từ SVD là **duy nhất và đối xứng hoàn toàn** cho cả hai biến.
+Để tránh giải phương trình bậc ba đó, ta chuẩn hóa dữ liệu qua hai bước: dịch chuyển tâm (trừ trung bình cột để triệt tiêu hệ số chặn $\beta$) và chuẩn hóa tỷ lệ theo chuẩn $L_\infty$ để thu ma trận $P \in \mathbb{R}^{20 \times 2}$. Khi đó, bài toán quy gọn trực tiếp về **Khai triển giá trị kỳ dị (SVD)** $P = U\Sigma V^T$. Vì khoảng cách vuông góc $d_i$ bất biến khi hoán đổi hai trục tọa độ $(L, W) \leftrightarrow (W, L)$, nghiệm đường thẳng thu được từ SVD là **duy nhất và đối xứng hoàn toàn** cho cả hai biến.
 
 ![So sánh sai số đứng của OLS và sai số vuông góc của PCA trên dữ liệu Word Length](figures/fig1_ols_vs_pca.png)
 
@@ -38,10 +41,10 @@ Hai cách tiếp cận trên thực chất hoàn toàn tương đương nhau v�
 
 ### 1.3. Ứng dụng thực tế
 
-Theo giáo trình *Mark H. Holmes* (Chương 9, Mục 9.2), PCA được ứng dụng trực tiếp để giải quyết hai lớp bài toán dữ liệu thực tế:
-1. **Khớp đường tuyến tính đối xứng (Mục 9.2.1 — *Word Length*)**: Kiểm định mối liên hệ tuyến tính giữa các biến có vai trò bình đẳng mà hồi quy OLS truyền thống cho kết quả sai lệch theo chiều chọn biến phụ thuộc.
-2. **Phân tích và dự đoán dữ liệu kinh tế – xã hội đa biến (Mục 9.2.4 — *Crime Data*)**: Từ bảng số liệu dân số và tội phạm của 105 thành phố lớn nhất Hoa Kỳ (*U.S. Census Bureau*, 2009), PCA giúp rút gọn số chiều từ 8 biến xuống 2 thành phần chính, lọc nhiễu và xây dựng công thức dự đoán một loại tội phạm dựa trên 1 biến hoặc 7 biến còn lại.
-3. **Nén thông tin và khử tương quan**: Biểu diễn dữ liệu nhiều chiều (như ảnh số, tín hiệu đo đạc) bằng vài thành phần chính đầu tiên chứa phần lớn năng lượng ($1 - R(k)$) để giảm chi phí lưu trữ mà vẫn bảo toàn cấu trúc gốc.
+Trong giáo trình *Mark H. Holmes* (Chương 9, Mục 9.2), PCA được trình bày gắn liền với các ứng dụng xử lý và phân tích dữ liệu đa chiều:
+1. **Nén thông tin và khử nhiễu**: Giảm số chiều dữ liệu từ $m$ xuống $k$ nhưng vẫn giữ lại phần lớn năng lượng ($1 - R(k)$), hỗ trợ lưu trữ và trực quan hóa dữ liệu nhiều chiều (như dữ liệu hình ảnh hoặc tín hiệu đo đạc).
+2. **Khớp tuyến tính đối xứng (Ví dụ minh họa *Word Length*, Mục 9.2.1)**: Xử lý bài toán hồi quy giữa các biến có vai trò bình đẳng, khắc phục sự phụ thuộc chiều của OLS.
+3. **Phân tích và dự đoán dữ liệu kinh tế – xã hội (Ứng dụng *Crime Data*, Mục 9.2.4)**: Phân tích bảng số liệu dân số và tội phạm của 105 thành phố lớn nhất Hoa Kỳ (*U.S. Census Bureau*, 2009) để đánh giá mức độ liên hệ tuyến tính giữa các biến và dự đoán biến chưa biết từ một phần dữ liệu.
 
 ---
 
@@ -71,7 +74,11 @@ Từ ma trận dữ liệu thô $Q \in \mathbb{R}^{n \times m}$, sau khi thực 
    $$P^T P = V \Lambda V^T, \quad \Lambda = \operatorname{diag}(\lambda_1, \lambda_2, \dots, \lambda_m) \tag{4}$$
 4. **Khai triển giá trị kỳ dị (SVD)**: Theo định lý SVD, mọi ma trận $P \in \mathbb{R}^{n \times m}$ đều phân tích được thành:
    $$P = U \Sigma V^T \tag{5}$$
-   trong đó $U \in \mathbb{R}^{n \times n}$ và $V \in \mathbb{R}^{m \times m}$ là các ma trận trực giao, còn $\Sigma \in \mathbb{R}^{n \times m}$ là ma trận đường chéo chứa các giá trị kỳ dị $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$ ($r \le \min(n, m)$, $\sigma_j = 0$ nếu $j > r$). Thay `(5)` vào $P^T P$:
+   trong đó:
+   * $U \in \mathbb{R}^{n \times n}$ và $V \in \mathbb{R}^{m \times m}$ là các ma trận trực giao ($U^T U = I_n$, $V^T V = V V^T = I_m$).
+   * $\Sigma \in \mathbb{R}^{n \times m}$ là ma trận đường chéo chứa các giá trị kỳ dị $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$ ($r \le \min(n, m)$, và $\sigma_j = 0$ nếu $j > r$).
+
+   Thay `(5)` vào $P^T P$:
    $$P^T P = (V \Sigma^T U^T)(U \Sigma V^T) = V (\Sigma^T \Sigma) V^T \tag{6}$$
    Vì $U^T U = I_n$ và $\Sigma^T \Sigma = \operatorname{diag}(\sigma_1^2, \sigma_2^2, \dots, \sigma_m^2) \in \mathbb{R}^{m \times m}$, đối chiếu `(6)` với `(4)` suy ra các cột của $V$ trong SVD chính là các vector riêng trực chuẩn của $P^T P$ và $\lambda_j = \sigma_j^2$ ($j = 1, \dots, m$).
 
@@ -82,22 +89,22 @@ Trước khi phân tích ma trận dữ liệu thô $Q = (q_{ij}) \in \mathbb{R}
 1. **Dịch chuyển về tâm dữ liệu (Centering)**: Tính trung bình cộng cột $\bar{q}_j = \frac{1}{n}\sum_{i=1}^n q_{ij}$ và đặt $c_{ij} = q_{ij} - \bar{q}_j$. Phép tịnh tiến này đưa trọng tâm đám mây điểm về gốc tọa độ $O(0, \dots, 0)$, nhờ đó siêu phẳng khớp tối ưu đi qua $O$ và triệt tiêu hệ số chặn.
 2. **Chuẩn hóa tỷ lệ (Scaling)**: Chia mỗi cột đã quy tâm $c_j \in \mathbb{R}^n$ cho một hệ số tỷ lệ $S_j > 0$ **có cùng đơn vị đo với $q_j$**:
    $$p_{ij} = \frac{c_{ij}}{S_j} = \frac{q_{ij} - \bar{q}_j}{S_j} \tag{7}$$
-   Nhờ đó ma trận $P$ trở thành **vô thứ nguyên**, ngăn tình trạng một biến có độ lớn số học hàng triệu (như dân số) lấn át hoàn toàn phương sai của các biến nhỏ hơn hàng trăm lần (như số vụ cưỡng hiếp). Bảng dưới tổng hợp 5 công thức chọn $S_j$ trong giáo trình Holmes (Mục 9.2.3, tr. 409–410):
+   Nhờ đó ma trận $P$ trở thành **vô thứ nguyên**, ngăn tình trạng một biến có độ lớn số học hàng triệu (như dân số) lấn át hoàn toàn phương sai của các biến nhỏ hơn hàng trăm lần (như số vụ giết người). Bảng dưới tổng hợp 5 công thức chọn $S_j$ trong giáo trình Holmes (Mục 9.2.3, tr. 409–410):
 
-| Phương pháp chuẩn hóa | Công thức $S_j$ | Đặc điểm và Phạm vi áp dụng |
-| :--- | :--- | :--- |
-| Chuẩn $L_1$ trung bình | $S_j = \frac{1}{n}\|c_j\|_1$ | Ít nhạy với điểm ngoại lai (outliers) hơn chuẩn $L_2$ |
-| Chuẩn $L_2$ (RMS — căn bậc hai trung bình bình phương) | $S_j = \frac{1}{\sqrt{n}}\|c_j\|_2$ | Chuẩn hóa theo cỡ mẫu $n$ (Holmes dùng trong thực nghiệm Crime Data) |
-| Autoscaling (Z-score) | $S_j = \frac{1}{\sqrt{n-1}}\|c_j\|_2$ | Chia cho độ lệch chuẩn mẫu; $\frac{1}{n-1}P^T P$ là ma trận tương quan |
-| Chuẩn vô cùng ($L_\infty$) | $S_j = \|c_j\|_\infty = \max_i \lvert c_{ij}\rvert$ | Đưa toàn bộ dữ liệu vào $[-1, 1]$ (dùng trong ví dụ Word Length) |
-| Range scaling | $S_j = \max_i q_{ij} - \min_i q_{ij}$ | Chuẩn hóa theo biên độ lớn nhất – nhỏ nhất của biến thô |
+| Phương pháp chuẩn hóa                                  | Công thức $S_j$                                     | Đặc điểm và Phạm vi áp dụng                                                                                            |
+| :----------------------------------------------------- | :-------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| Chuẩn $L_1$ trung bình                                 | $S_j = \frac{1}{n}\|c_j\|_1$                        | Ít nhạy với điểm ngoại lai (outliers) hơn chuẩn $L_2$                                                                  |
+| Chuẩn $L_2$ (RMS — căn bậc hai trung bình bình phương) | $S_j = \frac{1}{\sqrt{n}}\|c_j\|_2$                 | Chuẩn hóa theo cỡ mẫu $n$; được Holmes dùng trực tiếp trong mã nguồn thực nghiệm Crime Data                           |
+| Autoscaling (Z-score)                                  | $S_j = \frac{1}{\sqrt{n-1}}\|c_j\|_2$               | Chia cho độ lệch chuẩn mẫu; $\frac{1}{n-1}P^T P$ là ma trận tương quan                                                 |
+| Chuẩn vô cùng ($L_\infty$)                             | $S_j = \|c_j\|_\infty = \max_i \lvert c_{ij}\rvert$ | Đưa toàn bộ dữ liệu vào $[-1, 1]$ (dùng trong ví dụ Word Length)                                                       |
+| Range scaling                                          | $S_j = \max_i q_{ij} - \min_i q_{ij}$               | Chuẩn hóa theo biên độ lớn nhất – nhỏ nhất của biến thô                                                                |
 
 ### 2.3. Định lý Principal Component Decomposition (PCD) và Chứng minh tối ưu
 
 > **Định lý PCD (Holmes — Theorem 9.1, tr. 405).**
 > Cho $P \in \mathbb{R}^{n \times m}$ có khai triển SVD là $P = U\Sigma V^T$ với các cột trực chuẩn của $V$ là $v_1, v_2, \dots, v_m$ ứng với $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_m \ge 0$. Khi đó, với mọi $1 \le k < m$, không gian con $k$ chiều đi qua gốc tọa độ tối thiểu hóa tổng bình phương khoảng cách vuông góc $E_k$ tới các điểm $p_1, \dots, p_n$ được sinh bởi $k$ cột đầu tiên $v_1, v_2, \dots, v_k$ của ma trận $V$.
 
-**Chứng minh đầy đủ:**
+**Chứng minh:**
 
 *Bước 1 — Trường hợp $k = 1$ (Bài toán tối ưu một trục đơn vị $v_1$).*
 Với một vector đơn vị $v_1 \in \mathbb{R}^m$ ($\|v_1\|_2^2 = v_1^T v_1 = 1$), hình chiếu vuông góc của điểm $p_i$ lên đường thẳng sinh bởi $v_1$ là $\hat{p}_i = (p_i \cdot v_1)v_1$. Vì $(p_i - \hat{p}_i) \perp \hat{p}_i$, áp dụng định lý Pythagoras trong $\mathbb{R}^m$ ta có bình phương khoảng cách vuông góc từ $p_i$ tới đường thẳng là:
@@ -108,19 +115,29 @@ $$E_1(v_1) = \sum_{i=1}^n d_i^2 = \sum_{i=1}^n \|p_i\|_2^2 - v_1^T (P^T P) v_1 =
 $$\mathcal{L}(v_1, \lambda_1) = \|P\|_F^2 - v_1^T (P^T P) v_1 + \lambda_1 (v_1^T v_1 - 1) \tag{10}$$
 Lấy gradient theo $v_1$ và cho bằng không (sử dụng tính đối xứng của $P^T P$):
 $$\nabla_{v_1}\mathcal{L} = -2(P^T P)v_1 + 2\lambda_1 v_1 = 0 \iff (P^T P)v_1 = \lambda_1 v_1 \tag{11}$$
-Nhân trái `(11)` với $v_1^T$ và dùng $v_1^T v_1 = 1$, ta được $v_1^T (P^T P) v_1 = \lambda_1$. Thay vào `(9)` cho $E_1(v_1) = \|P\|_F^2 - \lambda_1$. Do đó $E_1$ đạt giá trị nhỏ nhất khi và chỉ khi chọn trị riêng lớn nhất $\lambda_1 = \sigma_1^2$, tức $v_1$ là cột đầu tiên của $V$.
+Nhân trái `(11)` với $v_1^T$ và dùng $v_1^T v_1 = 1$, ta được $v_1^T (P^T P) v_1 = \lambda_1$. Thay vào `(9)` cho $E_1(v_1) = \|P\|_F^2 - \lambda_1$. Vì kết quả phân rã SVD `(6)` ở Mục 2.1 đã chỉ ra các cột của $V$ là vector riêng trực chuẩn của $P^T P$ ứng với $\lambda_1 = \sigma_1^2 \ge \dots \ge \lambda_m = \sigma_m^2$, nên $E_1$ đạt giá trị nhỏ nhất khi chọn trị riêng lớn nhất $\lambda_{\max} = \sigma_1^2$, tức $v_1$ chính là cột đầu tiên của $V$.
 
 *Bước 2 — Quy nạp cho $k$ chiều ($2 \le k < m$).*
-Giả sử không gian con $k$ chiều được sinh bởi cơ sở trực chuẩn $\{w_1, \dots, w_k\}$ thỏa mãn ràng buộc $w_r^T w_r = 1$ và $w_r^T w_s = 0$ ($\forall r \ne s$). Hình chiếu của $p_i$ lên không gian con này là $\hat{p}_i = \sum_{r=1}^k (p_i \cdot w_r)w_r$, và do tính trực chuẩn của $\{w_r\}$ nên $\|\hat{p}_i\|_2^2 = \sum_{r=1}^k (p_i \cdot w_r)^2$. Theo Pythagoras:
-$$E_k(w_1,\dots,w_k) = \|P\|_F^2 - \sum_{r=1}^k w_r^T (P^T P) w_r \tag{12}$$
-Từ `(12)` thấy ngay **tính tương đương hai góc nhìn**: tối thiểu hóa tổng bình phương khoảng cách vuông góc $E_k$ hoàn toàn tương đương với tối đa hóa tổng năng lượng/phương sai chiếu $\sum_{r=1}^k \|P w_r\|_2^2$, vì $\|P\|_F^2$ là hằng số.
+Giả sử không gian con $k$ chiều được sinh bởi cơ sở trực chuẩn $\{w_1, \dots, w_k\}$ thỏa mãn $w_r^T w_r = 1$ và $w_r^T w_s = 0$ ($\forall r \ne s$). Hình chiếu của $p_i$ lên không gian con này là $\hat{p}_i = \sum_{r=1}^k (p_i \cdot w_r)w_r$. Do các vector thành phần $(p_i \cdot w_r)w_r$ đôi một trực giao với nhau ($w_r \cdot w_s = 0$ khi $r \ne s$), áp dụng định lý Pythagoras nhiều chiều ta thu được:
+$$\|\hat{p}_i\|_2^2 = \left\|\sum_{r=1}^k (p_i \cdot w_r)w_r\right\|_2^2 = \sum_{r=1}^k (p_i \cdot w_r)^2 \tag{12}$$
+Cộng theo $i = 1, \dots, n$ tương tự `(9)`, tổng bình phương khoảng cách vuông góc $E_k$ viết gọn thành:
+$$E_k(w_1,\dots,w_k) = \|P\|_F^2 - \sum_{r=1}^k w_r^T (P^T P) w_r = \|P\|_F^2 - \sum_{r=1}^k \|P w_r\|_2^2 \tag{13}$$
+Từ `(13)` thấy rõ **tính tương đương hai góc nhìn**: vì $\|P\|_F^2$ là hằng số không phụ thuộc vào $\{w_r\}$, bài toán tối thiểu hóa tổng bình phương khoảng cách vuông góc $E_k$ (cách tiếp cận của Pearson) hoàn toàn tương đương với bài toán tối đa hóa tổng bình phương tọa độ chiếu $\sum_{r=1}^k \|P w_r\|_2^2$ (tức tổng phương sai chiếu theo cách tiếp cận của Hotelling).
 
-Theo quy nạp, giả sử $k-1$ trục tối ưu đầu tiên đã chọn là $w_1 = v_1, \dots, w_{k-1} = v_{k-1}$ thỏa $(P^T P)v_s = \lambda_s v_s$ với $s = 1, \dots, k-1$. Để tìm trục $w_k$ tiếp theo, lập hàm Lagrange với ràng buộc chuẩn hóa $w_k^T w_k = 1$ và các ràng buộc trực giao $v_s^T w_k = 0$ ($s = 1, \dots, k-1$):
-$$\mathcal{L}_k(w_k, \lambda_k, \mu) = \|P\|_F^2 - \sum_{s=1}^{k-1} \lambda_s - w_k^T(P^T P)w_k + \lambda_k(w_k^T w_k - 1) + \sum_{s=1}^{k-1} \mu_s (v_s^T w_k) \tag{13}$$
+Theo giả thiết quy nạp, $k-1$ trục tối ưu đầu tiên đã chọn là $w_s = v_s$ ($s = 1, \dots, k-1$) thỏa $(P^T P)v_s = \lambda_s v_s$ và $v_s^T v_s = 1$. Tách số hạng $r = k$ trong `(13)` và thay:
+$$w_s^T (P^T P) w_s = v_s^T (\lambda_s v_s) = \lambda_s (v_s^T v_s) = \lambda_s \quad (s = 1, \dots, k-1)$$
+ta được hàm mục tiêu chỉ còn phụ thuộc vào ẩn $w_k$:
+$$E_k(w_k) = \|P\|_F^2 - \sum_{s=1}^{k-1} \lambda_s - w_k^T (P^T P) w_k \tag{14}$$
+Lập hàm Lagrange cho bài toán cực tiểu hóa $E_k(w_k)$ với ràng buộc chuẩn hóa $w_k^T w_k = 1$ và các ràng buộc trực giao $v_s^T w_k = 0$ ($s = 1, \dots, k-1$):
+$$\mathcal{L}_k(w_k, \lambda_k, \mu) = \|P\|_F^2 - \sum_{s=1}^{k-1} \lambda_s - w_k^T(P^T P)w_k + \lambda_k(w_k^T w_k - 1) + \sum_{s=1}^{k-1} \mu_s (v_s^T w_k) \tag{15}$$
 Lấy gradient theo $w_k$ và cho bằng không:
-$$-2(P^T P)w_k + 2\lambda_k w_k + \sum_{s=1}^{k-1} \mu_s v_s = 0 \tag{14}$$
-Nhân trái `(14)` với $v_r^T$ ($1 \le r \le k-1$): vì $v_r^T v_s = \delta_{rs}$, $v_r^T w_k = 0$, và $v_r^T (P^T P) w_k = ((P^T P)v_r)^T w_k = \lambda_r (v_r^T w_k) = 0$, ta thu được ngay $\mu_r = 0$ với mọi $r = 1, \dots, k-1$. Do vậy `(14)` rút gọn thành $(P^T P)w_k = \lambda_k w_k$ và sai số là:
-$$E_k = \|P\|_F^2 - (\lambda_1 + \lambda_2 + \dots + \lambda_k) \tag{15}$$
+$$-2(P^T P)w_k + 2\lambda_k w_k + \sum_{s=1}^{k-1} \mu_s v_s = 0 \tag{16}$$
+Nhân trái `(16)` với $v_r^T$ ($1 \le r \le k-1$):
+* Vì hệ $\{v_1,\dots,v_{k-1}\}$ trực chuẩn, trong tổng $\sum_{s=1}^{k-1} \mu_s (v_r^T v_s)$ mọi số hạng $s \ne r$ bị triệt tiêu ($v_r^T v_s = 0$), chỉ còn duy nhất số hạng $s = r$ có $v_r^T v_r = 1$, cho kết quả $\mu_r$.
+* Hai số hạng đầu đều triệt tiêu vì $v_r^T w_k = 0$ và $v_r^T (P^T P) w_k = ((P^T P)v_r)^T w_k = \lambda_r (v_r^T w_k) = 0$.
+
+Suy ra $\mu_r = 0$ với mọi $r = 1, \dots, k-1$. Do đó `(16)` rút gọn thành $(P^T P)w_k = \lambda_k w_k$ và sai số là:
+$$E_k = \|P\|_F^2 - (\lambda_1 + \lambda_2 + \dots + \lambda_k) \tag{17}$$
 Để $E_k$ nhỏ nhất, phải chọn $\lambda_k$ là trị riêng lớn thứ $k$ của $P^T P$ ($\lambda_k = \sigma_k^2$), tương ứng với $w_k = v_k$. $\square$
 
 ### 2.4. Diễn giải hình học và Sai số xấp xỉ $R(k)$
@@ -130,13 +147,13 @@ Trong không gian $\mathbb{R}^3$ (Holmes, Mục 9.2.5), một đám mây điểm
 ![Minh họa hình học xoay trục khối ellipsoid 3D và hình chiếu xuống mặt phẳng (v1, v2)](figures/fig2_svd_ellipsoid.png)
 
 Để định lượng sai số khi chỉ giữ $k$ trục đầu tiên, từ định nghĩa `(2)` và khai triển SVD `(5)` ta viết lại tổng bình phương mọi phần tử của $P$ theo các cột $v_j$:
-$$\|P\|_F^2 = \sum_{i=1}^n \|p_i\|_2^2 = \sum_{j=1}^m \|P v_j\|_2^2 = \sum_{j=1}^m \sigma_j^2 \tag{16}$$
-*(Vì khi dùng đủ toàn bộ $m$ cột trực chuẩn của $V$, sai số xấp xỉ $E_m = 0$, nên từ `(15)` với $k=m$ suy ra trực tiếp $\|P\|_F^2 = \sum_{j=1}^m \sigma_j^2$).*
+$$\|P\|_F^2 = \sum_{i=1}^n \|p_i\|_2^2 = \sum_{j=1}^m \|P v_j\|_2^2 = \sum_{j=1}^m \sigma_j^2 \tag{18}$$
+*(Vì khi dùng đủ toàn bộ $m$ cột trực chuẩn của $V$, sai số xấp xỉ $E_m = 0$, nên từ `(17)` với $k=m$ suy ra trực tiếp $\|P\|_F^2 = \sum_{j=1}^m \sigma_j^2$).*
 
-Thay `(16)` và $\lambda_j = \sigma_j^2$ vào `(15)`, tổng bình phương sai số bị bỏ đi khi giữ $k$ thành phần (tương ứng công thức 9.24 trong sách Holmes) là:
-$$E_k = \sum_{j=1}^m \sigma_j^2 - \sum_{j=1}^k \sigma_j^2 = \sum_{j=k+1}^m \sigma_j^2 \tag{17}$$
+Thay `(18)` và $\lambda_j = \sigma_j^2$ vào `(17)`, tổng bình phương sai số bị bỏ đi khi giữ $k$ thành phần (tương ứng công thức 9.24 trong sách Holmes) là:
+$$E_k = \sum_{j=1}^m \sigma_j^2 - \sum_{j=1}^k \sigma_j^2 = \sum_{j=k+1}^m \sigma_j^2 \tag{19}$$
 Từ đó thu được **sai số tương đối $R(k)$** (tỷ lệ phương sai bị mất, tương ứng công thức 9.25 của Holmes, tr. 416):
-$$R(k) = \frac{E_k}{\|P\|_F^2} = \frac{\sigma_{k+1}^2 + \sigma_{k+2}^2 + \cdots + \sigma_m^2}{\sigma_1^2 + \sigma_2^2 + \cdots + \sigma_m^2}, \quad (1 \le k < m) \tag{18}$$
+$$R(k) = \frac{E_k}{\|P\|_F^2} = \frac{\sigma_{k+1}^2 + \sigma_{k+2}^2 + \cdots + \sigma_m^2}{\sigma_1^2 + \sigma_2^2 + \cdots + \sigma_m^2}, \quad (1 \le k < m) \tag{20}$$
 Tỷ lệ thông tin (phương sai) giữ lại tương ứng bằng $1 - R(k)$.
 
 ### 2.5. Thuật toán PCA qua SVD và Tiêu chuẩn chọn $k$
@@ -163,7 +180,7 @@ Ba tiêu chuẩn chọn số thành phần chính $k$ theo Holmes (Mục 9.2.6, 
 
 ### 3.1. Môi trường thực nghiệm
 
-Toàn bộ thí nghiệm được cài đặt tự viết bằng **Python 3.13** sử dụng hai thư viện chính: `numpy` (tính toán ma trận và khai triển SVD) và `matplotlib` (xuất đồ thị 300 DPI).
+Toàn bộ thí nghiệm được cài đặt tự viết bằng **Python 3.13** sử dụng hai thư viện chính: `numpy` (tính toán ma trận và khai triển SVD) và `matplotlib`.
 
 ### 3.2. Dữ liệu thực nghiệm
 
@@ -173,7 +190,7 @@ Dữ liệu thực nghiệm là tập **Crime Data gốc** (`crime_data_2009.txt
 **Quy trình Train / Test và phương pháp thực nghiệm**:
 * **Chia dữ liệu**: Tuân thủ đúng thiết lập trong mã nguồn mẫu của Holmes, các hàng được tách xen kẽ thành tập Training ($n_{\text{train}} = 52$, hàng lẻ) và tập Testing ($n_{\text{test}} = 52$, hàng chẵn).
 * **Chuẩn hóa chống rò rỉ dữ liệu (Data Leakage)**: Tính trung bình $\bar{q}_j^{\text{train}}$ và hệ số tỷ lệ **RMS** (*Root Mean Square*: $S_j^{\text{train}} = \frac{1}{\sqrt{n_{\text{train}}}}\|c_j\|_2$) **chỉ trên tập Training**; giữ nguyên hai giá trị này để chuẩn hóa tập Testing.
-* **Kịch bản đánh giá**: (1) Xác định phổ $\sigma_k$ và ngưỡng chọn $k$; (2) Kiểm định dự đoán 1-D từ 1 biến (`Murder`) sang 7 biến còn lại; (3) Kiểm định dự đoán 7-D từ 7 biến sang 1 biến (`Vehicle Theft` và `Murder`); (4) So sánh độ nhạy khi thay đổi phương pháp chuẩn hóa tỷ lệ.
+* **Kịch bản đánh giá**: (1) Xác định phổ $\sigma_k$ và ngưỡng chọn $k$; (2) Kiểm định dự đoán 1-D từ 1 biến (`Murder`) sang 7 biến còn lại; (3) Kiểm định dự đoán 7-D từ 7 biến sang 1 biến (`Vehicle Theft` và `Murder`).
 
 ### 3.3. Mô tả kết quả thực nghiệm
 
@@ -212,7 +229,7 @@ Cả tiêu chuẩn Guttman–Kaiser ($\sigma_1, \sigma_2 > \bar{\sigma} = 4.4231
 #### b) Thí nghiệm 1 — Xấp xỉ 1-D (Dùng `Murder` dự đoán 7 biến còn lại)
 
 Xét một thành phố bất kỳ trên tập Test có vector chuẩn hóa $p = [p_1, p_2, \dots, p_8]^T$ (với $p_2$ là `Murder`). Theo xấp xỉ $k=1$ của Định lý PCD, $p \approx \alpha v_1$. Biết $p_2$, suy ra tọa độ $\alpha = p_2 / v_{21}$ và dự đoán 7 biến còn lại theo:
-$$p_i \approx a_i p_2, \quad a_i = \frac{v_{i1}}{v_{21}} \quad (i \ne 2) \tag{19}$$
+$$p_i \approx a_i p_2, \quad a_i = \frac{v_{i1}}{v_{21}} \quad (i \ne 2) \tag{21}$$
 
 | Biến mục tiêu | Hệ số góc $a_i$ | MSPE (Test) | MAD (Test) | Hệ số $R^2$ (Test) |
 | :--- | :---: | :---: | :---: | :---: |
@@ -228,13 +245,13 @@ $$p_i \approx a_i p_2, \quad a_i = \frac{v_{i1}}{v_{21}} \quad (i \ne 2) \tag{19
 
 #### c) Thí nghiệm 2 — Xấp xỉ 7-D (Dùng 7 biến dự đoán 1 biến còn lại)
 
-Giữ $k = 7$ thành phần chính đầu tiên (loại bỏ chiều $v_8$) và hoán đổi cột dữ liệu sao cho biến cần dự đoán nằm ở vị trí $p_1$, xấp xỉ $p \approx \sum_{i=1}^7 \alpha_i v_i$ được viết thành hệ ma trận (tương ứng công thức 9.22 trong sách Holmes, tr. 413):
-$$\begin{bmatrix} p_1 \\ \hline p_2 \\ \vdots \\ p_8 \end{bmatrix} = \begin{bmatrix} v_{11} & v_{12} & \cdots & v_{17} \\ \hline v_{21} & v_{22} & \cdots & v_{27} \\ \vdots & \vdots & \ddots & \vdots \\ v_{81} & v_{82} & \cdots & v_{87} \end{bmatrix} \begin{bmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_7 \end{bmatrix} \tag{20}$$
+Chọn mô hình xấp xỉ $k = 7$ thành phần chính đầu tiên theo Định lý PCD và hoán đổi cột dữ liệu sao cho biến cần dự đoán nằm ở vị trí $p_1$, xấp xỉ $p \approx \sum_{i=1}^7 \alpha_i v_i$ được viết thành hệ ma trận (tương ứng công thức 9.22 trong sách Holmes, tr. 413):
+$$\begin{bmatrix} p_1 \\ \hline p_2 \\ \vdots \\ p_8 \end{bmatrix} = \begin{bmatrix} v_{11} & v_{12} & \cdots & v_{17} \\ \hline v_{21} & v_{22} & \cdots & v_{27} \\ \vdots & \vdots & \ddots & \vdots \\ v_{81} & v_{82} & \cdots & v_{87} \end{bmatrix} \begin{bmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_7 \end{bmatrix} \tag{22}$$
 
 Tách phần khối dưới gồm 7 phương trình và 7 ẩn $\alpha = [\alpha_1, \dots, \alpha_7]^T$:
-$$\begin{bmatrix} p_2 \\ \vdots \\ p_8 \end{bmatrix} = \underbrace{\begin{bmatrix} v_{21} & \cdots & v_{27} \\ \vdots & \ddots & \vdots \\ v_{81} & \cdots & v_{87} \end{bmatrix}}_{V_{\text{dưới}} \in \mathbb{R}^{7\times 7}} \begin{bmatrix} \alpha_1 \\ \vdots \\ \alpha_7 \end{bmatrix} \implies \alpha_i = \sum_{j=2}^8 a_{ij} p_j, \quad (A_{\text{inv}} = V_{\text{dưới}}^{-1}) \tag{21}$$
-Thế biểu thức của $\alpha_i$ từ `(21)` vào hàng thứ nhất $p_1 = \sum_{i=1}^7 v_{1i}\alpha_i$ của `(20)`:
-$$p_1 = \sum_{i=1}^7 v_{1i}\left(\sum_{j=2}^8 a_{ij} p_j\right) = \sum_{j=2}^8 \left(\sum_{i=1}^7 v_{1i} a_{ij}\right) p_j = a_2 p_2 + a_3 p_3 + \cdots + a_8 p_8 \tag{22}$$
+$$\begin{bmatrix} p_2 \\ \vdots \\ p_8 \end{bmatrix} = \underbrace{\begin{bmatrix} v_{21} & \cdots & v_{27} \\ \vdots & \ddots & \vdots \\ v_{81} & \cdots & v_{87} \end{bmatrix}}_{V_{\text{dưới}} \in \mathbb{R}^{7\times 7}} \begin{bmatrix} \alpha_1 \\ \vdots \\ \alpha_7 \end{bmatrix} \implies \alpha_i = \sum_{j=2}^8 a_{ij} p_j, \quad (A_{\text{inv}} = V_{\text{dưới}}^{-1}) \tag{23}$$
+Thế biểu thức của $\alpha_i$ từ `(23)` vào hàng thứ nhất $p_1 = \sum_{i=1}^7 v_{1i}\alpha_i$ của `(22)`:
+$$p_1 = \sum_{i=1}^7 v_{1i}\left(\sum_{j=2}^8 a_{ij} p_j\right) = \sum_{j=2}^8 \left(\sum_{i=1}^7 v_{1i} a_{ij}\right) p_j = a_2 p_2 + a_3 p_3 + \cdots + a_8 p_8 \tag{24}$$
 với $a_j = \sum_{i=1}^7 v_{1i} a_{ij}$ (tương ứng công thức 9.23 trong sách Holmes).
 
 | Biến mục tiêu (7-D) | MSPE (Test) | RMSE (Test) | MAD (Test) | Hệ số $R^2$ (Test) | So với 1-D |
@@ -244,32 +261,15 @@ với $a_j = \sum_{i=1}^7 v_{1i} a_{ij}$ (tương ứng công thức 9.23 trong 
 
 ![Thí nghiệm 7-D: Dự đoán Vehicle Theft và Murder trên tập Test đối chiếu đường y=x](figures/fig5_crime_7d.png)
 
-#### d) Thí nghiệm 3 — Độ nhạy của phép chuẩn hóa tỷ lệ (Scaling)
-
-Sau khi chạy SVD trên tập Training dưới 3 chế độ chuẩn hóa tỷ lệ khác nhau, ta thu được các chỉ số đánh giá mức độ tập trung phương sai và sự chi phối của biến dân số lên trục chính $v_1$:
-* **Phương sai giữ bởi PC1 ($1 - R(1)$)**: Tỷ lệ thông tin mà trục chính đầu tiên $v_1$ nắm giữ.
-* **Sai số còn lại $R(2)$**: Tỷ lệ thông tin bị mất nếu chỉ giữ 2 trục đầu $(v_1, v_2)$.
-* **Trọng số $|v_{11}|$ của `Population` trên $v_1$**: Độ lớn thành phần thứ nhất của vector $v_1$; giá trị càng gần $1$ chứng tỏ trục $v_1$ bị biến `Population` kéo lệch hoàn toàn về phía nó.
-
-| Phương pháp chuẩn hóa | $\sigma_1$ | Phương sai giữ bởi PC1 ($1 - R(1)$) | Sai số $R(2)$ | Trọng số $|v_{11}|$ của `Population` trên $v_1$ |
-| :--- | :---: | :---: | :---: | :---: |
-| **Không Scaling** | $8{,}329{,}604.49$ | **$99.972\%$** | $0.0013\%$ | **$0.9997$** |
-| **RMS ($L_2/\sqrt{n}$)** | $18.8063$ | $85.019\%$ | $7.925\%$ | $0.3382$ |
-| **Chuẩn $L_\infty$** | $4.2206$ | $84.445\%$ | $8.467\%$ | $0.2116$ |
-
-![So sánh phân bố phương sai qua các thành phần chính theo 3 kiểu Scaling](figures/fig6_scaling_comparison.png)
-
 ### 3.4. Phân tích kết quả
 
 * **Kết quả thực nghiệm 1-D**:
-  * `Murder` dự đoán rất chính xác `Assault` ($R^2 = 0.950$) và tốt cho `Rape` ($R^2 = 0.916$).
-  * Ngược lại, dự đoán phân tán rộng ở nhóm tội phạm tài sản như `Robbery` ($R^2 = 0.769$) và `Larceny` ($R^2 = 0.743$).
-  * Nguyên nhân là trục chính $v_1$ đại diện cho nhóm tội phạm bạo lực/mức độ quy mô chung, trong khi tội phạm tài sản chịu chi phối mạnh bởi trục thứ hai $v_2$ (nơi `Larceny` có tải trọng $0.572$ và `Robbery` có tải trọng $0.419$).
-* **Hiện tượng nghịch lý ở 7-D**:
-  * Phải cắt bỏ $v_8$ mới dự đoán được $p_1$ vì nếu giữ đủ 8 trục, ma trận $V \in \mathbb{R}^{8 \times 8}$ khả nghịch nên mọi vector đều biểu diễn tự do không có ràng buộc; chỉ khi ép dữ liệu lên siêu phẳng 7-D mới thu được hệ `(22)`.
-  * Với `Vehicle Theft`, thành phần bị bỏ ở $v_8$ rất nhỏ nên dự đoán bám sát đường $y = x$ ($R^2 = 0.973$). Ngược lại, `Murder` nổ sai số ($R^2 = 0.233$) do hệ số $a_j$ trong `(22)` khuếch đại lên cỡ hàng trăm ($a_6 \approx 156.5$, $a_8 \approx -114.7$) khi nghịch đảo $V_{\text{dưới}}$ — chứng tỏ `Murder` mang thông tin đặc thù không nằm trên siêu phẳng 7 chiều hoặc chịu ảnh hưởng phi tuyến.
-* **Vai trò sống còn của chuẩn hóa tỷ lệ (Scaling)**:
-  * Khi không chuẩn hóa, `Population` chiếm $99.972\%$ tổng phương sai với $|v_{11}| = 0.9997$, làm $v_1$ gần như trùng khít trục dân số và khiến PCA mất hoàn toàn khả năng phân tích 7 loại tội phạm.
+  * Khi chỉ dùng `Murder` để dự đoán các biến khác trên tập Test, mô hình ước lượng khá chính xác `Assault` ($R^2 = 0.950$) và đạt mức khá đối với `Population` ($R^2 = 0.757$).
+  * Ngược lại, các loại tội phạm khác (như `Robbery` $R^2 = 0.769$ hay `Larceny` $R^2 = 0.743$) có độ phân tán rộng hơn, cho thấy một thành phần chính $v_1$ chưa đủ để mô tả toàn bộ cấu trúc dữ liệu.
+* **Kết quả thực nghiệm 7-D**:
+  * Theo Định lý PCD ($1 \le k < m$), khi chọn xấp xỉ $k = 7$ chiều ($p \approx \sum_{i=1}^7 \alpha_i v_i$), 7 biến đã biết giúp giải hệ vuông $7 \times 7$ xác định duy nhất $(\alpha_1, \dots, \alpha_7)$, từ đó dự đoán biến còn lại qua `(24)`.
+  * Mô hình dự đoán rất chính xác `Vehicle Theft` (bám sát đường chuẩn $y = x$, $R^2 = 0.973$), ngược lại dự đoán `Murder` sai lệch mạnh ($R^2 = 0.233$; về mặt số học, các hệ số $a_j$ của `Murder` bị khuếch đại lớn khi nghịch đảo $V_{\text{dưới}}$).
+  * Như vậy, PCA giúp làm rõ sự tồn tại hay không tồn tại của mối liên hệ tuyến tính giữa các biến; còn nguyên nhân thực tế vì sao `Murder` không thể suy ra từ 7 biến còn lại liên quan tới các yếu tố kinh tế – xã hội phức tạp nằm ngoài phạm vi toán học.
 
 ### 3.5. Hạn chế của PCA và Hướng mở rộng
 
@@ -285,7 +285,7 @@ Theo Holmes (Mục 9.2.7, tr. 417–418), dù hiệu quả trong giảm chiều 
 
 Báo cáo đã trình bày có hệ thống cơ sở toán học, quy trình thuật toán và thực nghiệm ứng dụng của phương pháp Phân tích Thành phần Chính (PCA):
 1. **Về mặt lý thuyết**: Làm rõ nền tảng đại số tuyến tính và mối liên hệ trực tiếp giữa khai triển giá trị kỳ dị $P = U\Sigma V^T$ với bài toán trị riêng của $P^T P$; chứng minh đầy đủ Định lý PCD (cả trường hợp $k=1$ và quy nạp tổng quát $k$ chiều với $\mu_r = 0$), đẳng thức bảo toàn năng lượng $\|P\|_F^2 = \sum \sigma_j^2$ và công thức sai số tương đối $R(k)$.
-2. **Về mặt thực nghiệm**: Triển khai hoàn chỉnh quy trình Train/Test chống rò rỉ dữ liệu trên bộ *Crime Data* gốc (105 thành phố, 8 biến) của Mark H. Holmes. Kết quả thực nghiệm khẳng định mốc giảm chiều hợp lý $k = 2$ (giữ lại $92.07\%$ phương sai), làm rõ giới hạn dự đoán 1-D so với 7-D và chứng minh định lượng vai trò bắt buộc của bước chuẩn hóa tỷ lệ.
+2. **Về mặt thực nghiệm**: Triển khai hoàn chỉnh quy trình Train/Test chống rò rỉ dữ liệu trên bộ *Crime Data* gốc (105 thành phố, 8 biến) của Mark H. Holmes. Kết quả thực nghiệm khẳng định mốc giảm chiều hợp lý $k = 2$ (giữ lại $92.07\%$ phương sai) và làm rõ khả năng dự đoán của mô hình 1-D so với 7-D trên từng loại biến.
 3. **Hướng phát triển**: Kết hợp PCA với các kỹ thuật phi tuyến (Kernel PCA, Manifold Learning) hoặc tiền xử lý chống ngoại lai để xử lý hiệu quả hơn những biến đặc thù có quan hệ phi tuyến.
 
 ---
